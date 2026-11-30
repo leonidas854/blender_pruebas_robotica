@@ -1,12 +1,12 @@
 {
-  "sent": 60,
-  "applied": 55,
+  "sent": 187,
+  "applied": 187,
   "live_window_TIMER": true,
   "stale_detected": true,
-  "max_tick_ms": 6.041072999948938,
+  "max_tick_ms": 1.3049819999650936,
   "socket_released": true,
   "errors": [],
-  "armature_only": false,
-  "events": 127,
-  "timer_events": 126
+  "armature_only": true,
+  "events": 1571,
+  "timer_events": 302
 }

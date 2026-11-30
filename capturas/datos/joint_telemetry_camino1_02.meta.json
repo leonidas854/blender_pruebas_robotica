@@ -1,0 +1,10 @@
+{
+  "source_blend": "/home/leonidas/SSD500/Develoment/blender_pruebas_robotica/blender/activos/avatar_mocap_persona_02.blend",
+  "action": "A_CAPTURE_video:captura_persona_02.mp4",
+  "provenance": "video:captura_persona_02.mp4; JSONL session 11c377ff-76fe-4ec3-b47f-07563ef1d07c",
+  "frames": 228,
+  "fps": 30.0,
+  "units": "radians",
+  "definition": "Geometric angles from evaluated joint positions. No arbitrary local Euler components.",
+  "hardware_limits": "Not certified; no URDF supplied"
+}

@@ -1,0 +1,12 @@
+{
+  "source": "video:captura_persona_01.mp4",
+  "session_id": "385015b9-f7b3-45d8-9e6e-3ae5ac2864c3",
+  "recording_sha256": "aab1aa0407d03e16726b23a39c2723cfa6624688d98314d9c642f579000d40ff",
+  "packets": 254,
+  "frames": 253,
+  "fps": 30,
+  "no_tracking_packets": 0,
+  "max_packet_gap_ms": 50,
+  "sampling": "Causal sample-and-hold; no inferred motion during occlusion",
+  "warning": "Source preserved as declared by producer; no independent certification of personal capture"
+}
