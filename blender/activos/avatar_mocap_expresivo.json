@@ -1,0 +1,82 @@
+{
+  "source": "/home/leonidas/deveploment/blender_pruebas_robotica/blender/activos/avatar_mocap_fisica.blend",
+  "output": "blender/activos/avatar_mocap_expresivo.blend",
+  "objects_before": 358,
+  "objects_after": 37,
+  "triangles": 228572,
+  "reduced_objects": 89,
+  "facial_vertices_projected": 5521,
+  "expressions": {
+    "Boca_interior": [
+      "jawOpen",
+      "mouthSmileLeft",
+      "mouthSmileRight",
+      "mouthFrownLeft",
+      "mouthFrownRight",
+      "mouthPucker"
+    ],
+    "Mocap_Cuerpo_Cerrado": [
+      "jawOpen",
+      "mouthSmileLeft",
+      "mouthSmileRight",
+      "mouthFrownLeft",
+      "mouthFrownRight",
+      "mouthPucker",
+      "browInnerUp",
+      "browOuterUpLeft",
+      "browOuterUpRight",
+      "browDownLeft",
+      "browDownRight"
+    ],
+    "Ojo.L": [
+      "eyeBlinkLeft",
+      "eyeSquintLeft"
+    ],
+    "Iris.L": [
+      "eyeBlinkLeft",
+      "eyeSquintLeft"
+    ],
+    "Parpado_sup.L": [
+      "eyeBlinkLeft",
+      "eyeSquintLeft"
+    ],
+    "Parpado_inf.L": [
+      "eyeBlinkLeft",
+      "eyeSquintLeft"
+    ],
+    "Ceja.L": [
+      "browInnerUp",
+      "browOuterUpLeft",
+      "browDownLeft"
+    ],
+    "Ojo.R": [
+      "eyeBlinkRight",
+      "eyeSquintRight"
+    ],
+    "Iris.R": [
+      "eyeBlinkRight",
+      "eyeSquintRight"
+    ],
+    "Parpado_sup.R": [
+      "eyeBlinkRight",
+      "eyeSquintRight"
+    ],
+    "Parpado_inf.R": [
+      "eyeBlinkRight",
+      "eyeSquintRight"
+    ],
+    "Ceja.R": [
+      "browInnerUp",
+      "browOuterUpRight",
+      "browDownRight"
+    ],
+    "Boca_hendidura": [
+      "jawOpen",
+      "mouthSmileLeft",
+      "mouthSmileRight",
+      "mouthFrownLeft",
+      "mouthFrownRight",
+      "mouthPucker"
+    ]
+  }
+}

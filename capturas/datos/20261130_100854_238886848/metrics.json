@@ -1,0 +1,23 @@
+{
+  "source": "webcam",
+  "session_id": "816961d6-9876-4c3b-8439-3867ca86e856",
+  "frames": 730,
+  "tracked": 730,
+  "elapsed_s": 92.008335773,
+  "effective_fps": 7.9340634290519585,
+  "quality_frames": {
+    "torso": 0,
+    "left_arm": 181,
+    "right_arm": 142,
+    "left_arm_ready": 0,
+    "right_arm_ready": 0
+  },
+  "capture_resolution": [
+    1280,
+    720
+  ],
+  "mean_producer_ms": 123.37775098493417,
+  "camera_video": "capturas/videos/20261130_100854_238886848/camara.mp4",
+  "annotated_video": null,
+  "warning": "Tiempo de productor, NO latencia extremo a extremo. MP4 a FPS nominal; marcas reales en .frames.jsonl."
+}

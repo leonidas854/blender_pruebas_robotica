@@ -1,0 +1,17 @@
+{
+  "dynamic_clothing": [
+    "Abrigo",
+    "Bolsillo_abrigo.L",
+    "Bolsillo_abrigo.R",
+    "Bufanda_cola",
+    "Ribete_abrigo.L",
+    "Ribete_abrigo.R"
+  ],
+  "hidden_inner_layers": [
+    "Camisa_manga.L",
+    "Camisa_manga.R"
+  ],
+  "masked_body_vertices": 18120,
+  "hand_vertices_reweighted": 4970,
+  "output": "blender/activos/avatar_mocap_fisica.blend"
+}

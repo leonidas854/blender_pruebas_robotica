@@ -1,0 +1,19 @@
+{
+  "header": {
+    "stamp": {
+      "sec": 1796047225,
+      "nanosec": 98000000
+    },
+    "frame_id": "base_link"
+  },
+  "name": [
+    "left_elbow_flex",
+    "right_elbow_flex"
+  ],
+  "position": [
+    1.6858356855524943,
+    1.3155734695481192
+  ],
+  "velocity": [],
+  "effort": []
+}
