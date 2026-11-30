@@ -1,0 +1,23 @@
+{
+  "header": {
+    "stamp": {
+      "sec": 1796050563,
+      "nanosec": 956000000
+    },
+    "frame_id": "base_link"
+  },
+  "name": [
+    "right_shoulder_pitch",
+    "right_shoulder_roll",
+    "right_shoulder_twist",
+    "right_elbow_flex"
+  ],
+  "position": [
+    0.35480085372268955,
+    -0.5157033297419773,
+    0.4557870317628303,
+    1.3446875824134277
+  ],
+  "velocity": [],
+  "effort": []
+}

@@ -39,7 +39,15 @@ Los botones ocultan las guías de luces, cámaras y relaciones en el viewport, s
 
 ## Colocar bien la webcam
 
-Situar la cámara horizontal, aproximadamente a la altura del pecho. Iluminar el cuerpo de frente y evitar una lámpara brillante detrás. Para cuerpo completo, alejarse hasta incluir cabeza, caderas, manos y pies. Los hombros **y las caderas** son necesarios para resolver el marco del torso y los ángulos de hombro; un primer plano de cara/brazos no permite comprobar las ocho articulaciones.
+Situar la cámara horizontal, aproximadamente a la altura del pecho. Iluminar el cuerpo de frente y evitar una lámpara brillante detrás. Para cuerpo completo, alejarse hasta incluir cabeza, caderas, manos y pies.
+
+**Captura sentada / medio cuerpo:** si faltan las caderas, el seguimiento usa automáticamente ambos hombros y la vertical de la cámara como referencia aproximada. Cada brazo se mueve cuando su hombro, codo y muñeca tienen confianza suficiente. No requiere ver piernas ni caderas. El torso del avatar conserva su última pose: su inclinación adelante/atrás no es observable en este modo. El aviso `MEDIO CUERPO (torso aprox.)` identifica esa limitación; mostrar otra vez las caderas recupera el marco de torso completo. No se inventan articulaciones ocultas ni se baja el umbral de confianza.
+
+El productor ejecuta también Hand Landmarker: 21 puntos por mano para orientar la palma y animar las 15 falanges de cada lado. `Dedos I/D: 21/--` indica qué mano tiene observaciones. Ver una mano no garantiza observar el codo necesario para mover toda la cadena del brazo; los dedos pueden actualizarse sobre el brazo retenido. El aviso indica qué codo o muñeca tiene baja confianza. `make mocap-models` instala/verifica el modelo oficial; `PREVIEW_FLAGS=--no-hands` lo desactiva si se necesita reducir coste de CPU.
+
+`make blender-mocap` abre ahora `avatar_mocap_expresivo.blend`, una copia que conserva el original. Incluye ropa con pesos para resortes amortiguados, separación de capas y protección geométrica de brazos contra torso, cabeza y el otro brazo. Es física simplificada para webcam, no una simulación completa de tela ni un sistema de colisión exacto para todas las superficies. Véase [física en vivo y dedos](FISICA_Y_MANOS.md).
+
+Después de actualizar el código, ejecutar de nuevo `INICIAR_MOCAP.py` en Blender y pulsar **Iniciar UDP**, o abrir una nueva sesión con `make blender-mocap`. Reiniciar también el productor y, si se usa, el puente ROS2 para cargar los cambios.
 
 La imagen muestra el esqueleto: verde para el lado izquierdo de la persona, azul para el derecho. Solo dibuja puntos dentro de la imagen con confianza suficiente (0,6), la misma usada por el retargeting. Se muestran resolución negociada, FPS efectivos y calidad por zona. La webcam probada negoció **1024×768**, aunque se solicitan 1280×720; manda la capacidad del dispositivo.
 
@@ -114,3 +122,7 @@ make ros2-test
 Se verificaron cámara disponible, recepción UDP con temporizadores reales de Blender, materiales/esqueleto en ventana, ROS2 real y visualización RViz. La prueba breve de webcam de esta revisión no detectó una persona; solo verifica apertura y resolución. Falta repetir una captura personal con el cuerpo bien encuadrado para evaluar fidelidad y fluidez del movimiento real. No se modificaron mallas, pesos ni el archivo maestro del personaje.
 
 Para grabar la defensa, mostrar simultáneamente webcam, Blender y RViz; mover ambos brazos, ocultar brevemente una mano y recuperar el seguimiento. Las grabaciones MP4 del productor contienen la cámara, no la pantalla de Blender/RViz. La evidencia existente de Camino 2 y las exportaciones permanecen en sus rutas del README principal.
+
+## Rostro y rendimiento
+
+La versión expresiva incluye 15 controles faciales y seis zonas de pelo con resortes. El modo GPU se intenta automáticamente y vuelve a CPU si no está disponible. Para reducir carga: `make mocap-webcam PREVIEW_FLAGS=--no-face`. El contacto suave se puede desactivar en el panel. Métricas, alcance y revisión visual: [mejoras del avatar](../v3/MEJORAS.md).

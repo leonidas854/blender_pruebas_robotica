@@ -1,7 +1,7 @@
 {
   "source_blend": "/home/leonidas/SSD500/Develoment/blender_pruebas_robotica/blender/activos/avatar_retargeting.blend",
   "action": "B_Retarget_Root",
-  "provenance": "QuickMagic AI mocap FBX: captura_quickmagic_01.fbx (255 frames @ 30fps, Frame 1 T-Pose calibrated to RIG_Viajero A-Pose)",
+  "provenance": "Rokoko FBX Export: captura_rokoko_01.fbx (255 frames @ 30fps, Frame 1 T-Pose calibrated to RIG_Viajero A-Pose)",
   "frames": 255,
   "fps": 30.0,
   "units": "radians",
