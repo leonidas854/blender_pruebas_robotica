@@ -72,7 +72,7 @@ class ProtocolTests(unittest.TestCase):
     def setUp(self):self.p=PacketBuilder('synthetic_fixture').build(pose(0))
     def test_roundtrip_and_jointstate(self):
         p=decode(encode(self.p));state=joint_state(p)
-        self.assertEqual(len(state['name']),6);self.assertEqual(len(state['position']),6)
+        self.assertEqual(len(state['name']),8);self.assertEqual(len(state['position']),8)
         self.assertLess(len(encode(p)),10000)
     def test_reject_invalid_data(self):
         for key,value in [('x',float('nan')),('visibility',2)]:

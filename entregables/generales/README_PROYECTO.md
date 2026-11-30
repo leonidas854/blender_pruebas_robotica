@@ -56,7 +56,7 @@ Guía actual: [webcam, materiales, esqueleto y brazos en ROS2](docs/mocap/GUIA_U
    make mocap-video VIDEO=capturas/videos/captura_persona_01.mp4
    make mocap-webcam CAM=0 SECONDS=90                # Sesión en vivo con webcam + grabación
    ```
-   La webcam muestra esqueleto, FPS y confianza por zona. Cada ejecución crea una carpeta nueva; para los hombros deben verse también las caderas. `PREVIEW_FLAGS=--mirror-preview` espeja solo la vista.
+   La webcam muestra esqueleto, FPS y confianza por zona. El retargeting ajusta las manos al torso y suaviza saltos; `make mocap-contact-test` permite comprobar el gesto de mano al pecho sin cámara (fixture sintético). Cada ejecución crea una carpeta nueva; para los hombros deben verse también las caderas. `PREVIEW_FLAGS=--mirror-preview` espeja solo la vista.
 3. Para hornear una grabación `.jsonl` y/o levantar el puente ROS 2:
    ```bash
    make mocap-bake RECORDING=capturas/datos/captura_personal.jsonl OUT_BLEND=blender/activos/captura_01.blend

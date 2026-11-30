@@ -1,5 +1,4 @@
 <?xml version="1.0"?>
-<!-- Modelo cinemático didáctico; sin actuadores ni física. X adelante, Y izquierda, Z arriba. -->
 <robot name="viajero_brazos_didactico">
   <material name="torso">
     <color rgba="0.22 0.27 0.34 1" />
@@ -64,7 +63,7 @@
     <child link="left_shoulder" />
     <origin xyz="0 0.23 1.4" rpy="0 0 0" />
     <axis xyz="1 0 0" />
-    <limit lower="-2.8" upper="2.8" effort="10" velocity="1.5" />
+    <limit lower="-2.8" upper="2.8" effort="10" velocity="8" />
   </joint>
   <link name="left_upper_arm">
     <visual>
@@ -77,10 +76,10 @@
   </link>
   <joint name="left_shoulder_pitch" type="revolute">
     <parent link="left_shoulder" />
-    <child link="left_upper_arm" />
+    <child link="left_arm_axis" />
     <origin xyz="0 0 0" rpy="0 0 0" />
     <axis xyz="0 -1 0" />
-    <limit lower="-1.5707963267948966" upper="1.5707963267948966" effort="10" velocity="1.5" />
+    <limit lower="-1.5707963267948966" upper="1.5707963267948966" effort="10" velocity="8" />
   </joint>
   <link name="left_forearm">
     <visual>
@@ -96,7 +95,7 @@
     <child link="left_forearm" />
     <origin xyz="0 0 -.31" rpy="0 0 0" />
     <axis xyz="0 -1 0" />
-    <limit lower="0" upper="2.443460952792061" effort="10" velocity="1.5" />
+    <limit lower="0" upper="2.443460952792061" effort="10" velocity="8" />
   </joint>
   <link name="left_hand">
     <visual>
@@ -126,7 +125,7 @@
     <child link="right_shoulder" />
     <origin xyz="0 -0.23 1.4" rpy="0 0 0" />
     <axis xyz="1 0 0" />
-    <limit lower="-2.8" upper="2.8" effort="10" velocity="1.5" />
+    <limit lower="-2.8" upper="2.8" effort="10" velocity="8" />
   </joint>
   <link name="right_upper_arm">
     <visual>
@@ -139,10 +138,10 @@
   </link>
   <joint name="right_shoulder_pitch" type="revolute">
     <parent link="right_shoulder" />
-    <child link="right_upper_arm" />
+    <child link="right_arm_axis" />
     <origin xyz="0 0 0" rpy="0 0 0" />
     <axis xyz="0 -1 0" />
-    <limit lower="-1.5707963267948966" upper="1.5707963267948966" effort="10" velocity="1.5" />
+    <limit lower="-1.5707963267948966" upper="1.5707963267948966" effort="10" velocity="8" />
   </joint>
   <link name="right_forearm">
     <visual>
@@ -158,7 +157,7 @@
     <child link="right_forearm" />
     <origin xyz="0 0 -.31" rpy="0 0 0" />
     <axis xyz="0 -1 0" />
-    <limit lower="0" upper="2.443460952792061" effort="10" velocity="1.5" />
+    <limit lower="0" upper="2.443460952792061" effort="10" velocity="8" />
   </joint>
   <link name="right_hand">
     <visual>
@@ -173,5 +172,21 @@
     <parent link="right_forearm" />
     <child link="right_hand" />
     <origin xyz="0 0 -.27" rpy="0 0 0" />
+  </joint>
+  <link name="left_arm_axis" />
+  <joint name="left_shoulder_twist" type="revolute">
+    <parent link="left_arm_axis" />
+    <child link="left_upper_arm" />
+    <origin xyz="0 0 0" rpy="0 0 0" />
+    <axis xyz="0 0 -1" />
+    <limit lower="-3.141592653589793" upper="3.141592653589793" effort="10" velocity="8" />
+  </joint>
+  <link name="right_arm_axis" />
+  <joint name="right_shoulder_twist" type="revolute">
+    <parent link="right_arm_axis" />
+    <child link="right_upper_arm" />
+    <origin xyz="0 0 0" rpy="0 0 0" />
+    <axis xyz="0 0 -1" />
+    <limit lower="-3.141592653589793" upper="3.141592653589793" effort="10" velocity="8" />
   </joint>
 </robot>

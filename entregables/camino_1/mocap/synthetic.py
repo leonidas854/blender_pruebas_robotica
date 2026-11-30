@@ -19,3 +19,18 @@ def pose(t):
         p[heel]=(sign*.1,.02,-.84);p[toe]=(sign*.1,-.15,-.84)
     # Inversa exacta de (x,z,-y), sin reflexión lateral.
     return [dict(x=p[i][0],y=-p[i][2],z=p[i][1],visibility=1.) for i in range(33)]
+
+
+def contact_pose(t):
+    """Ejercicio analítico de manos hacia el pecho; NO captura de una persona."""
+    points=pose(0)
+    blend=.5-.5*math.cos(2*math.pi*t/8)
+    targets={13:(.28,-.12,.22),15:(.03,-.10,.40),14:(-.28,-.12,.22),16:(-.03,-.10,.40)}
+    for index,xyz in targets.items():
+        for key,value in zip(('x','y','z'),(xyz[0],-xyz[2],xyz[1])):
+            points[index][key]=(1-blend)*points[index][key]+blend*value
+    for wrist,indices in [(15,(17,19,21)),(16,(18,20,22))]:
+        for i in indices:
+            for key in ('x','y','z'):points[i][key]=points[wrist][key]
+            points[i]['y']-=.04
+    return points

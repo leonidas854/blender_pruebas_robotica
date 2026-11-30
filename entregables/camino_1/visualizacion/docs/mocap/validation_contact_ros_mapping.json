@@ -1,0 +1,11 @@
+{
+  "source": "capturas/datos/20261130_022039_542957148/landmarks.jsonl",
+  "samples": 1333,
+  "forearm_direction_error_deg": {
+    "before_median": 20.223103033270498,
+    "before_p95": 76.97711913959942,
+    "after_median": 0.0,
+    "after_max": 1.2074182697257333e-06
+  },
+  "scope": "Error de representación cinemática frente a los mismos landmarks detectados, antes del suavizado; no mide exactitud de MediaPipe ni contacto físico."
+}

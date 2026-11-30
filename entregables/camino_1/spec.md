@@ -61,3 +61,13 @@ Se procesaron dos capturas reales de cuerpo entero (`capturas/videos/captura_per
 ## Ejecución real Camino 2 (QuickMagic FBX) — 30-11-2026
 
 Se implementó `src/mocap/bone_map_quickmagic.json` (51 huesos mapeados entre `Root` de QuickMagic y `RIG_Viajero`) y la opción `--align-rest-directions` en `src/camino_2/retarget_industrial.py`, la cual usa vectores anatómicos de cadena (`child.head - bone.head`, evitando orientación dummy de importación FBX) para calibrar en el Frame 1 (T-Pose de QuickMagic) las extremidades de `RIG_Viajero` (A-Pose) antes de aplicar el delta de rotación por frame (`0.0002°` error L, `0.0°` R en T-Pose Frame 1; deriva ósea máx `1.49e-7 m`). Se generaron `blender/activos/avatar_retargeting.blend` (`captura_quickmagic_01.fbx`, 255 frames) y `blender/activos/avatar_retargeting_02.blend` (`captura_quickmagic_02.fbx`, 137 frames), telemetría CSV (`joint_telemetry_ros.csv`, `joint_telemetry_ros_02.csv`), renders EEVEE (`camino2_retargeting_01.mp4`, `02.mp4`) y prueba automática `scripts/mocap/test_retarget_quickmagic.py`.
+
+## Extensión de contacto y estabilidad — 30-11-2026
+
+El mensaje de landmarks conserva `schema_version=1`. Se añade el diagnóstico opcional `stability_rejections`. `joint_rotations` puede incluir `left_shoulder_twist_rad` y `right_shoulder_twist_rad`: el plano hombro–codo–muñeca permite orientar la flexión del codo, aunque no recupera el giro completo de la mano ni es observable con el brazo recto.
+
+La salida ROS2 actual admite ocho nombres: pitch, roll, twist y flexión de codo de cada brazo. En el modelo, la cadena de rotaciones es `Rx(roll) Ry(-pitch) Rz(-twist) Ry(-elbow_flex)`. El URDF actualizado y `joint_limits.json` comparten límites de posición; la velocidad de visualización se limita a 8 rad/s. Sin muñeca observable se omite toda la cadena de ese brazo. En extensión completa el puente conserva el giro anterior, usando cero si todavía no existe uno.
+
+El retargeting Blender resuelve objetivos de muñeca relativos al torso con longitudes propias del avatar y un margen frontal sobre la envolvente del torso vestido. La captura en vivo usa interpolación con límite de velocidad; no modifica escalas ni geometría de reposo. Las observaciones con longitudes incoherentes se excluyen antes del filtro de captura. Los nuevos valores de One Euro son min_cutoff=1.5 y beta=1.0. El ejercicio `--synthetic --exercise chest` se identifica como `synthetic_fixture_chest` y no constituye evidencia personal.
+
+La validación y las limitaciones de esta extensión están en `docs/mocap/CONTACTO_Y_ESTABILIDAD.md`. Las cifras y salidas de seis articulaciones de las secciones anteriores documentan la versión anterior.

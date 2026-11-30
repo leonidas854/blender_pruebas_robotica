@@ -10,6 +10,14 @@ HERE=Path(__file__).resolve().parent
 ROOT=HERE if (HERE/'mocap').is_dir() else HERE.parents[1]
 SRC_DIR=HERE if (HERE/'mocap').is_dir() else ROOT/'src'
 if str(SRC_DIR) not in sys.path:sys.path.insert(0,str(SRC_DIR))
+# INICIAR_MOCAP.py puede ejecutarse de nuevo en la misma ventana. Recargar
+# también los módulos de cálculo, después de detener el receptor anterior.
+if __name__=='__main__':
+    import importlib
+    old=getattr(bpy.types,'MOCAP_OT_start',None)
+    if old and old._active:old.stop(bpy.context)
+    for name in ('mocap.stability','mocap.core','mocap.diagnostics','mocap.blender_adapter'):
+        importlib.reload(importlib.import_module(name))
 from mocap.core import Receiver
 from mocap.blender_adapter import Retargeter
 from mocap.diagnostics import tracking_quality, read_status
@@ -79,7 +87,7 @@ class MOCAP_OT_start(bpy.types.Operator):
         if rig is None or rig.type!='ARMATURE':
             self.report({'ERROR'},'Rig no encontrado');return {'CANCELLED'}
         try:
-            retarget=Retargeter(rig)
+            retarget=Retargeter(rig,smoothing=True)
             receiver=Receiver(context.scene.mocap_port)
         except (OSError,ValueError) as exc:
             self.report({'ERROR'},str(exc));return {'CANCELLED'}
@@ -113,13 +121,15 @@ class MOCAP_OT_start(bpy.types.Operator):
         # operadores también generan TIMER, sin depender de una API inexistente.
         now=time.monotonic()
         if now-run.last_tick<1/35:return {'PASS_THROUGH'}
+        dt=1/30 if not run.last_tick else now-run.last_tick
         run.last_tick=now
         start=time.perf_counter()
         try:
             packet=run.receiver.poll()
             if packet:
                 run.packet=packet;run.quality=tracking_quality(packet)
-            if packet and packet['tracking']:run.last_count=run.retarget.apply(packet)
+            if packet:run.last_count=run.retarget.apply(packet,dt=dt)
+            elif not run.receiver.stale:run.retarget.advance(dt)
             run.last_ms=(time.perf_counter()-start)*1000
             state='STALE: pose retenida' if run.receiver.stale else ('RECIBIENDO' if run.quality and run.quality['state']=='OK' else 'PARCIAL / SIN POSE')
             context.scene.mocap_status=f'{state} | {run.last_count} huesos | tick {run.last_ms:.1f} ms | rechazados {run.receiver.stats["rejected"]}'
@@ -174,6 +184,10 @@ class MOCAP_PT_panel(bpy.types.Panel):
         if run:
             box.label(text='STALE: pose retenida' if run.receiver.stale else 'UDP recibido',icon='ERROR' if run.receiver.stale else 'CHECKMARK')
             box.label(text=f'{run.last_count} huesos | actualización {run.last_ms:.1f} ms')
+            if run.retarget.held_arms:
+                box.label(text='Brazo retenido: '+', '.join(run.retarget.held_arms),icon='ERROR')
+            if run.retarget.limited:box.label(text='Suavizando movimiento rápido')
+            if run.retarget.contact_adjusted:box.label(text='Mano ajustada al torso: '+', '.join(run.retarget.contact_adjusted))
             box.label(text=f"Paquetes {run.receiver.stats['received']} | rechazados {run.receiver.stats['rejected']}")
             if run.packet:
                 box.label(text='Fuente: '+run.packet['source'][:32])
@@ -191,8 +205,9 @@ class MOCAP_PT_panel(bpy.types.Panel):
             box.label(text='ROS2: /joint_states' if bridge['mode']=='ros2' else 'Solo JSON (ROS2 apagado)')
             box.label(text=f"{bridge['state']} | mensajes {bridge['published']}")
             box.label(text=f"Suscriptores ROS: {bridge.get('subscribers',0)}")
+            if bridge.get('held_arms'):box.label(text='ROS: brazo sin observación; pose retenida')
             for name,value in bridge.get('positions',{}).items():
-                short=name.replace('left_','I ').replace('right_','D ').replace('shoulder_','hombro ').replace('elbow_flex','codo')
+                short=name.replace('left_','I ').replace('right_','D ').replace('shoulder_','hombro ').replace('elbow_flex','codo').replace('twist','giro')
                 box.label(text=f'{short}: {value:.2f} rad')
             if bridge.get('clamped'):box.label(text='Límite aplicado: '+', '.join(bridge['clamped']))
         else:box.label(text='Sin señal del puente')

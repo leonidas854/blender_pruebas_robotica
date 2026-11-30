@@ -98,6 +98,17 @@ def joint_angles(p):
             out[side+'_shoulder_pitch'] = math.asin(max(-1.,min(1.,-y)))
             out[side+'_shoulder_roll'] = math.atan2(x,-z)
             out[side+'_shoulder_elevation'] = math.acos(max(-1.,min(1.,-z)))
+            # El plano de flexión requiere un tercer eje en el hombro.
+            # ROS: Rx(roll) Ry(-pitch) Rz(-twist) Ry(-elbow).
+            wrist=15 if side=='left' else 16
+            if wrist in p and out.get(side+'_elbow_flex',0)>.08:
+                f=unit(sub(p[wrist],p[b]))
+                fx,fy,fz=-dot(f,axes[1]),dot(f,axes[0]),dot(f,axes[2])
+                pitch=out[side+'_shoulder_pitch'];roll=out[side+'_shoulder_roll']
+                uy=math.cos(roll)*fy+math.sin(roll)*fz
+                uz=-math.sin(roll)*fy+math.cos(roll)*fz
+                ux=math.cos(pitch)*fx+math.sin(pitch)*uz
+                out[side+'_shoulder_twist']=math.atan2(-uy,ux)
         except (KeyError,ValueError): pass
     return out
 
@@ -110,8 +121,10 @@ def rotations(landmarks):
     return out
 
 class PacketBuilder:
-    def __init__(self, source, min_cutoff=1., beta=.03):
+    def __init__(self, source, min_cutoff=1.5, beta=1.):
+        from mocap.stability import PoseGuard
         self.source, self.session, self.frame = source, str(uuid.uuid4()), 0
+        self.guard=PoseGuard()
         self.filters = [[OneEuro(min_cutoff,beta) for _ in range(3)] for _ in NAMES]
 
     def build(self, points, t=None, timestamp_ms=None):
@@ -119,6 +132,7 @@ class PacketBuilder:
         landmarks = {}
         if points:
             if len(points)!=33: raise ValueError('Se requieren 33 landmarks')
+            points=self.guard.filter_points(points)
             for i,p in enumerate(points):
                 xyz = (p['x'],p['y'],p['z'])
                 visibility = float(p.get('visibility',1.))
@@ -130,6 +144,7 @@ class PacketBuilder:
                       source=self.source,coordinate_space='mediapipe_world_m',
                       tracking=bool(points),landmarks=landmarks,joint_rotations=rotations(landmarks))
         self.frame += 1
+        packet['stability_rejections']=list(self.guard.reasons) if points else []
         validate(packet)
         return packet
 
@@ -212,9 +227,14 @@ class Receiver:
     def close(self): self.sock.close()
 
 def joint_state(packet, limits=None):
-    values=joint_angles(points_blender(packet))
-    order=['left_shoulder_pitch','left_shoulder_roll','left_elbow_flex',
-           'right_shoulder_pitch','right_shoulder_roll','right_elbow_flex']
+    p=points_blender(packet)
+    values=joint_angles(p)
+    # Sin muñeca no se conoce el plano del codo: retener toda esa cadena.
+    for side,ids in [('left',(11,13,15)),('right',(12,14,16))]:
+        if not all(i in p for i in ids):
+            values={k:v for k,v in values.items() if not k.startswith(side+'_')}
+    order=['left_shoulder_pitch','left_shoulder_roll','left_shoulder_twist','left_elbow_flex',
+           'right_shoulder_pitch','right_shoulder_roll','right_shoulder_twist','right_elbow_flex']
     names=[n for n in order if n in values]
     position=[values[n] for n in names]
     if limits:

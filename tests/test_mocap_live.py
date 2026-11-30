@@ -68,7 +68,7 @@ class LiveTests(unittest.TestCase):
                         time.sleep(.02)
                     self.assertEqual(data['published'],1)
                     self.assertEqual(data['mode'],'json')
-                    self.assertEqual(len(data['positions']),6)
+                    self.assertEqual(len(data['positions']),8)
                     time.sleep(.8)
                     self.assertEqual(json.loads(status.read_text())['state'],'STALE')
                     self.assertEqual(len(out.read_text().splitlines()),1)

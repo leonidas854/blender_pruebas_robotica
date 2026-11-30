@@ -1,6 +1,7 @@
 """Indicadores de observación; presencia de persona no equivale a pose completa."""
 import json
 import time
+import math
 from pathlib import Path
 
 
@@ -35,3 +36,24 @@ def read_status(path):
         return data
     except (OSError, ValueError, KeyError, TypeError):
         return None
+
+
+class JointMotionFilter:
+    """Velocidad angular acotada y recuperación gradual tras una oclusión."""
+    def __init__(self,max_speed=8.,tau=.045):
+        self.max_speed=max_speed;self.tau=tau;self.previous={}
+
+    def apply(self,state,t):
+        result=dict(state);result['position']=[]
+        for name,target in zip(state['name'],state['position']):
+            if name in self.previous:
+                old,stamp=self.previous[name]
+                dt=min(.1,max(0.,t-stamp))
+                delta=target-old
+                if name.endswith('_twist'):delta=math.atan2(math.sin(delta),math.cos(delta))
+                delta*=1-math.exp(-dt/self.tau)
+                target=old+max(-self.max_speed*dt,min(self.max_speed*dt,delta))
+                if name.endswith('_twist'):target=math.atan2(math.sin(target),math.cos(target))
+            self.previous[name]=(target,t)
+            result['position'].append(target)
+        return result

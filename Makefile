@@ -21,8 +21,8 @@ ROS_PORT    ?= 5006
 RIG         ?= RIG_Viajero
 CAM         ?= 0
 SECONDS     ?= 90
-MIN_CUTOFF  ?= 1.0
-BETA        ?= 0.03
+MIN_CUTOFF  ?= 1.5
+BETA        ?= 1.0
 VIDEO       ?= capturas/videos/captura_persona_01.mp4
 SESSION_ID  := $(shell date +%Y%m%d_%H%M%S_%N)
 RECORDING   ?= capturas/datos/$(SESSION_ID)/landmarks.jsonl
@@ -76,6 +76,7 @@ test-blender: ## Ejecutar pruebas headless en Blender (modal UDP, grabación y r
 	$(BLENDER) -b --python-exit-code 1 $(BLEND_MOCAP_LIGERO) -P scripts/mocap/test_recording_blender.py
 	$(BLENDER) -b --python-exit-code 1 $(BLEND_RETARGET) -P scripts/mocap/test_retarget_quickmagic.py
 	$(BLENDER) -b --python-exit-code 1 $(BLEND_MOCAP_LIGERO) -P scripts/mocap/test_live_view.py
+	$(BLENDER) -b --python-exit-code 1 $(BLEND_MOCAP_LIGERO) -P scripts/mocap/test_contact_blender.py
 
 tree: ## Mostrar vista rápida de carpetas principales y archivos .blend
 	@find blender capturas src scripts docs media entregables -maxdepth 2 -not -path '*/__pycache__*' | sort
@@ -97,6 +98,10 @@ blender-v1: ## Abrir personaje original Viajero v1 en Blender
 
 mocap-synthetic: ## Enviar stream UDP sintético de prueba (10 s) hacia Blender
 	$(PYTHON) src/camino_1/mocap_producer.py --synthetic --seconds 10 --port $(PORT) --ros-port $(ROS_PORT)
+
+.PHONY: mocap-contact-test
+mocap-contact-test: ## Demostración sintética de manos al pecho en Blender y ROS2 (16 s, sin cámara)
+	$(PYTHON) src/camino_1/mocap_producer.py --synthetic --exercise chest --seconds 16 --port $(PORT) --ros-port $(ROS_PORT)
 
 mocap-webcam: ## Captura en vivo desde webcam (CAM=0, SECONDS=90) hacia Blender + registro JSONL
 	$(PYTHON) src/camino_1/mocap_producer.py --camera $(CAM) --seconds $(SECONDS) --port $(PORT) --ros-port $(ROS_PORT) \

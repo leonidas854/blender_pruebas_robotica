@@ -38,10 +38,10 @@ def main():
         if not samples:errors.append('No se recibió /joint_states')
         missing=set(limits)-set(spans)
         if missing:errors.append('Articulaciones no observadas: '+', '.join(sorted(missing)))
-        expected={'left_shoulder','right_shoulder','left_upper_arm','right_upper_arm','left_forearm','right_forearm'}
+        expected={'left_shoulder','right_shoulder','left_upper_arm','right_upper_arm','left_forearm','right_forearm','left_arm_axis','right_arm_axis'}
         if expected-transforms:errors.append('Faltan TF: '+', '.join(sorted(expected-transforms)))
-        if args.expect_motion and any(spans.get(name,0)<.05 for name in ('left_elbow_flex','right_elbow_flex')):
-            errors.append('No se observó movimiento bilateral de codos')
+        if args.expect_motion and any(spans.get(name,0)<.05 for name in ('left_elbow_flex','right_elbow_flex','left_shoulder_twist','right_shoulder_twist')):
+            errors.append('No se observó movimiento bilateral de codos y giro axial')
         report=dict(ok=not errors,ros_distro='humble',domain_id=os.environ.get('ROS_DOMAIN_ID'),
                     messages=len(samples),joint_span_rad=spans,tf_children=sorted(transforms),errors=sorted(set(errors)),
                     scope='Publicación ROS2 real y cinemática URDF; no prueba de actuadores físicos')

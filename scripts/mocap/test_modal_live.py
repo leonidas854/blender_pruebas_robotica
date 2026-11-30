@@ -5,7 +5,7 @@ import bpy
 ROOT=Path(__file__).resolve().parents[2];sys.path[:0]=[str(ROOT/'src'),str(ROOT/'src/camino_1')]
 import blender_consumer_modal as addon
 from mocap.core import PacketBuilder,encode
-from mocap.synthetic import pose
+from mocap.synthetic import pose,contact_pose
 # Ventana de prueba dedicada, sólo armature: evita compilar/renderizar el vestuario
 # antes de que el bucle de eventos esté disponible. No se guarda esta escena.
 full_avatar='--full-avatar' in sys.argv
@@ -36,7 +36,8 @@ def step():
             return .05
         elapsed=time.monotonic()-started
         if elapsed<8.:
-            sock.sendto(encode(builder.build(pose(elapsed))),('127.0.0.1',15055));sent+=1
+            points=contact_pose(elapsed) if full_avatar else pose(elapsed)
+            sock.sendto(encode(builder.build(points)),('127.0.0.1',15055));sent+=1
         active=addon.MOCAP_OT_start._active
         if active:
             received=active.receiver.stats['applied'];ticks.append(active.last_ms)

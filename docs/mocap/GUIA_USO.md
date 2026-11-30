@@ -39,7 +39,7 @@ Los botones ocultan las guías de luces, cámaras y relaciones en el viewport, s
 
 ## Colocar bien la webcam
 
-Situar la cámara horizontal, aproximadamente a la altura del pecho. Iluminar el cuerpo de frente y evitar una lámpara brillante detrás. Para cuerpo completo, alejarse hasta incluir cabeza, caderas, manos y pies. Los hombros **y las caderas** son necesarios para resolver el marco del torso y los ángulos de hombro; un primer plano de cara/brazos no permite comprobar los seis joints.
+Situar la cámara horizontal, aproximadamente a la altura del pecho. Iluminar el cuerpo de frente y evitar una lámpara brillante detrás. Para cuerpo completo, alejarse hasta incluir cabeza, caderas, manos y pies. Los hombros **y las caderas** son necesarios para resolver el marco del torso y los ángulos de hombro; un primer plano de cara/brazos no permite comprobar las ocho articulaciones.
 
 La imagen muestra el esqueleto: verde para el lado izquierdo de la persona, azul para el derecho. Solo dibuja puntos dentro de la imagen con confianza suficiente (0,6), la misma usada por el retargeting. Se muestran resolución negociada, FPS efectivos y calidad por zona. La webcam probada negoció **1024×768**, aunque se solicitan 1280×720; manda la capacidad del dispositivo.
 
@@ -71,7 +71,7 @@ El contador de “UDP enviado” de la cámara no confirma recepción. La edad d
 Con `ros2-view` y la cámara abiertos, elevar el brazo izquierdo, flexionar su codo y repetir con el derecho. Verde corresponde al brazo izquierdo del modelo y azul al derecho. En RViz activar **Ejes articulares** para inspeccionar las transformaciones internas.
 
 ```bash
-# Suscriptor real durante 8 segundos: mensajes, límites, seis articulaciones y TF
+# Suscriptor real durante 8 segundos: mensajes, límites, ocho articulaciones y TF
 make ros2-check
 
 # Inspección manual, dentro del mismo entorno/dominio
@@ -83,11 +83,23 @@ bash scripts/sistema/run_ros2.sh ros2 topic list
 make ros2-test
 ```
 
-`ros2-test` usa dominio 43, puerto 15066 y un fixture sintético, comprueba movimiento bilateral de codos, límites, seis TF y estado STALE tras detenerse. Guarda `docs/mocap/validation_ros2_live.json`. No confundirlo con evidencia de captura personal.
+`ros2-test` usa dominio 43, puerto 15066 y un fixture sintético, comprueba movimiento bilateral de codos, límites, ocho TF y estado STALE tras detenerse. Guarda `docs/mocap/validation_ros2_live.json`. No confundirlo con evidencia de captura personal.
 
-El URDF `config/ros2/viajero_brazos.urdf` contiene dos hombros de dos ejes y dos codos: seis articulaciones. Sus límites coinciden con `src/mocap/joint_limits.json`. Es un **modelo cinemático didáctico**, sin controladores, actuadores ni simulación física. El pitch/roll del hombro sigue el marco del torso; la flexión de codo no recupera el giro axial completo ni el plano real del antebrazo. RViz ayuda a comprobar el circuito de datos, pero no demuestra control de un brazo físico.
+El URDF `config/ros2/viajero_brazos.urdf` contiene dos hombros de tres ejes y dos codos: ocho articulaciones. Sus límites coinciden con `src/mocap/joint_limits.json`. Es un **modelo cinemático didáctico**, sin controladores, actuadores ni simulación física. El pitch/roll del hombro sigue el marco del torso; el nuevo eje `shoulder_twist` orienta el plano de flexión usando hombro, codo y muñeca. En extensión completa ese plano es ambiguo y se conserva el giro anterior (cero al iniciar). RViz ayuda a comprobar el circuito de datos, pero no demuestra control de un brazo físico.
 
 La arquitectura sigue el contrato de [robot_state_publisher](https://github.com/ros/robot_state_publisher): URDF + JointState producen las transformaciones del modelo.
+
+## Mano al pecho y movimientos rápidos
+
+La actualización de contacto añade objetivos de muñeca proporcionales al torso, ajuste delante del pecho vestido, giro axial de hombro en ROS2 y límites de velocidad de rotación. Al perder la muñeca se retiene la cadena del brazo; al recuperarla se vuelve gradualmente al objetivo. La vista muestra “Brazo retenido” o “Mano ajustada al torso”.
+
+Recargar `INICIAR_MOCAP.py` en Blender y reiniciar `make ros2-view` para cargar los ocho joints. Con ambos receptores abiertos y la webcam detenida:
+
+```bash
+make mocap-contact-test  # 16 segundos, gesto SINTÉTICO de manos al pecho
+```
+
+Después volver a `make mocap-webcam`. El filtro usa `MIN_CUTOFF=1.5 BETA=1.0`; el valor anterior de beta=0.03 respondía lentamente al movimiento rápido. Las protecciones reducen saltos, pero no recuperan una mano que la cámara no observa ni corrigen todas las colisiones de ropa y dedos. [Detalles, pruebas y comparación visual](CONTACTO_Y_ESTABILIDAD.md).
 
 ## Evidencia y límites de esta revisión
 

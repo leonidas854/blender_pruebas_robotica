@@ -66,11 +66,12 @@ def main():
     source_args.add_argument('--camera',type=int,default=0)
     source_args.add_argument('--video',type=Path)
     source_args.add_argument('--synthetic',action='store_true',help='Fixture, no captura real')
+    ap.add_argument('--exercise',choices=('motion','chest'),default='motion',help='Ejercicio de --synthetic; chest lleva las manos al pecho')
     ap.add_argument('--seconds',type=float,default=0,help='0: hasta Q/Ctrl+C')
     ap.add_argument('--port',type=int,default=5005)
     ap.add_argument('--ros-port',type=int,default=5006)
-    ap.add_argument('--min-cutoff',type=float,default=1.)
-    ap.add_argument('--beta',type=float,default=.03)
+    ap.add_argument('--min-cutoff',type=float,default=1.5)
+    ap.add_argument('--beta',type=float,default=1.)
     ap.add_argument('--model',type=Path,default=ROOT/'models/pose_landmarker_full.task')
     ap.add_argument('--record',type=Path,help='JSONL de landmarks; contiene datos personales')
     ap.add_argument('--sample',type=Path,help='Último JointState válido')
@@ -83,6 +84,7 @@ def main():
     ap.add_argument('--annotate-video',type=Path,help='Guardar video anotado con esqueleto 2D MediaPipe en MP4')
     ap.add_argument('--report',type=Path,help='Métricas y procedencia de esta sesión, en JSON')
     args=ap.parse_args()
+    if args.exercise!='motion' and not args.synthetic:ap.error('--exercise requiere --synthetic')
     if not math.isfinite(args.seconds) or args.seconds<0:ap.error('--seconds debe ser finito y >= 0')
     if args.width < 1 or args.height < 1 or not math.isfinite(args.fps) or args.fps <= 0:ap.error('Resolución y FPS deben ser positivos')
     if args.synthetic and (args.camera_output or args.annotate_video):ap.error('--camera-output y --annotate-video requieren cámara o video')
@@ -91,6 +93,7 @@ def main():
     if len(set(paths))!=len(paths):ap.error('Cada salida requiere una ruta diferente')
     if any(p.exists() for p in paths):ap.error('La salida ya existe; usar nombres nuevos para conservar la captura anterior')
     source='synthetic_fixture' if args.synthetic else ('video:'+args.video.name if args.video else 'webcam')
+    if args.synthetic and args.exercise=='chest':source='synthetic_fixture_chest'
     builder=PacketBuilder(source,args.min_cutoff,args.beta)
     writer=None;cap=None;detector=None;video_writer=None;video_index=None;annotate_writer=None
     count=0;tracked=0;durations=[];start=time.monotonic()
@@ -127,8 +130,8 @@ def main():
             before=time.monotonic();elapsed=before-start
             quit_requested=False
             if args.synthetic:
-                from mocap.synthetic import pose
-                points=pose(elapsed);filter_t=before
+                from mocap.synthetic import pose,contact_pose
+                points=(contact_pose if args.exercise=='chest' else pose)(elapsed);filter_t=before
             else:
                 ok,frame=cap.read()
                 if not ok:break

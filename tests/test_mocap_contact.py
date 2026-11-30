@@ -52,7 +52,7 @@ class ContactTests(unittest.TestCase):
         self.assertLess(bad['landmarks']['15']['visibility'],.6,'Un antebrazo de dos metros debe retenerse')
         self.assertFalse(any(n.startswith('left_') for n in joint_state(bad)['name']))
         good=b.build(p,t=2/30)
-        self.assertAlmostEqual(good['landmarks']['15']['x'],p[15]['x'],places=6,'El salto no debe contaminar One Euro')
+        self.assertAlmostEqual(good['landmarks']['15']['x'],p[15]['x'],places=6,msg='El salto no debe contaminar One Euro')
 
     def test_occluded_wrist_holds_whole_arm_in_ros(self):
         points=pose(0);points[15]['visibility']=.2
@@ -61,3 +61,24 @@ class ContactTests(unittest.TestCase):
         self.assertIn('right_elbow_flex',state['name'])
 
 if __name__=='__main__':unittest.main()
+
+class StabilityTests(unittest.TestCase):
+    def test_joint_output_limits_speed_and_unwraps_twist(self):
+        from mocap import diagnostics
+        self.assertTrue(hasattr(diagnostics,'JointMotionFilter'),'Falta protección temporal de articulaciones')
+        f=diagnostics.JointMotionFilter(max_speed=4.)
+        def state(v):return {'name':['left_shoulder_twist'],'position':[v],'velocity':[],'effort':[]}
+        self.assertEqual(f.apply(state(3.1),0)['position'],[3.1])
+        next_value=f.apply(state(-3.1),.1)['position'][0]
+        self.assertLess(abs(math.atan2(math.sin(next_value-3.1),math.cos(next_value-3.1))),.2,'No recorrer 2 pi por cruzar la frontera angular')
+        moved=f.apply(state(1.),.2)['position'][0]
+        self.assertLessEqual(abs(math.atan2(math.sin(moved-next_value),math.cos(moved-next_value))),.4+1e-9)
+
+class ResponsivenessTests(unittest.TestCase):
+    def test_default_filter_tracks_fast_motion_without_large_lag(self):
+        builder=PacketBuilder('fast_motion')
+        for i in range(31):
+            points=pose(0)
+            for point in points:point['x']+=i/30
+            packet=builder.build(points,t=i/30)
+        self.assertLess(abs(packet['landmarks']['15']['x']-points[15]['x']),.07)

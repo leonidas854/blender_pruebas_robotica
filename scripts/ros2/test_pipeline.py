@@ -26,11 +26,11 @@ def main():
             check=subprocess.Popen(runner+['python3',str(ROOT/'scripts/ros2/check_topics.py'),
                 '--seconds','9','--expect-motion','--output',str(output)])
             subprocess.run([sys.executable,str(ROOT/'src/camino_1/mocap_producer.py'),'--synthetic',
-                '--seconds','6','--port','15065','--ros-port','15066'],check=True)
+                '--exercise','chest','--seconds','6','--port','15065','--ros-port','15066'],check=True)
             if check.wait(timeout=20):raise RuntimeError('Falló suscriptor ROS2')
             health=json.loads(status.read_text())
             if health['state']!='STALE':raise RuntimeError('El puente no detectó pérdida de señal')
-            report=json.loads(output.read_text());report['stale_after_stop']=True;report['source']='synthetic_fixture'
+            report=json.loads(output.read_text());report['stale_after_stop']=True;report['source']='synthetic_fixture_chest'
             output.write_text(json.dumps(report,indent=2)+'\n')
             print('ROS2_PIPELINE_OK: mensajes, límites, movimiento bilateral, TF y STALE')
         finally:
