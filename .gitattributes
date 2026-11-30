@@ -1,4 +1,0 @@
-blender/etapas_v2/antes_relajacion.blend filter=lfs diff=lfs merge=lfs -text
-blender/activos/viajero_v2_esculpido.blend filter=lfs diff=lfs merge=lfs -text
-*.zip filter=lfs diff=lfs merge=lfs -text
-*.pdf binary

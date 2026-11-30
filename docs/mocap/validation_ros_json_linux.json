@@ -1,8 +1,0 @@
-{
-  "source": "synthetic_fixture",
-  "messages": 60,
-  "jointstate_arrays_coherent": true,
-  "limits_checked": true,
-  "rclpy_tested": false,
-  "errors": []
-}
