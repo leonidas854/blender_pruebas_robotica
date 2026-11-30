@@ -260,6 +260,8 @@ def add_bullet_p(doc, text, bold_prefix=None):
 
 def add_figure(doc, rel_path, caption, width=Inches(5.6)):
     """Inserta una figura centrada con número secuencial y pie explicativo."""
+    if any(token in str(rel_path).lower() for token in ('fotografias_originales', 'foto_', 'rostro_fotografico')):
+        return None  # Original privado: no incrustar en informes.
     global fig_counter
     full_path = ROOT / rel_path
     if not full_path.exists():

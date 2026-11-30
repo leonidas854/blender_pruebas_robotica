@@ -1,0 +1,700 @@
+{
+  "file": "/home/leonidas/deveploment/blender_pruebas_robotica/blender/activos/avatar_mocap_expresivo.blend",
+  "objects": 42,
+  "meshes": [
+    {
+      "name": "Live_Pantalon",
+      "tris": 5420,
+      "verts": 2720,
+      "hidden": false,
+      "modifiers": [
+        [
+          "ARMATURE",
+          true,
+          0
+        ]
+      ],
+      "keys": []
+    },
+    {
+      "name": "Boca_interior",
+      "tris": 64,
+      "verts": 65,
+      "hidden": true,
+      "modifiers": [
+        [
+          "ARMATURE",
+          true,
+          0
+        ]
+      ],
+      "keys": [
+        "Basis",
+        "jawOpen",
+        "mouthSmileLeft",
+        "mouthSmileRight",
+        "mouthFrownLeft",
+        "mouthFrownRight",
+        "mouthPucker"
+      ]
+    },
+    {
+      "name": "Rostro_referencia",
+      "tris": 1032,
+      "verts": 541,
+      "hidden": false,
+      "modifiers": [
+        [
+          "SUBSURF",
+          true,
+          2
+        ],
+        [
+          "ARMATURE",
+          true,
+          0
+        ]
+      ],
+      "keys": [
+        "Basis",
+        "jawOpen",
+        "mouthSmileLeft",
+        "mouthSmileRight",
+        "mouthFrownLeft",
+        "mouthFrownRight",
+        "mouthPucker",
+        "eyeBlinkLeft",
+        "eyeBlinkRight",
+        "browInnerUp",
+        "browOuterUpLeft",
+        "browOuterUpRight",
+        "browDownLeft",
+        "browDownRight",
+        "eyeSquintLeft",
+        "eyeSquintRight"
+      ]
+    },
+    {
+      "name": "Cuello_refinado",
+      "tris": 252,
+      "verts": 128,
+      "hidden": false,
+      "modifiers": [
+        [
+          "ARMATURE",
+          true,
+          0
+        ]
+      ],
+      "keys": []
+    },
+    {
+      "name": "Oreja_volumen.R",
+      "tris": 528,
+      "verts": 266,
+      "hidden": false,
+      "modifiers": [
+        [
+          "ARMATURE",
+          true,
+          0
+        ]
+      ],
+      "keys": []
+    },
+    {
+      "name": "Oreja_volumen.L",
+      "tris": 528,
+      "verts": 266,
+      "hidden": false,
+      "modifiers": [
+        [
+          "ARMATURE",
+          true,
+          0
+        ]
+      ],
+      "keys": []
+    },
+    {
+      "name": "Cavidad_oral",
+      "tris": 528,
+      "verts": 266,
+      "hidden": false,
+      "modifiers": [
+        [
+          "ARMATURE",
+          true,
+          0
+        ]
+      ],
+      "keys": []
+    },
+    {
+      "name": "Live_Cabello",
+      "tris": 13360,
+      "verts": 6776,
+      "hidden": false,
+      "modifiers": [
+        [
+          "ARMATURE",
+          true,
+          0
+        ]
+      ],
+      "keys": []
+    },
+    {
+      "name": "Live_Mechon_luz",
+      "tris": 2240,
+      "verts": 1136,
+      "hidden": false,
+      "modifiers": [
+        [
+          "ARMATURE",
+          true,
+          0
+        ]
+      ],
+      "keys": []
+    },
+    {
+      "name": "Live_Camisa",
+      "tris": 6056,
+      "verts": 3118,
+      "hidden": false,
+      "modifiers": [
+        [
+          "ARMATURE",
+          true,
+          0
+        ]
+      ],
+      "keys": []
+    },
+    {
+      "name": "Camisa_manga.L",
+      "tris": 448,
+      "verts": 226,
+      "hidden": true,
+      "modifiers": [
+        [
+          "ARMATURE",
+          true,
+          0
+        ]
+      ],
+      "keys": []
+    },
+    {
+      "name": "Camisa_manga.R",
+      "tris": 448,
+      "verts": 226,
+      "hidden": true,
+      "modifiers": [
+        [
+          "ARMATURE",
+          true,
+          0
+        ]
+      ],
+      "keys": []
+    },
+    {
+      "name": "Chaleco",
+      "tris": 1600,
+      "verts": 802,
+      "hidden": false,
+      "modifiers": [
+        [
+          "ARMATURE",
+          true,
+          0
+        ]
+      ],
+      "keys": []
+    },
+    {
+      "name": "Live_Cuero_borde",
+      "tris": 9044,
+      "verts": 4624,
+      "hidden": false,
+      "modifiers": [
+        [
+          "ARMATURE",
+          true,
+          0
+        ]
+      ],
+      "keys": []
+    },
+    {
+      "name": "Live_Cuero",
+      "tris": 7402,
+      "verts": 3739,
+      "hidden": false,
+      "modifiers": [
+        [
+          "ARMATURE",
+          true,
+          0
+        ]
+      ],
+      "keys": []
+    },
+    {
+      "name": "Live_Laton",
+      "tris": 36184,
+      "verts": 18488,
+      "hidden": false,
+      "modifiers": [
+        [
+          "ARMATURE",
+          true,
+          0
+        ]
+      ],
+      "keys": []
+    },
+    {
+      "name": "Abrigo",
+      "tris": 1600,
+      "verts": 802,
+      "hidden": false,
+      "modifiers": [
+        [
+          "ARMATURE",
+          true,
+          0
+        ]
+      ],
+      "keys": []
+    },
+    {
+      "name": "Live_Abrigo",
+      "tris": 4588,
+      "verts": 2304,
+      "hidden": false,
+      "modifiers": [
+        [
+          "ARMATURE",
+          true,
+          0
+        ]
+      ],
+      "keys": []
+    },
+    {
+      "name": "Live_Bordado",
+      "tris": 23550,
+      "verts": 12031,
+      "hidden": false,
+      "modifiers": [
+        [
+          "ARMATURE",
+          true,
+          0
+        ]
+      ],
+      "keys": []
+    },
+    {
+      "name": "Live_Bufanda",
+      "tris": 6016,
+      "verts": 3092,
+      "hidden": false,
+      "modifiers": [
+        [
+          "ARMATURE",
+          true,
+          0
+        ]
+      ],
+      "keys": []
+    },
+    {
+      "name": "Live_Guantes",
+      "tris": 2768,
+      "verts": 1404,
+      "hidden": false,
+      "modifiers": [
+        [
+          "ARMATURE",
+          true,
+          0
+        ]
+      ],
+      "keys": []
+    },
+    {
+      "name": "Live_Suela",
+      "tris": 3244,
+      "verts": 1650,
+      "hidden": false,
+      "modifiers": [
+        [
+          "ARMATURE",
+          true,
+          0
+        ]
+      ],
+      "keys": []
+    },
+    {
+      "name": "Talisman_Disco",
+      "tris": 772,
+      "verts": 388,
+      "hidden": false,
+      "modifiers": [
+        [
+          "ARMATURE",
+          true,
+          0
+        ]
+      ],
+      "keys": []
+    },
+    {
+      "name": "Talisman_piedra",
+      "tris": 424,
+      "verts": 214,
+      "hidden": false,
+      "modifiers": [
+        [
+          "ARMATURE",
+          true,
+          0
+        ]
+      ],
+      "keys": []
+    },
+    {
+      "name": "Gafas_Lente.L",
+      "tris": 772,
+      "verts": 388,
+      "hidden": true,
+      "modifiers": [
+        [
+          "ARMATURE",
+          true,
+          0
+        ]
+      ],
+      "keys": []
+    },
+    {
+      "name": "Live_Vidrio",
+      "tris": 848,
+      "verts": 428,
+      "hidden": false,
+      "modifiers": [
+        [
+          "ARMATURE",
+          true,
+          0
+        ]
+      ],
+      "keys": []
+    },
+    {
+      "name": "Gafas_Lente.R",
+      "tris": 772,
+      "verts": 388,
+      "hidden": true,
+      "modifiers": [
+        [
+          "ARMATURE",
+          true,
+          0
+        ]
+      ],
+      "keys": []
+    },
+    {
+      "name": "Mocap_Cuerpo_Cerrado",
+      "tris": 91088,
+      "verts": 45542,
+      "hidden": false,
+      "modifiers": [
+        [
+          "MASK",
+          true,
+          0
+        ],
+        [
+          "ARMATURE",
+          true,
+          0
+        ],
+        [
+          "MASK",
+          true,
+          0
+        ]
+      ],
+      "keys": [
+        "Basis",
+        "jawOpen",
+        "mouthSmileLeft",
+        "mouthSmileRight",
+        "mouthFrownLeft",
+        "mouthFrownRight",
+        "mouthPucker",
+        "browInnerUp",
+        "browOuterUpLeft",
+        "browOuterUpRight",
+        "browDownLeft",
+        "browDownRight"
+      ]
+    },
+    {
+      "name": "Ojo.L",
+      "tris": 772,
+      "verts": 388,
+      "hidden": false,
+      "modifiers": [
+        [
+          "ARMATURE",
+          true,
+          0
+        ]
+      ],
+      "keys": [
+        "Basis",
+        "eyeBlinkLeft",
+        "eyeSquintLeft"
+      ]
+    },
+    {
+      "name": "Iris.L",
+      "tris": 424,
+      "verts": 214,
+      "hidden": false,
+      "modifiers": [
+        [
+          "ARMATURE",
+          true,
+          0
+        ]
+      ],
+      "keys": [
+        "Basis",
+        "eyeBlinkLeft",
+        "eyeSquintLeft"
+      ]
+    },
+    {
+      "name": "Live_Pupila",
+      "tris": 848,
+      "verts": 428,
+      "hidden": true,
+      "modifiers": [
+        [
+          "ARMATURE",
+          true,
+          0
+        ]
+      ],
+      "keys": []
+    },
+    {
+      "name": "Parpado_sup.L",
+      "tris": 900,
+      "verts": 458,
+      "hidden": true,
+      "modifiers": [
+        [
+          "ARMATURE",
+          true,
+          0
+        ]
+      ],
+      "keys": [
+        "Basis",
+        "eyeBlinkLeft",
+        "eyeSquintLeft"
+      ]
+    },
+    {
+      "name": "Parpado_inf.L",
+      "tris": 900,
+      "verts": 458,
+      "hidden": true,
+      "modifiers": [
+        [
+          "ARMATURE",
+          true,
+          0
+        ]
+      ],
+      "keys": [
+        "Basis",
+        "eyeBlinkLeft",
+        "eyeSquintLeft"
+      ]
+    },
+    {
+      "name": "Ceja.L",
+      "tris": 384,
+      "verts": 200,
+      "hidden": false,
+      "modifiers": [
+        [
+          "ARMATURE",
+          true,
+          0
+        ]
+      ],
+      "keys": [
+        "Basis",
+        "browInnerUp",
+        "browOuterUpLeft",
+        "browDownLeft"
+      ]
+    },
+    {
+      "name": "Live_Piel",
+      "tris": 1152,
+      "verts": 592,
+      "hidden": false,
+      "modifiers": [
+        [
+          "ARMATURE",
+          true,
+          0
+        ]
+      ],
+      "keys": []
+    },
+    {
+      "name": "Live_Labios",
+      "tris": 848,
+      "verts": 428,
+      "hidden": true,
+      "modifiers": [
+        [
+          "ARMATURE",
+          true,
+          0
+        ]
+      ],
+      "keys": []
+    },
+    {
+      "name": "Ojo.R",
+      "tris": 772,
+      "verts": 388,
+      "hidden": false,
+      "modifiers": [
+        [
+          "ARMATURE",
+          true,
+          0
+        ]
+      ],
+      "keys": [
+        "Basis",
+        "eyeBlinkRight",
+        "eyeSquintRight"
+      ]
+    },
+    {
+      "name": "Iris.R",
+      "tris": 424,
+      "verts": 214,
+      "hidden": false,
+      "modifiers": [
+        [
+          "ARMATURE",
+          true,
+          0
+        ]
+      ],
+      "keys": [
+        "Basis",
+        "eyeBlinkRight",
+        "eyeSquintRight"
+      ]
+    },
+    {
+      "name": "Parpado_sup.R",
+      "tris": 900,
+      "verts": 458,
+      "hidden": true,
+      "modifiers": [
+        [
+          "ARMATURE",
+          true,
+          0
+        ]
+      ],
+      "keys": [
+        "Basis",
+        "eyeBlinkRight",
+        "eyeSquintRight"
+      ]
+    },
+    {
+      "name": "Parpado_inf.R",
+      "tris": 900,
+      "verts": 458,
+      "hidden": true,
+      "modifiers": [
+        [
+          "ARMATURE",
+          true,
+          0
+        ]
+      ],
+      "keys": [
+        "Basis",
+        "eyeBlinkRight",
+        "eyeSquintRight"
+      ]
+    },
+    {
+      "name": "Ceja.R",
+      "tris": 384,
+      "verts": 200,
+      "hidden": false,
+      "modifiers": [
+        [
+          "ARMATURE",
+          true,
+          0
+        ]
+      ],
+      "keys": [
+        "Basis",
+        "browInnerUp",
+        "browOuterUpRight",
+        "browDownRight"
+      ]
+    },
+    {
+      "name": "Boca_hendidura",
+      "tris": 256,
+      "verts": 192,
+      "hidden": true,
+      "modifiers": [
+        [
+          "ARMATURE",
+          true,
+          0
+        ]
+      ],
+      "keys": [
+        "Basis",
+        "jawOpen",
+        "mouthSmileLeft",
+        "mouthSmileRight",
+        "mouthFrownLeft",
+        "mouthFrownRight",
+        "mouthPucker"
+      ]
+    }
+  ],
+  "retarget_ms": 5.622015371409361,
+  "depsgraph_ms": 27.48439077139275,
+  "total_tris": 231440
+}

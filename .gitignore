@@ -18,6 +18,10 @@ __pycache__/
 # Temporales locales
 tmp/
 
+# Videos de captura y pruebas locales (conservarlos en disco, no subirlos).
+/capturas/videos/**/*.mp4
+/capturas/videos/**/*.frames.jsonl
+
 # System & Editor files
 .DS_Store
 Thumbs.db
@@ -25,3 +29,9 @@ Thumbs.db
 .idea/
 *.swp
 *~
+
+# Fotografías y archivo histórico autorizados para revisión en el repositorio.
+# Se excluyen las grabaciones de prueba; sólo se publica la demostración oficial.
+*.mp4
+!/entregables/generales/video_demostrativo_mocap.mp4
+!/privado_local/entregas_anteriores/generales/video_demostrativo_mocap.mp4

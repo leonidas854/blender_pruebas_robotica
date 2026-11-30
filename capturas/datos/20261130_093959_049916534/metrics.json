@@ -1,0 +1,16 @@
+{
+  "source": "webcam",
+  "session_id": "584f4786-1bac-4d38-8b3a-b93f73d3c78a",
+  "frames": 370,
+  "tracked": 370,
+  "elapsed_s": 43.330055215000016,
+  "effective_fps": 8.539106937957852,
+  "capture_resolution": [
+    1280,
+    720
+  ],
+  "mean_producer_ms": 113.69090238918957,
+  "camera_video": "capturas/videos/20261130_093959_049916534/camara.mp4",
+  "annotated_video": null,
+  "warning": "Tiempo de productor, NO latencia extremo a extremo. MP4 a FPS nominal; marcas reales en .frames.jsonl."
+}

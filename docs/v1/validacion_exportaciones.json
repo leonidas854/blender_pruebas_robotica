@@ -1,0 +1,20 @@
+[
+  {
+    "format": "glb",
+    "meshes": 379,
+    "bones": 57,
+    "height_m": 1.8000004377930026,
+    "morph_meshes": 7,
+    "actions": 13,
+    "status": "PASS"
+  },
+  {
+    "format": "fbx",
+    "meshes": 379,
+    "bones": 57,
+    "height_m": 1.799999557909672,
+    "morph_meshes": 6,
+    "actions": 0,
+    "status": "PASS"
+  }
+]

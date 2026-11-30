@@ -226,6 +226,8 @@ def add_callout(doc, title, text, bg_color=HEX_CALLOUT_BG, border_color=HEX_ACCE
     sp.paragraph_format.space_after = Pt(5)
 
 def add_figure(doc, img_rel_path, caption_text, width=Inches(3.9)):
+    if any(token in str(img_rel_path).lower() for token in ('fotografias_originales', 'foto_', 'rostro_fotografico')):
+        return None  # Original privado: no incrustar en informes.
     global fig_counter
     img_path = ROOT / img_rel_path
     if not img_path.exists():

@@ -1,0 +1,33 @@
+{
+  "source": "webcam",
+  "session_id": "1d1ad1ed-4ccc-4441-9802-323af4818b96",
+  "frames": 510,
+  "tracked": 510,
+  "elapsed_s": 90.53368140200018,
+  "effective_fps": 5.6332623896795635,
+  "quality_frames": {
+    "torso": 58,
+    "left_arm": 263,
+    "right_arm": 251,
+    "left_arm_ready": 263,
+    "right_arm_ready": 251
+  },
+  "arm_reference_frames": {
+    "torso": 58,
+    "shoulders": 452,
+    "unavailable": 0
+  },
+  "hand_frames": {
+    "L": 145,
+    "R": 172
+  },
+  "skipped_camera_frames": 813,
+  "capture_resolution": [
+    1280,
+    720
+  ],
+  "mean_producer_ms": 176.64562106860393,
+  "camera_video": "capturas/videos/20261130_105235_914946473/camara.mp4",
+  "annotated_video": null,
+  "warning": "Tiempo de productor, NO latencia extremo a extremo. MP4 a FPS nominal; marcas reales en .frames.jsonl."
+}

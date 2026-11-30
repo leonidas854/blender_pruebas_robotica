@@ -46,10 +46,10 @@ def build_telemetry_comparison():
     ax.plot(c1['timestamp_s'], [math.degrees(x) for x in c1['right_elbow_flex_rad']],
             color='#38BDF8', lw=1.4, ls='--', label='Camino 1 Codo Der')
     ax.plot(c2['timestamp_s'], [math.degrees(x) for x in c2['left_elbow_flex_rad']],
-            color='#F97316', lw=2.0, label='Camino 2 Codo Izq (QuickMagic FBX)')
+            color='#F97316', lw=2.0, label='Camino 2 Codo Izq (Rokoko FBX)')
     ax.plot(c2['timestamp_s'], [math.degrees(x) for x in c2['right_elbow_flex_rad']],
             color='#FB923C', lw=1.5, ls='--', label='Camino 2 Codo Der')
-    ax.set_title('Comparativa de Flexión de Codo: Camino 1 (MediaPipe Local) vs Camino 2 (QuickMagic FBX)',
+    ax.set_title('Comparativa de Flexión de Codo: Camino 1 (MediaPipe Local) vs Camino 2 (Rokoko FBX)',
                  fontweight='bold', color='#0F172A', pad=8)
     ax.set_ylabel('Flexión (°) [geométrica]')
     ax.set_ylim(-5, 160)
@@ -60,12 +60,12 @@ def build_telemetry_comparison():
     ax.plot(c1['timestamp_s'], [math.degrees(x) for x in c1['left_shoulder_elevation_rad']],
             color='#0284C7', lw=1.8, label='Camino 1 Elevación Hombro Izq')
     ax.plot(c2['timestamp_s'], [math.degrees(x) for x in c2['left_shoulder_elevation_rad']],
-            color='#EA580C', lw=2.0, label='Camino 2 Elevación Hombro Izq (QuickMagic)')
+            color='#EA580C', lw=2.0, label='Camino 2 Elevación Hombro Izq (Rokoko)')
     ax.axhline(90.0, color='#64748B', ls=':', lw=1.2, label='Horizontal T-Pose (90° = 1.571 rad)')
     ax.annotate('F1: T-Pose calibrada\n(0.0002° error)', xy=(0.0, 90.0), xytext=(0.7, 98.0),
                 arrowprops=dict(arrowstyle='->', color='#EA580C', lw=1.2),
                 fontsize=8.5, fontweight='bold', color='#9A3412')
-    ax.set_title('Elevación Bilateral de Hombro y Resolución T-Pose (QuickMagic) ↔ A-Pose (RIG_Viajero)',
+    ax.set_title('Elevación Bilateral de Hombro y Resolución T-Pose (Rokoko) ↔ A-Pose (RIG_Viajero)',
                  fontweight='bold', color='#0F172A', pad=8)
     ax.set_ylabel('Elevación (°)')
     ax.set_ylim(0, 118)
@@ -95,7 +95,7 @@ def build_telemetry_comparison():
     ax.set_xticklabels(labels)
     ax.set_ylabel('Rango dinámico (°)')
     ax.set_ylim(0, 165)
-    ax.set_title('Rango Dinámico Medido por Articulación (Sesión Real captura_persona_01 vs quickmagic_01)',
+    ax.set_title('Rango Dinámico Medido por Articulación (Sesión Real captura_persona_01 vs rokoko_01)',
                  fontweight='bold', color='#0F172A', pad=8)
     ax.legend(loc='upper right', fontsize=8.5, frameon=True)
 
@@ -150,19 +150,9 @@ def build_camino1_metrics_chart():
 
 
 def build_visual_evidence_strip():
-    """Compone tira visual 4 paneles: landmarks 2D, Blender C1 F30, QuickMagic C2 F1 T-Pose, C2 F120."""
-    # Extract exact annotated frame 30 from camino1_landmarks_01.mp4 via OpenCV if needed
-    import cv2
-    cap = cv2.VideoCapture(str(ROOT / 'media/renders/mocap/camino1_landmarks_01.mp4'))
-    cap.set(cv2.CAP_PROP_POS_FRAMES, 30)
-    ok, frame = cap.read()
-    cap.release()
-    if not ok:
-        raise RuntimeError('No se pudo leer frame 30 de camino1_landmarks_01.mp4')
-    lm_img = Image.fromarray(cv2.cvtColor(frame, cv2.COLOR_BGR2RGB))
-
+    """Compone tira visual 4 paneles: landmarks 2D, Blender C1 F30, Rokoko C2 F1 T-Pose, C2 F120."""
     sources = [
-        (lm_img, '1. Video Real + MediaPipe (F30)'),
+        (Image.open(ROOT / 'media/renders/mocap/anatomia_wire.png'), '1. Topologia del avatar'),
         (Image.open(ROOT / 'media/renders/mocap/camino1_p1_f030.png'), '2. Camino 1 Blender (F30)'),
         (Image.open(ROOT / 'media/renders/mocap/camino2_qm1_f001.png'), '3. Camino 2 Calibración T-Pose (F1)'),
         (Image.open(ROOT / 'media/renders/mocap/camino2_qm1_f120.png'), '4. Camino 2 Retargeting (F120)'),

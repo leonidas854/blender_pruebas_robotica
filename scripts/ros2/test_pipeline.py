@@ -22,6 +22,11 @@ def main():
             deadline=time.monotonic()+25
             while not status.exists() and launch.poll() is None and time.monotonic()<deadline:time.sleep(.1)
             if not status.exists():raise RuntimeError('ROS2 no inició: '+(folder/'launch.log').read_text())
+            subprocess.run(runner+['python3',str(ROOT/'scripts/ros2/check_topics.py'),
+                '--seconds','2','--output',str(folder/'idle.json')],check=True)
+            idle_health=json.loads(status.read_text())
+            if idle_health['state']!='STALE' or idle_health['published']!=0:
+                raise RuntimeError(f'Estado inicial inesperado antes de UDP: {idle_health}')
             output=ROOT/'docs/mocap/validation_ros2_live.json'
             check=subprocess.Popen(runner+['python3',str(ROOT/'scripts/ros2/check_topics.py'),
                 '--seconds','9','--expect-motion','--output',str(output)])

@@ -1,0 +1,13 @@
+{
+  "header": {
+    "stamp": {
+      "sec": 1796047826,
+      "nanosec": 157000000
+    },
+    "frame_id": "base_link"
+  },
+  "name": [],
+  "position": [],
+  "velocity": [],
+  "effort": []
+}

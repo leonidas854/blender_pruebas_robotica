@@ -33,6 +33,41 @@ def urdf_rotation(robot,values,link):
 
 
 class ContactTests(unittest.TestCase):
+    def test_missing_hips_preserve_observed_arm_joints(self):
+        full = chest_pose()
+        cropped = copy.deepcopy(full)
+        for i in range(23, 33):cropped[i]['visibility'] = .01
+        expected = joint_state(PacketBuilder('full').build(full))
+        actual = joint_state(PacketBuilder('seated').build(cropped))
+        self.assertEqual(actual['name'], expected['name'])
+        np.testing.assert_allclose(actual['position'], expected['position'], atol=1e-6)
+
+    def test_upper_body_still_requires_each_elbow_and_wrist(self):
+        for hidden in (13, 15):
+            points = chest_pose()
+            for i in (23, 24, hidden):points[i]['visibility'] = .01
+            state = joint_state(PacketBuilder('cropped').build(points))
+            self.assertFalse(any(n.startswith('left_') for n in state['name']))
+            self.assertIn('right_shoulder_pitch', state['name'])
+
+    def test_upper_body_reference_is_orthonormal_and_rejects_bad_shoulders(self):
+        from mocap.core import arm_reference, points_blender
+        points = chest_pose()
+        for i in (23, 24):points[i]['visibility'] = .01
+        p = points_blender(PacketBuilder('seated').build(points))
+        # Simular hombros inclinados y giro hacia un lado.
+        p[11] = (.18, .1, .5)
+        p[12] = (-.18, -.1, .45)
+        axes, mode = arm_reference(p)
+        self.assertEqual(mode, 'shoulders')
+        np.testing.assert_allclose(np.array(axes) @ np.array(axes).T, np.eye(3), atol=1e-6)
+        self.assertAlmostEqual(np.linalg.det(axes), 1.)
+        for bad in (p[12], (p[12][0], p[12][1], p[12][2]+.4)):
+            p[11] = bad
+            self.assertEqual(arm_reference(p), (None, 'unavailable'))
+        p.pop(11)
+        self.assertEqual(arm_reference(p), (None, 'unavailable'))
+
     def test_ros_forearm_points_to_chest_for_both_sides(self):
         packet=PacketBuilder('contact_test').build(chest_pose(),t=0)
         values=dict(zip(joint_state(packet)['name'],joint_state(packet)['position']))

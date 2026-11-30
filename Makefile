@@ -10,6 +10,8 @@ export PYTHONPATH
 
 # ─── Escenas Blender principales ───────────────────────────────────────────────
 BLEND_MOCAP_LIGERO := blender/activos/avatar_mocap_ligero.blend
+BLEND_MOCAP_FISICA := blender/activos/avatar_mocap_fisica.blend
+BLEND_MOCAP_EXPRESIVO := blender/activos/avatar_mocap_expresivo.blend
 BLEND_MOCAP        := blender/activos/avatar_mocap.blend
 BLEND_RETARGET     := blender/activos/avatar_retargeting.blend
 BLEND_V2           := blender/activos/viajero_v2_esculpido.blend
@@ -31,9 +33,9 @@ SAMPLE_OUT  ?= capturas/datos/$(SESSION_ID)/jointstate.json
 REPORT_OUT  ?= capturas/datos/$(SESSION_ID)/metrics.json
 PREVIEW_FLAGS ?=
 OUT_BLEND   ?= blender/activos/captura_horneada_01.blend
-FBX_SOURCE  ?= capturas/fbx/captura_quickmagic_01.fbx
+FBX_SOURCE  ?= capturas/fbx/captura_rokoko_01.fbx
 BVH_SOURCE  ?= capturas/bvh/source_SYNTHETIC_NOT_FREEMOCAP.bvh
-MAP         ?= src/mocap/bone_map_quickmagic.json
+MAP         ?= src/mocap/bone_map_rokoko.json
 CAL_FRAME   ?= 1
 SCALE       ?= 1.0
 PROVENANCE  ?= captura_real_local
@@ -55,34 +57,53 @@ help: ## Mostrar esta ayuda con todos los comandos disponibles
 	@echo "  Variables útiles: CAM=$(CAM) SECONDS=$(SECONDS) VIDEO=... FBX_SOURCE=... MAP=..."
 	@echo "================================================================================"
 
-check-env: ## Verificar Python, MediaPipe, OpenCV, ReportLab, Blender y GPU NVIDIA
+check-env: ## Verificar Python, MediaPipe, OpenCV, ReportLab, PyMuPDF, python-pptx, Blender y GPU NVIDIA
 	@echo "[*] Python: $(PYTHON)"
-	@$(PYTHON) -c "import sys, cv2, mediapipe, numpy, reportlab, PIL; print('[+] Deps Python OK:', sys.version.split()[0], '| mediapipe', mediapipe.__version__, '| cv2', cv2.__version__)"
+	@$(PYTHON) -c "import sys, cv2, mediapipe, numpy, reportlab, pymupdf, pptx, PIL; print('[+] Deps Python OK:', sys.version.split()[0], '| mediapipe', mediapipe.__version__, '| cv2', cv2.__version__)"
 	@echo "[*] Blender: $(BLENDER)"
 	@$(BLENDER) --version | head -n 2
 	@command -v nvidia-smi >/dev/null 2>&1 && nvidia-smi --query-gpu=name,driver_version --format=csv,noheader || echo "[!] nvidia-smi no detectado"
+	@bash scripts/sistema/run_ros2.sh ros2 --help >/dev/null 2>&1 && echo "[+] ROS 2 OK (local o ros2dev)" || echo "[!] ROS 2 no disponible (opcional para Camino 1 RViz)"
 
 setup-venv: ## Crear entorno virtual .venv e instalar dependencias de config/
-	python3 -m venv .venv
-	.venv/bin/python -m pip install --upgrade pip
-	.venv/bin/python -m pip install -r config/requirements-mocap.txt -r config/requirements-report.txt
+	@if command -v uv >/dev/null 2>&1; then \
+		[ -d .venv ] || uv venv .venv --python 3.11; \
+		uv pip install --python .venv/bin/python -r config/requirements-mocap.txt -r config/requirements-report.txt; \
+	else \
+		python3 -m venv .venv; \
+		.venv/bin/python -m pip install --upgrade pip; \
+		.venv/bin/python -m pip install -r config/requirements-mocap.txt -r config/requirements-report.txt; \
+	fi
 
 test: ## Ejecutar pruebas unitarias Python de Mocap (Camino 1 + protocolo UDP)
 	$(PYTHON) -m unittest discover -s tests -p 'test_mocap*.py' -v
 
-test-blender: ## Ejecutar pruebas headless en Blender (modal UDP, grabación y retargeting Camino 2)
+test-blender: $(BLEND_MOCAP_EXPRESIVO) ## Ejecutar pruebas headless en Blender (modal UDP, grabación y retargeting Camino 2)
 	mkdir -p tmp/mocap
 	$(BLENDER) -b --python-exit-code 1 $(BLEND_MOCAP_LIGERO) -P scripts/mocap/test_modal_headless.py
 	$(BLENDER) -b --python-exit-code 1 $(BLEND_MOCAP_LIGERO) -P scripts/mocap/test_recording_blender.py
-	$(BLENDER) -b --python-exit-code 1 $(BLEND_RETARGET) -P scripts/mocap/test_retarget_quickmagic.py
+	$(BLENDER) -b --python-exit-code 1 $(BLEND_RETARGET) -P scripts/mocap/test_retarget_rokoko.py
 	$(BLENDER) -b --python-exit-code 1 $(BLEND_MOCAP_LIGERO) -P scripts/mocap/test_live_view.py
 	$(BLENDER) -b --python-exit-code 1 $(BLEND_MOCAP_LIGERO) -P scripts/mocap/test_contact_blender.py
+	$(BLENDER) -b --python-exit-code 1 $(BLEND_MOCAP_LIGERO) -P scripts/mocap/test_upper_body_blender.py
+	$(BLENDER) -b --python-exit-code 1 $(BLEND_MOCAP_LIGERO) -P scripts/mocap/test_finger_retarget_blender.py
+	$(BLENDER) -b --python-exit-code 1 $(BLEND_MOCAP_EXPRESIVO) -P scripts/mocap/test_expressive_blender.py
 
 tree: ## Mostrar vista rápida de carpetas principales y archivos .blend
 	@find blender capturas src scripts docs media entregables -maxdepth 2 -not -path '*/__pycache__*' | sort
 
-blender-mocap: ## Abrir avatar ligero en Blender con GPU RTX 4070 (recomendado para captura en vivo)
-	$(BLENDER_GPU) $(BLEND_MOCAP_LIGERO) -P scripts/mocap/start_live.py
+blender-mocap: $(BLEND_MOCAP_EXPRESIVO) ## Abrir avatar optimizado con expresiones, ropa y contacto suave
+	$(BLENDER_GPU) $(BLEND_MOCAP_EXPRESIVO) -P scripts/mocap/start_live.py
+
+$(BLEND_MOCAP_EXPRESIVO): $(BLEND_MOCAP_FISICA) $(wildcard scripts/mocap/*avatar.py) scripts/mocap/reconstruct_reference_face.py
+	$(PYTHON) scripts/mocap/build_reference_avatar.py --blender "$(BLENDER)" --source "$(BLEND_MOCAP_FISICA)" --output "$@"
+
+$(BLEND_MOCAP_FISICA):
+	$(BLENDER) -b $(BLEND_MOCAP_LIGERO) --python-exit-code 1 -P scripts/mocap/prepare_live_physics.py -- --output "$@"
+
+.PHONY: mocap-models
+mocap-models: ## Descargar/verificar modelo oficial de 21 puntos por mano
+	$(PYTHON) scripts/mocap/download_hand_model.py
 
 blender-mocap-full: ## Abrir avatar completo detallado en Blender con GPU RTX 4070
 	$(BLENDER_GPU) $(BLEND_MOCAP)
@@ -103,12 +124,12 @@ mocap-synthetic: ## Enviar stream UDP sintético de prueba (10 s) hacia Blender
 mocap-contact-test: ## Demostración sintética de manos al pecho en Blender y ROS2 (16 s, sin cámara)
 	$(PYTHON) src/camino_1/mocap_producer.py --synthetic --exercise chest --seconds 16 --port $(PORT) --ros-port $(ROS_PORT)
 
-mocap-webcam: ## Captura en vivo desde webcam (CAM=0, SECONDS=90) hacia Blender + registro JSONL
+mocap-webcam: mocap-models ## Captura en vivo desde webcam (CAM=0, SECONDS=90) hacia Blender + registro JSONL
 	$(PYTHON) src/camino_1/mocap_producer.py --camera $(CAM) --seconds $(SECONDS) --port $(PORT) --ros-port $(ROS_PORT) \
 		--min-cutoff $(MIN_CUTOFF) --beta $(BETA) \
 		--record "$(RECORDING)" --camera-output "$(CAM_OUT)" --sample "$(SAMPLE_OUT)" --report "$(REPORT_OUT)" $(PREVIEW_FLAGS)
 
-mocap-video: ## Procesar video pregrabado (VIDEO=...) hacia Blender UDP
+mocap-video: mocap-models ## Procesar video pregrabado (VIDEO=...) hacia Blender UDP
 	$(PYTHON) src/camino_1/mocap_producer.py --video "$(VIDEO)" --port $(PORT) --ros-port $(ROS_PORT) \
 		--min-cutoff $(MIN_CUTOFF) --beta $(BETA)
 

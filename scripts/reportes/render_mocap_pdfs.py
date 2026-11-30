@@ -10,9 +10,12 @@ files = list((ROOT / "docs/mocap/pdf").glob("*.pdf")) + [
 ]
 
 try:
-    import fitz
+    import pymupdf as fitz
 except ImportError:
-    fitz = None
+    try:
+        import fitz
+    except ImportError:
+        fitz = None
 
 for f in files:
     if not f.is_file():

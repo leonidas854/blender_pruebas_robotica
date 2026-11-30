@@ -1,0 +1,37 @@
+{
+  "source": "video:validation_input.mp4",
+  "session_id": "7d48ef3f-c86b-4cb4-9f36-0e63840fd8a7",
+  "frames": 60,
+  "tracked": 60,
+  "elapsed_s": 3.4392176100000142,
+  "effective_fps": 17.44582097583375,
+  "quality_frames": {
+    "torso": 0,
+    "left_arm": 21,
+    "right_arm": 22,
+    "left_arm_ready": 21,
+    "right_arm_ready": 22
+  },
+  "arm_reference_frames": {
+    "torso": 0,
+    "shoulders": 60,
+    "unavailable": 0
+  },
+  "hand_frames": {
+    "L": 15,
+    "R": 14
+  },
+  "face_frames": 60,
+  "inference_backend": "CPU",
+  "backend_errors": [],
+  "skipped_camera_frames": 0,
+  "capture_resolution": [
+    1280,
+    720
+  ],
+  "mean_producer_ms": 49.81798925006539,
+  "steady_producer_ms": 46.46845232005944,
+  "camera_video": null,
+  "annotated_video": null,
+  "warning": "Tiempo de productor, NO latencia extremo a extremo. MP4 a FPS nominal; marcas reales en .frames.jsonl."
+}

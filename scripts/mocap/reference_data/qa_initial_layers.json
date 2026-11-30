@@ -1,0 +1,1455 @@
+{
+  "ok": true,
+  "pass": false,
+  "errors": [
+    "z-fighting: Live_Bordado<->Live_Bufanda (8 overlapping coplanar tri pairs)",
+    "z-fighting: Live_Camisa<->Chaleco (8 overlapping coplanar tri pairs)",
+    "z-fighting: Live_Guantes<->Mocap_Cuerpo_Cerrado (6 overlapping coplanar tri pairs)",
+    "z-fighting: Live_Pantalon<->Chaleco (5 overlapping coplanar tri pairs)",
+    "z-fighting: Live_Bordado (4 overlapping coplanar tri pairs)",
+    "z-fighting: Boca_interior<->Mocap_Cuerpo_Cerrado (4 overlapping coplanar tri pairs)",
+    "z-fighting: Live_Pantalon<->Live_Cuero_borde (4 overlapping coplanar tri pairs)",
+    "z-fighting: Live_Cuero (2 overlapping coplanar tri pairs)",
+    "z-fighting: Live_Pantalon<->Live_Cuero (2 overlapping coplanar tri pairs)",
+    "z-fighting: Live_Abrigo<->Live_Bufanda (1 overlapping coplanar tri pairs)",
+    "z-fighting: Chaleco<->Live_Bufanda (1 overlapping coplanar tri pairs)",
+    "z-fighting: Live_Cuero<->Abrigo (1 overlapping coplanar tri pairs)",
+    "floating/detached part in Live_Camisa (104 verts at [0.157, -0.154, 0.687])",
+    "floating/detached part in Live_Camisa (104 verts at [0.166, -0.154, 0.687])",
+    "floating/detached part in Live_Camisa (104 verts at [0.174, -0.154, 0.687])",
+    "floating/detached part in Live_Camisa (104 verts at [0.182, -0.154, 0.687])",
+    "floating/detached part in Live_Camisa (104 verts at [0.19, -0.154, 0.687])",
+    "floating/detached part in Live_Laton (82 verts at [0.02, -0.143, 1.322])",
+    "floating/detached part in Live_Laton (82 verts at [0.109, -0.123, 1.105])",
+    "floating/detached part in Live_Laton (82 verts at [0.123, -0.142, 1.302])",
+    "floating/detached part in Live_Laton (82 verts at [-0.123, -0.142, 1.302])",
+    "floating/detached part in Live_Bordado (384 verts at [0.162, -0.177, 0.977])",
+    "floating/detached part in Live_Bordado (384 verts at [0.179, -0.177, 0.745])"
+  ],
+  "warnings": [
+    "Live_Pantalon: 3992 zero-area UV faces",
+    "Live_Pantalon: degenerate faces=32 zero-len edges=32",
+    "Live_Pantalon: duplicate verts=32 loose verts=0",
+    "Live_Cabello: ~96.49% UV overlap (ok only if mirrored/stacked on purpose; bakes break)",
+    "Live_Mechon_luz: ~87.85% UV overlap (ok only if mirrored/stacked on purpose; bakes break)",
+    "Live_Camisa: ~100.0% UV overlap (ok only if mirrored/stacked on purpose; bakes break)",
+    "Live_Camisa: degenerate faces=0 zero-len edges=4",
+    "Live_Camisa: duplicate verts=32 loose verts=0",
+    "Live_Cuero_borde: 1 zero-area UV faces",
+    "Live_Cuero_borde: ~100.0% UV overlap (ok only if mirrored/stacked on purpose; bakes break)",
+    "Live_Cuero_borde: degenerate faces=16 zero-len edges=16",
+    "Live_Cuero_borde: duplicate verts=16 loose verts=0",
+    "Live_Cuero: 5 zero-area UV faces",
+    "Live_Cuero: ~96.91% UV overlap (ok only if mirrored/stacked on purpose; bakes break)",
+    "Live_Cuero: degenerate faces=14 zero-len edges=16",
+    "Live_Cuero: duplicate verts=16 loose verts=0",
+    "Live_Laton: ~100.0% UV overlap (ok only if mirrored/stacked on purpose; bakes break)",
+    "Live_Abrigo: ~79.22% UV overlap (ok only if mirrored/stacked on purpose; bakes break)",
+    "Live_Bordado: ~100.0% UV overlap (ok only if mirrored/stacked on purpose; bakes break)",
+    "Live_Bufanda: ~100.0% UV overlap (ok only if mirrored/stacked on purpose; bakes break)",
+    "Live_Guantes: ~95.95% UV overlap (ok only if mirrored/stacked on purpose; bakes break)",
+    "Live_Suela: ~100.0% UV overlap (ok only if mirrored/stacked on purpose; bakes break)",
+    "Live_Vidrio: ~97.78% UV overlap (ok only if mirrored/stacked on purpose; bakes break)",
+    "Mocap_Cuerpo_Cerrado: 84 verts with >4 bone influences",
+    "Mocap_Cuerpo_Cerrado: ~35.87% UV overlap (ok only if mirrored/stacked on purpose; bakes break)",
+    "Live_Pupila: ~96.95% UV overlap (ok only if mirrored/stacked on purpose; bakes break)",
+    "Live_Piel: ~100.0% UV overlap (ok only if mirrored/stacked on purpose; bakes break)",
+    "Live_Labios: ~99.96% UV overlap (ok only if mirrored/stacked on purpose; bakes break)",
+    "hidden back-to-back faces: Live_Cuero_borde<->Live_Cuero (68 pairs) - delete to save tris",
+    "hidden back-to-back faces: Live_Camisa<->Mocap_Cuerpo_Cerrado (13 pairs) - delete to save tris",
+    "hidden back-to-back faces: Live_Cuero_borde<->Abrigo (12 pairs) - delete to save tris",
+    "hidden back-to-back faces: Live_Camisa<->Chaleco (11 pairs) - delete to save tris",
+    "hidden back-to-back faces: Live_Bordado<->Live_Bufanda (10 pairs) - delete to save tris",
+    "hidden back-to-back faces: Live_Bufanda (7 pairs) - delete to save tris",
+    "hidden back-to-back faces: Chaleco<->Live_Cuero_borde (4 pairs) - delete to save tris",
+    "hidden back-to-back faces: Live_Cabello<->Mocap_Cuerpo_Cerrado (3 pairs) - delete to save tris",
+    "hidden back-to-back faces: Live_Cuero_borde<->Live_Suela (2 pairs) - delete to save tris",
+    "hidden back-to-back faces: Live_Cuero<->Abrigo (1 pairs) - delete to save tris",
+    "hidden back-to-back faces: Abrigo<->Live_Bufanda (1 pairs) - delete to save tris",
+    "25 parts fully enclosed, not touching (eyes/internals?): ['Live_Camisa', 'Live_Cuero_borde', 'Live_Laton', 'Live_Laton', 'Live_Laton']"
+  ],
+  "ground_z": 0.0,
+  "zfighting": [
+    {
+      "where": "Live_Bordado<->Live_Bufanda",
+      "tri_pairs": 8
+    },
+    {
+      "where": "Live_Camisa<->Chaleco",
+      "tri_pairs": 8
+    },
+    {
+      "where": "Live_Guantes<->Mocap_Cuerpo_Cerrado",
+      "tri_pairs": 6
+    },
+    {
+      "where": "Live_Pantalon<->Chaleco",
+      "tri_pairs": 5
+    },
+    {
+      "where": "Live_Bordado",
+      "tri_pairs": 4
+    },
+    {
+      "where": "Boca_interior<->Mocap_Cuerpo_Cerrado",
+      "tri_pairs": 4
+    },
+    {
+      "where": "Live_Pantalon<->Live_Cuero_borde",
+      "tri_pairs": 4
+    },
+    {
+      "where": "Live_Cuero",
+      "tri_pairs": 2
+    },
+    {
+      "where": "Live_Pantalon<->Live_Cuero",
+      "tri_pairs": 2
+    },
+    {
+      "where": "Live_Abrigo<->Live_Bufanda",
+      "tri_pairs": 1
+    },
+    {
+      "where": "Chaleco<->Live_Bufanda",
+      "tri_pairs": 1
+    },
+    {
+      "where": "Live_Cuero<->Abrigo",
+      "tri_pairs": 1
+    }
+  ],
+  "floating": [
+    {
+      "object": "Live_Camisa",
+      "island_verts": 104,
+      "center": [
+        0.157,
+        -0.154,
+        0.687
+      ]
+    },
+    {
+      "object": "Live_Camisa",
+      "island_verts": 104,
+      "center": [
+        0.166,
+        -0.154,
+        0.687
+      ]
+    },
+    {
+      "object": "Live_Camisa",
+      "island_verts": 104,
+      "center": [
+        0.174,
+        -0.154,
+        0.687
+      ]
+    },
+    {
+      "object": "Live_Camisa",
+      "island_verts": 104,
+      "center": [
+        0.182,
+        -0.154,
+        0.687
+      ]
+    },
+    {
+      "object": "Live_Camisa",
+      "island_verts": 104,
+      "center": [
+        0.19,
+        -0.154,
+        0.687
+      ]
+    },
+    {
+      "object": "Live_Laton",
+      "island_verts": 82,
+      "center": [
+        0.02,
+        -0.143,
+        1.322
+      ]
+    },
+    {
+      "object": "Live_Laton",
+      "island_verts": 82,
+      "center": [
+        0.109,
+        -0.123,
+        1.105
+      ]
+    },
+    {
+      "object": "Live_Laton",
+      "island_verts": 82,
+      "center": [
+        0.123,
+        -0.142,
+        1.302
+      ]
+    },
+    {
+      "object": "Live_Laton",
+      "island_verts": 82,
+      "center": [
+        -0.123,
+        -0.142,
+        1.302
+      ]
+    },
+    {
+      "object": "Live_Bordado",
+      "island_verts": 384,
+      "center": [
+        0.162,
+        -0.177,
+        0.977
+      ]
+    },
+    {
+      "object": "Live_Bordado",
+      "island_verts": 384,
+      "center": [
+        0.179,
+        -0.177,
+        0.745
+      ]
+    }
+  ],
+  "back_to_back": [
+    {
+      "where": "Live_Cuero_borde<->Live_Cuero",
+      "tri_pairs": 68
+    },
+    {
+      "where": "Live_Camisa<->Mocap_Cuerpo_Cerrado",
+      "tri_pairs": 13
+    },
+    {
+      "where": "Live_Cuero_borde<->Abrigo",
+      "tri_pairs": 12
+    },
+    {
+      "where": "Live_Camisa<->Chaleco",
+      "tri_pairs": 11
+    },
+    {
+      "where": "Live_Bordado<->Live_Bufanda",
+      "tri_pairs": 10
+    },
+    {
+      "where": "Live_Bufanda",
+      "tri_pairs": 7
+    },
+    {
+      "where": "Chaleco<->Live_Cuero_borde",
+      "tri_pairs": 4
+    },
+    {
+      "where": "Live_Cabello<->Mocap_Cuerpo_Cerrado",
+      "tri_pairs": 3
+    },
+    {
+      "where": "Live_Cuero_borde<->Live_Suela",
+      "tri_pairs": 2
+    },
+    {
+      "where": "Live_Cuero<->Abrigo",
+      "tri_pairs": 1
+    },
+    {
+      "where": "Abrigo<->Live_Bufanda",
+      "tri_pairs": 1
+    }
+  ],
+  "enclosed": [
+    {
+      "object": "Live_Camisa",
+      "island_verts": 104,
+      "center": [
+        0.215,
+        -0.154,
+        0.687
+      ]
+    },
+    {
+      "object": "Live_Cuero_borde",
+      "island_verts": 200,
+      "center": [
+        0.165,
+        -0.098,
+        0.976
+      ]
+    },
+    {
+      "object": "Live_Laton",
+      "island_verts": 82,
+      "center": [
+        -0.109,
+        -0.124,
+        1.105
+      ]
+    },
+    {
+      "object": "Live_Laton",
+      "island_verts": 82,
+      "center": [
+        -0.081,
+        -0.14,
+        1.046
+      ]
+    },
+    {
+      "object": "Live_Laton",
+      "island_verts": 82,
+      "center": [
+        0.081,
+        -0.14,
+        1.046
+      ]
+    },
+    {
+      "object": "Live_Bordado",
+      "island_verts": 80,
+      "center": [
+        -0.155,
+        -0.177,
+        0.969
+      ]
+    },
+    {
+      "object": "Live_Bordado",
+      "island_verts": 80,
+      "center": [
+        -0.15,
+        -0.177,
+        0.925
+      ]
+    },
+    {
+      "object": "Live_Bordado",
+      "island_verts": 80,
+      "center": [
+        -0.146,
+        -0.177,
+        0.881
+      ]
+    },
+    {
+      "object": "Live_Bordado",
+      "island_verts": 80,
+      "center": [
+        -0.142,
+        -0.177,
+        0.836
+      ]
+    },
+    {
+      "object": "Live_Bordado",
+      "island_verts": 80,
+      "center": [
+        -0.14,
+        -0.177,
+        0.792
+      ]
+    },
+    {
+      "object": "Live_Bordado",
+      "island_verts": 80,
+      "center": [
+        -0.138,
+        -0.177,
+        0.748
+      ]
+    },
+    {
+      "object": "Live_Bordado",
+      "island_verts": 80,
+      "center": [
+        -0.138,
+        -0.177,
+        0.703
+      ]
+    },
+    {
+      "object": "Live_Bordado",
+      "island_verts": 384,
+      "center": [
+        0.167,
+        -0.177,
+        0.938
+      ]
+    },
+    {
+      "object": "Live_Bordado",
+      "island_verts": 384,
+      "center": [
+        0.171,
+        -0.177,
+        0.9
+      ]
+    },
+    {
+      "object": "Live_Bordado",
+      "island_verts": 384,
+      "center": [
+        0.175,
+        -0.177,
+        0.861
+      ]
+    },
+    {
+      "object": "Live_Bordado",
+      "island_verts": 384,
+      "center": [
+        0.177,
+        -0.177,
+        0.823
+      ]
+    },
+    {
+      "object": "Live_Bordado",
+      "island_verts": 384,
+      "center": [
+        0.179,
+        -0.177,
+        0.784
+      ]
+    },
+    {
+      "object": "Live_Bufanda",
+      "island_verts": 104,
+      "center": [
+        -0.188,
+        -0.154,
+        0.638
+      ]
+    },
+    {
+      "object": "Live_Bufanda",
+      "island_verts": 104,
+      "center": [
+        -0.166,
+        -0.154,
+        0.638
+      ]
+    },
+    {
+      "object": "Live_Bufanda",
+      "island_verts": 104,
+      "center": [
+        -0.156,
+        -0.154,
+        0.638
+      ]
+    },
+    {
+      "object": "Live_Bufanda",
+      "island_verts": 104,
+      "center": [
+        -0.145,
+        -0.154,
+        0.638
+      ]
+    },
+    {
+      "object": "Live_Bufanda",
+      "island_verts": 104,
+      "center": [
+        -0.134,
+        -0.154,
+        0.638
+      ]
+    },
+    {
+      "object": "Live_Bufanda",
+      "island_verts": 104,
+      "center": [
+        -0.123,
+        -0.154,
+        0.638
+      ]
+    },
+    {
+      "object": "Live_Bufanda",
+      "island_verts": 104,
+      "center": [
+        -0.112,
+        -0.154,
+        0.638
+      ]
+    },
+    {
+      "object": "Live_Bufanda",
+      "island_verts": 104,
+      "center": [
+        -0.09,
+        -0.154,
+        0.638
+      ]
+    }
+  ],
+  "objects": {
+    "Live_Pantalon": {
+      "verts": 2720,
+      "faces": 4280,
+      "tris": 5420,
+      "ngons": 0,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "wire_edges": 0,
+      "loose_verts": 0,
+      "degenerate_faces": 32,
+      "zero_length_edges": 32,
+      "inconsistent_normals_edges": 0,
+      "duplicate_verts": 32,
+      "islands": 8,
+      "inside_out_islands": 0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "materials": 1,
+      "unweighted_verts": 0,
+      "verts_over_4_influences": 0,
+      "uv_maps": 2,
+      "uv_oob_pct": 0.0,
+      "uv_zero_area_faces": 3992,
+      "uv_overlap_pct": 0.0,
+      "uv_coverage_pct": 75.0
+    },
+    "Boca_interior": {
+      "verts": 65,
+      "faces": 64,
+      "tris": 64,
+      "ngons": 0,
+      "boundary_edges": 64,
+      "nonmanifold_edges": 0,
+      "wire_edges": 0,
+      "loose_verts": 0,
+      "degenerate_faces": 0,
+      "zero_length_edges": 0,
+      "inconsistent_normals_edges": 0,
+      "duplicate_verts": 0,
+      "islands": 1,
+      "inside_out_islands": 0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "materials": 1,
+      "unweighted_verts": 0,
+      "verts_over_4_influences": 0,
+      "uv_maps": 1,
+      "uv_oob_pct": 0.0,
+      "uv_zero_area_faces": 0,
+      "uv_overlap_pct": 0.0,
+      "uv_coverage_pct": 15.7
+    },
+    "Live_Cabello": {
+      "verts": 6776,
+      "faces": 7251,
+      "tris": 13360,
+      "ngons": 0,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "wire_edges": 0,
+      "loose_verts": 0,
+      "degenerate_faces": 0,
+      "zero_length_edges": 0,
+      "inconsistent_normals_edges": 0,
+      "duplicate_verts": 0,
+      "islands": 49,
+      "inside_out_islands": 0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "materials": 1,
+      "unweighted_verts": 0,
+      "verts_over_4_influences": 0,
+      "uv_maps": 1,
+      "uv_oob_pct": 0.0,
+      "uv_zero_area_faces": 0,
+      "uv_overlap_pct": 96.49,
+      "uv_coverage_pct": 94.0
+    },
+    "Live_Mechon_luz": {
+      "verts": 1136,
+      "faces": 1120,
+      "tris": 2240,
+      "ngons": 0,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "wire_edges": 0,
+      "loose_verts": 0,
+      "degenerate_faces": 0,
+      "zero_length_edges": 0,
+      "inconsistent_normals_edges": 0,
+      "duplicate_verts": 0,
+      "islands": 8,
+      "inside_out_islands": 0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "materials": 1,
+      "unweighted_verts": 0,
+      "verts_over_4_influences": 0,
+      "uv_maps": 1,
+      "uv_oob_pct": 0.0,
+      "uv_zero_area_faces": 0,
+      "uv_overlap_pct": 87.85,
+      "uv_coverage_pct": 76.8
+    },
+    "Live_Camisa": {
+      "verts": 3118,
+      "faces": 3820,
+      "tris": 6056,
+      "ngons": 0,
+      "boundary_edges": 160,
+      "nonmanifold_edges": 0,
+      "wire_edges": 0,
+      "loose_verts": 0,
+      "degenerate_faces": 0,
+      "zero_length_edges": 4,
+      "inconsistent_normals_edges": 0,
+      "duplicate_verts": 32,
+      "islands": 16,
+      "inside_out_islands": 0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "materials": 1,
+      "unweighted_verts": 0,
+      "verts_over_4_influences": 0,
+      "uv_maps": 1,
+      "uv_oob_pct": 0.0,
+      "uv_zero_area_faces": 0,
+      "uv_overlap_pct": 100.0,
+      "uv_coverage_pct": 100.0
+    },
+    "Chaleco": {
+      "verts": 802,
+      "faces": 1210,
+      "tris": 1600,
+      "ngons": 0,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "wire_edges": 0,
+      "loose_verts": 0,
+      "degenerate_faces": 0,
+      "zero_length_edges": 0,
+      "inconsistent_normals_edges": 0,
+      "duplicate_verts": 0,
+      "islands": 1,
+      "inside_out_islands": 0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "materials": 1,
+      "unweighted_verts": 0,
+      "verts_over_4_influences": 0,
+      "uv_maps": 1,
+      "uv_oob_pct": 0.0,
+      "uv_zero_area_faces": 0,
+      "uv_overlap_pct": 0.0,
+      "uv_coverage_pct": 44.9
+    },
+    "Live_Cuero_borde": {
+      "verts": 4624,
+      "faces": 5326,
+      "tris": 9044,
+      "ngons": 0,
+      "boundary_edges": 160,
+      "nonmanifold_edges": 0,
+      "wire_edges": 0,
+      "loose_verts": 0,
+      "degenerate_faces": 16,
+      "zero_length_edges": 16,
+      "inconsistent_normals_edges": 0,
+      "duplicate_verts": 16,
+      "islands": 25,
+      "inside_out_islands": 0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "materials": 1,
+      "unweighted_verts": 0,
+      "verts_over_4_influences": 0,
+      "uv_maps": 1,
+      "uv_oob_pct": 0.0,
+      "uv_zero_area_faces": 1,
+      "uv_overlap_pct": 100.0,
+      "uv_coverage_pct": 100.0
+    },
+    "Live_Cuero": {
+      "verts": 3739,
+      "faces": 4857,
+      "tris": 7402,
+      "ngons": 0,
+      "boundary_edges": 16,
+      "nonmanifold_edges": 0,
+      "wire_edges": 0,
+      "loose_verts": 0,
+      "degenerate_faces": 14,
+      "zero_length_edges": 16,
+      "inconsistent_normals_edges": 0,
+      "duplicate_verts": 16,
+      "islands": 19,
+      "inside_out_islands": 0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "materials": 1,
+      "unweighted_verts": 0,
+      "verts_over_4_influences": 0,
+      "uv_maps": 1,
+      "uv_oob_pct": 0.0,
+      "uv_zero_area_faces": 5,
+      "uv_overlap_pct": 96.91,
+      "uv_coverage_pct": 100.0
+    },
+    "Live_Laton": {
+      "verts": 18488,
+      "faces": 25534,
+      "tris": 36184,
+      "ngons": 0,
+      "boundary_edges": 688,
+      "nonmanifold_edges": 0,
+      "wire_edges": 0,
+      "loose_verts": 0,
+      "degenerate_faces": 0,
+      "zero_length_edges": 0,
+      "inconsistent_normals_edges": 0,
+      "duplicate_verts": 0,
+      "islands": 112,
+      "inside_out_islands": 0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "materials": 1,
+      "unweighted_verts": 0,
+      "verts_over_4_influences": 0,
+      "uv_maps": 1,
+      "uv_oob_pct": 0.0,
+      "uv_zero_area_faces": 0,
+      "uv_overlap_pct": 100.0,
+      "uv_coverage_pct": 100.0
+    },
+    "Abrigo": {
+      "verts": 802,
+      "faces": 1403,
+      "tris": 1600,
+      "ngons": 0,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "wire_edges": 0,
+      "loose_verts": 0,
+      "degenerate_faces": 0,
+      "zero_length_edges": 0,
+      "inconsistent_normals_edges": 0,
+      "duplicate_verts": 0,
+      "islands": 1,
+      "inside_out_islands": 0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "materials": 2,
+      "unweighted_verts": 0,
+      "verts_over_4_influences": 0,
+      "uv_maps": 1,
+      "uv_oob_pct": 0.0,
+      "uv_zero_area_faces": 0,
+      "uv_overlap_pct": 0.0,
+      "uv_coverage_pct": 43.6
+    },
+    "Live_Abrigo": {
+      "verts": 2304,
+      "faces": 3535,
+      "tris": 4588,
+      "ngons": 4,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "wire_edges": 0,
+      "loose_verts": 0,
+      "degenerate_faces": 0,
+      "zero_length_edges": 0,
+      "inconsistent_normals_edges": 0,
+      "duplicate_verts": 0,
+      "islands": 5,
+      "inside_out_islands": 0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "materials": 1,
+      "unweighted_verts": 0,
+      "verts_over_4_influences": 0,
+      "uv_maps": 1,
+      "uv_oob_pct": 0.0,
+      "uv_zero_area_faces": 0,
+      "uv_overlap_pct": 79.22,
+      "uv_coverage_pct": 82.4
+    },
+    "Live_Bordado": {
+      "verts": 12031,
+      "faces": 14088,
+      "tris": 23550,
+      "ngons": 0,
+      "boundary_edges": 512,
+      "nonmanifold_edges": 0,
+      "wire_edges": 0,
+      "loose_verts": 0,
+      "degenerate_faces": 0,
+      "zero_length_edges": 0,
+      "inconsistent_normals_edges": 0,
+      "duplicate_verts": 0,
+      "islands": 47,
+      "inside_out_islands": 0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "materials": 1,
+      "unweighted_verts": 0,
+      "verts_over_4_influences": 0,
+      "uv_maps": 1,
+      "uv_oob_pct": 0.0,
+      "uv_zero_area_faces": 0,
+      "uv_overlap_pct": 100.0,
+      "uv_coverage_pct": 100.0
+    },
+    "Live_Bufanda": {
+      "verts": 3092,
+      "faces": 4691,
+      "tris": 6016,
+      "ngons": 0,
+      "boundary_edges": 160,
+      "nonmanifold_edges": 0,
+      "wire_edges": 0,
+      "loose_verts": 0,
+      "degenerate_faces": 0,
+      "zero_length_edges": 0,
+      "inconsistent_normals_edges": 0,
+      "duplicate_verts": 0,
+      "islands": 17,
+      "inside_out_islands": 0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "materials": 1,
+      "unweighted_verts": 0,
+      "verts_over_4_influences": 0,
+      "uv_maps": 1,
+      "uv_oob_pct": 0.0,
+      "uv_zero_area_faces": 0,
+      "uv_overlap_pct": 100.0,
+      "uv_coverage_pct": 100.0
+    },
+    "Live_Guantes": {
+      "verts": 1404,
+      "faces": 1603,
+      "tris": 2768,
+      "ngons": 0,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "wire_edges": 0,
+      "loose_verts": 0,
+      "degenerate_faces": 0,
+      "zero_length_edges": 0,
+      "inconsistent_normals_edges": 0,
+      "duplicate_verts": 0,
+      "islands": 10,
+      "inside_out_islands": 0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "materials": 1,
+      "unweighted_verts": 0,
+      "verts_over_4_influences": 0,
+      "uv_maps": 1,
+      "uv_oob_pct": 0.0,
+      "uv_zero_area_faces": 0,
+      "uv_overlap_pct": 95.95,
+      "uv_coverage_pct": 97.2
+    },
+    "Live_Suela": {
+      "verts": 1650,
+      "faces": 1676,
+      "tris": 3244,
+      "ngons": 12,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "wire_edges": 0,
+      "loose_verts": 0,
+      "degenerate_faces": 0,
+      "zero_length_edges": 0,
+      "inconsistent_normals_edges": 0,
+      "duplicate_verts": 0,
+      "islands": 14,
+      "inside_out_islands": 0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "materials": 1,
+      "unweighted_verts": 0,
+      "verts_over_4_influences": 0,
+      "uv_maps": 1,
+      "uv_oob_pct": 0.0,
+      "uv_zero_area_faces": 0,
+      "uv_overlap_pct": 100.0,
+      "uv_coverage_pct": 74.0
+    },
+    "Talisman_Disco": {
+      "verts": 388,
+      "faces": 598,
+      "tris": 772,
+      "ngons": 0,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "wire_edges": 0,
+      "loose_verts": 0,
+      "degenerate_faces": 0,
+      "zero_length_edges": 0,
+      "inconsistent_normals_edges": 0,
+      "duplicate_verts": 0,
+      "islands": 1,
+      "inside_out_islands": 0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "materials": 1,
+      "unweighted_verts": 0,
+      "verts_over_4_influences": 0,
+      "uv_maps": 1,
+      "uv_oob_pct": 0.0,
+      "uv_zero_area_faces": 0,
+      "uv_overlap_pct": 0.0,
+      "uv_coverage_pct": 94.9
+    },
+    "Talisman_piedra": {
+      "verts": 214,
+      "faces": 305,
+      "tris": 424,
+      "ngons": 0,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "wire_edges": 0,
+      "loose_verts": 0,
+      "degenerate_faces": 0,
+      "zero_length_edges": 0,
+      "inconsistent_normals_edges": 0,
+      "duplicate_verts": 0,
+      "islands": 1,
+      "inside_out_islands": 0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "materials": 1,
+      "unweighted_verts": 0,
+      "verts_over_4_influences": 0,
+      "uv_maps": 1,
+      "uv_oob_pct": 0.0,
+      "uv_zero_area_faces": 0,
+      "uv_overlap_pct": 0.0,
+      "uv_coverage_pct": 93.2
+    },
+    "Live_Vidrio": {
+      "verts": 428,
+      "faces": 607,
+      "tris": 848,
+      "ngons": 0,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "wire_edges": 0,
+      "loose_verts": 0,
+      "degenerate_faces": 0,
+      "zero_length_edges": 0,
+      "inconsistent_normals_edges": 0,
+      "duplicate_verts": 0,
+      "islands": 2,
+      "inside_out_islands": 0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "materials": 1,
+      "unweighted_verts": 0,
+      "verts_over_4_influences": 0,
+      "uv_maps": 1,
+      "uv_oob_pct": 0.0,
+      "uv_zero_area_faces": 0,
+      "uv_overlap_pct": 97.78,
+      "uv_coverage_pct": 94.4
+    },
+    "Mocap_Cuerpo_Cerrado": {
+      "verts": 27422,
+      "faces": 43510,
+      "tris": 53406,
+      "ngons": 0,
+      "boundary_edges": 1416,
+      "nonmanifold_edges": 0,
+      "wire_edges": 9,
+      "loose_verts": 0,
+      "degenerate_faces": 0,
+      "zero_length_edges": 0,
+      "inconsistent_normals_edges": 0,
+      "duplicate_verts": 0,
+      "islands": 10,
+      "inside_out_islands": 0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "materials": 1,
+      "unweighted_verts": 0,
+      "verts_over_4_influences": 84,
+      "uv_maps": 2,
+      "uv_oob_pct": 0.0,
+      "uv_zero_area_faces": 0,
+      "uv_overlap_pct": 35.87,
+      "uv_coverage_pct": 52.6
+    },
+    "Ojo.L": {
+      "verts": 388,
+      "faces": 566,
+      "tris": 772,
+      "ngons": 0,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "wire_edges": 0,
+      "loose_verts": 0,
+      "degenerate_faces": 0,
+      "zero_length_edges": 0,
+      "inconsistent_normals_edges": 0,
+      "duplicate_verts": 0,
+      "islands": 1,
+      "inside_out_islands": 0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "materials": 1,
+      "unweighted_verts": 0,
+      "verts_over_4_influences": 0,
+      "uv_maps": 1,
+      "uv_oob_pct": 0.0,
+      "uv_zero_area_faces": 0,
+      "uv_overlap_pct": 0.0,
+      "uv_coverage_pct": 92.6
+    },
+    "Iris.L": {
+      "verts": 214,
+      "faces": 312,
+      "tris": 424,
+      "ngons": 0,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "wire_edges": 0,
+      "loose_verts": 0,
+      "degenerate_faces": 0,
+      "zero_length_edges": 0,
+      "inconsistent_normals_edges": 0,
+      "duplicate_verts": 0,
+      "islands": 1,
+      "inside_out_islands": 0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "materials": 1,
+      "unweighted_verts": 0,
+      "verts_over_4_influences": 0,
+      "uv_maps": 1,
+      "uv_oob_pct": 0.0,
+      "uv_zero_area_faces": 0,
+      "uv_overlap_pct": 0.0,
+      "uv_coverage_pct": 93.6
+    },
+    "Live_Pupila": {
+      "verts": 428,
+      "faces": 682,
+      "tris": 848,
+      "ngons": 0,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "wire_edges": 0,
+      "loose_verts": 0,
+      "degenerate_faces": 0,
+      "zero_length_edges": 0,
+      "inconsistent_normals_edges": 0,
+      "duplicate_verts": 0,
+      "islands": 2,
+      "inside_out_islands": 0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "materials": 1,
+      "unweighted_verts": 0,
+      "verts_over_4_influences": 0,
+      "uv_maps": 1,
+      "uv_oob_pct": 0.0,
+      "uv_zero_area_faces": 0,
+      "uv_overlap_pct": 96.95,
+      "uv_coverage_pct": 95.3
+    },
+    "Parpado_sup.L": {
+      "verts": 458,
+      "faces": 766,
+      "tris": 900,
+      "ngons": 0,
+      "boundary_edges": 16,
+      "nonmanifold_edges": 0,
+      "wire_edges": 0,
+      "loose_verts": 0,
+      "degenerate_faces": 0,
+      "zero_length_edges": 0,
+      "inconsistent_normals_edges": 0,
+      "duplicate_verts": 0,
+      "islands": 1,
+      "inside_out_islands": 0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "materials": 1,
+      "unweighted_verts": 0,
+      "verts_over_4_influences": 0,
+      "uv_maps": 1,
+      "uv_oob_pct": 0.0,
+      "uv_zero_area_faces": 0,
+      "uv_overlap_pct": 0.0,
+      "uv_coverage_pct": 100.0
+    },
+    "Parpado_inf.L": {
+      "verts": 458,
+      "faces": 793,
+      "tris": 900,
+      "ngons": 0,
+      "boundary_edges": 16,
+      "nonmanifold_edges": 0,
+      "wire_edges": 0,
+      "loose_verts": 0,
+      "degenerate_faces": 0,
+      "zero_length_edges": 0,
+      "inconsistent_normals_edges": 0,
+      "duplicate_verts": 0,
+      "islands": 1,
+      "inside_out_islands": 0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "materials": 1,
+      "unweighted_verts": 0,
+      "verts_over_4_influences": 0,
+      "uv_maps": 1,
+      "uv_oob_pct": 0.0,
+      "uv_zero_area_faces": 0,
+      "uv_overlap_pct": 0.0,
+      "uv_coverage_pct": 100.0
+    },
+    "Ceja.L": {
+      "verts": 200,
+      "faces": 192,
+      "tris": 384,
+      "ngons": 0,
+      "boundary_edges": 16,
+      "nonmanifold_edges": 0,
+      "wire_edges": 0,
+      "loose_verts": 0,
+      "degenerate_faces": 0,
+      "zero_length_edges": 0,
+      "inconsistent_normals_edges": 0,
+      "duplicate_verts": 0,
+      "islands": 1,
+      "inside_out_islands": 0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "materials": 1,
+      "unweighted_verts": 0,
+      "verts_over_4_influences": 0,
+      "uv_maps": 1,
+      "uv_oob_pct": 0.0,
+      "uv_zero_area_faces": 0,
+      "uv_overlap_pct": 0.0,
+      "uv_coverage_pct": 100.0
+    },
+    "Live_Piel": {
+      "verts": 592,
+      "faces": 576,
+      "tris": 1152,
+      "ngons": 0,
+      "boundary_edges": 32,
+      "nonmanifold_edges": 0,
+      "wire_edges": 0,
+      "loose_verts": 0,
+      "degenerate_faces": 0,
+      "zero_length_edges": 0,
+      "inconsistent_normals_edges": 0,
+      "duplicate_verts": 0,
+      "islands": 2,
+      "inside_out_islands": 0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "materials": 1,
+      "unweighted_verts": 0,
+      "verts_over_4_influences": 0,
+      "uv_maps": 1,
+      "uv_oob_pct": 0.0,
+      "uv_zero_area_faces": 0,
+      "uv_overlap_pct": 100.0,
+      "uv_coverage_pct": 100.0
+    },
+    "Live_Labios": {
+      "verts": 428,
+      "faces": 643,
+      "tris": 848,
+      "ngons": 0,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "wire_edges": 0,
+      "loose_verts": 0,
+      "degenerate_faces": 0,
+      "zero_length_edges": 0,
+      "inconsistent_normals_edges": 0,
+      "duplicate_verts": 0,
+      "islands": 2,
+      "inside_out_islands": 0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "materials": 1,
+      "unweighted_verts": 0,
+      "verts_over_4_influences": 0,
+      "uv_maps": 1,
+      "uv_oob_pct": 0.0,
+      "uv_zero_area_faces": 0,
+      "uv_overlap_pct": 99.96,
+      "uv_coverage_pct": 93.8
+    },
+    "Ojo.R": {
+      "verts": 388,
+      "faces": 560,
+      "tris": 772,
+      "ngons": 0,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "wire_edges": 0,
+      "loose_verts": 0,
+      "degenerate_faces": 0,
+      "zero_length_edges": 0,
+      "inconsistent_normals_edges": 0,
+      "duplicate_verts": 0,
+      "islands": 1,
+      "inside_out_islands": 0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "materials": 1,
+      "unweighted_verts": 0,
+      "verts_over_4_influences": 0,
+      "uv_maps": 1,
+      "uv_oob_pct": 0.0,
+      "uv_zero_area_faces": 0,
+      "uv_overlap_pct": 0.0,
+      "uv_coverage_pct": 92.7
+    },
+    "Iris.R": {
+      "verts": 214,
+      "faces": 309,
+      "tris": 424,
+      "ngons": 0,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "wire_edges": 0,
+      "loose_verts": 0,
+      "degenerate_faces": 0,
+      "zero_length_edges": 0,
+      "inconsistent_normals_edges": 0,
+      "duplicate_verts": 0,
+      "islands": 1,
+      "inside_out_islands": 0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "materials": 1,
+      "unweighted_verts": 0,
+      "verts_over_4_influences": 0,
+      "uv_maps": 1,
+      "uv_oob_pct": 0.0,
+      "uv_zero_area_faces": 0,
+      "uv_overlap_pct": 0.0,
+      "uv_coverage_pct": 93.7
+    },
+    "Parpado_sup.R": {
+      "verts": 458,
+      "faces": 761,
+      "tris": 900,
+      "ngons": 0,
+      "boundary_edges": 16,
+      "nonmanifold_edges": 0,
+      "wire_edges": 0,
+      "loose_verts": 0,
+      "degenerate_faces": 0,
+      "zero_length_edges": 0,
+      "inconsistent_normals_edges": 0,
+      "duplicate_verts": 0,
+      "islands": 1,
+      "inside_out_islands": 0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "materials": 1,
+      "unweighted_verts": 0,
+      "verts_over_4_influences": 0,
+      "uv_maps": 1,
+      "uv_oob_pct": 0.0,
+      "uv_zero_area_faces": 0,
+      "uv_overlap_pct": 0.0,
+      "uv_coverage_pct": 100.0
+    },
+    "Parpado_inf.R": {
+      "verts": 458,
+      "faces": 769,
+      "tris": 900,
+      "ngons": 0,
+      "boundary_edges": 16,
+      "nonmanifold_edges": 0,
+      "wire_edges": 0,
+      "loose_verts": 0,
+      "degenerate_faces": 0,
+      "zero_length_edges": 0,
+      "inconsistent_normals_edges": 0,
+      "duplicate_verts": 0,
+      "islands": 1,
+      "inside_out_islands": 0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "materials": 1,
+      "unweighted_verts": 0,
+      "verts_over_4_influences": 0,
+      "uv_maps": 1,
+      "uv_oob_pct": 0.0,
+      "uv_zero_area_faces": 0,
+      "uv_overlap_pct": 0.0,
+      "uv_coverage_pct": 100.0
+    },
+    "Ceja.R": {
+      "verts": 200,
+      "faces": 192,
+      "tris": 384,
+      "ngons": 0,
+      "boundary_edges": 16,
+      "nonmanifold_edges": 0,
+      "wire_edges": 0,
+      "loose_verts": 0,
+      "degenerate_faces": 0,
+      "zero_length_edges": 0,
+      "inconsistent_normals_edges": 0,
+      "duplicate_verts": 0,
+      "islands": 1,
+      "inside_out_islands": 0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "materials": 1,
+      "unweighted_verts": 0,
+      "verts_over_4_influences": 0,
+      "uv_maps": 1,
+      "uv_oob_pct": 0.0,
+      "uv_zero_area_faces": 0,
+      "uv_overlap_pct": 0.0,
+      "uv_coverage_pct": 100.0
+    },
+    "Boca_hendidura": {
+      "verts": 192,
+      "faces": 128,
+      "tris": 256,
+      "ngons": 0,
+      "boundary_edges": 128,
+      "nonmanifold_edges": 0,
+      "wire_edges": 0,
+      "loose_verts": 0,
+      "degenerate_faces": 0,
+      "zero_length_edges": 0,
+      "inconsistent_normals_edges": 0,
+      "duplicate_verts": 0,
+      "islands": 1,
+      "inside_out_islands": 0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "materials": 1,
+      "unweighted_verts": 0,
+      "verts_over_4_influences": 0,
+      "uv_maps": 1,
+      "uv_oob_pct": 0.0,
+      "uv_zero_area_faces": 0,
+      "uv_overlap_pct": 0.0,
+      "uv_coverage_pct": 31.4
+    }
+  }
+}

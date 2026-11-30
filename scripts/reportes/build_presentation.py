@@ -153,7 +153,7 @@ def main():
     m1 = json.loads((ROOT / 'docs/mocap/camino1_persona_01_metrics.json').read_text())
     m2 = json.loads((ROOT / 'docs/mocap/camino1_persona_02_metrics.json').read_text())
     modal = json.loads((ROOT / 'docs/mocap/validation_modal_lite.json').read_text())
-    qm = json.loads((ROOT / 'docs/mocap/validation_camino2_quickmagic.json').read_text())
+    qm = json.loads((ROOT / 'docs/mocap/validation_camino2_rokoko.json').read_text())
 
     prs = Presentation()
     prs.slide_width = Inches(13.333)
@@ -172,7 +172,7 @@ def main():
     r1.text = 'Gemelo Digital «Viajero entre Épocas»:\nCaptura Corporal Local (Camino 1) vs Retargeting Industrial (Camino 2)'
     r1.font.name = 'DejaVu Sans'; r1.font.size = Pt(28); r1.font.bold = True; r1.font.color.rgb = WHITE
     p2 = tf.add_paragraph(); p2.space_before = Pt(8); r2 = p2.add_run()
-    r2.text = 'MediaPipe Tasks · Filtro One Euro · UDP No Bloqueante · QuickMagic FBX (T-Pose ↔ A-Pose) · Telemetría ROS 2 REP-103'
+    r2.text = 'MediaPipe Tasks · Filtro One Euro · UDP No Bloqueante · Rokoko FBX (T-Pose ↔ A-Pose) · Telemetría ROS 2 REP-103'
     r2.font.name = 'DejaVu Sans'; r2.font.size = Pt(13); r2.font.color.rgb = RGBColor(0xCB, 0xD5, 0xE1)
     _add_picture_fit(s, CHARTS_DIR / 'visual_evidence_strip.png', 0.7, 3.05, 11.9, 3.9)
 
@@ -181,7 +181,7 @@ def main():
     _add_header(s, 'Minuto 1 (0:00 – 1:00) · Avatar Humanoide y Anatomía Cerrada', 'Malla Cerrada, Identidad Fotográfica y Mapa Articular (57 Huesos)', CYAN, 2)
     _add_picture_fit(s, RENDERS_DIR / 'avatar_reposo.png', 0.55, 1.25, 2.25, 4.1)
     _add_picture_fit(s, RENDERS_DIR / 'anatomia_wire.png', 2.9, 1.25, 2.25, 4.1)
-    _add_picture_fit(s, RENDERS_DIR / 'rostro_fotografico.png', 5.25, 1.25, 2.4, 2.3)
+    _add_picture_fit(s, RENDERS_DIR / 'anatomia_wire.png', 5.25, 1.25, 2.4, 2.3)
     _add_card(s, 5.25, 3.65, 2.4, 1.72, 'Control QA Topología', [
         '• 227 722 v / 227 724 f',
         '• 1 componente cerrada',
@@ -205,7 +205,7 @@ def main():
     s = _new_slide(prs)
     _add_header(s, 'Minuto 2 (1:00 – 2:00) · Camino 1 en Vivo', 'Pipeline Desacoplado: MediaPipe → One Euro → UDP Local', CYAN, 3)
     _add_picture_fit(s, CHARTS_DIR / 'visual_evidence_strip.png', 0.55, 1.2, 7.55, 3.55)
-    _add_card(s, 8.25, 1.2, 4.55, 1.7, 'Rendimiento Real Medido (2 Videos)', [
+    _add_card(s, 8.25, 1.2, 4.55, 1.7, 'Mediciones históricas (sin cara/manos)', [
         f"• captura_persona_01.mp4: {m1['tracked']}/{m1['frames']} f ({m1['mean_producer_ms']:.2f} ms/f)",
         f"• captura_persona_02.mp4: {m2['tracked']}/{m2['frames']} f ({m2['mean_producer_ms']:.2f} ms/f)",
         f"• Modal vivo RTX 3070: {modal['applied']}/{modal['sent']} pkts, máx {modal['max_tick_ms']:.3f} ms",
@@ -245,34 +245,34 @@ def main():
         '• Seguridad: límites articulares son didácticos al no existir URDF hardware.',
     ], GREEN, WHITE, 12, 10.5)
 
-    # Slide 5: Min 4 - Camino 2 QuickMagic
+    # Slide 5: Min 4 - Camino 2 Rokoko
     s = _new_slide(prs)
-    _add_header(s, 'Minuto 4 (3:00 – 4:00) · Camino 2 Industrial (QuickMagic + FreeMoCap)', 'Retargeting QuickMagic FBX (51 Huesos) y Respaldo FreeMoCap', ORANGE, 5)
+    _add_header(s, 'Minuto 4 (3:00 – 4:00) · Camino 2 Industrial (Rokoko FBX)', 'Retargeting Rokoko FBX (51 Huesos) y Respaldo FreeMoCap', ORANGE, 5)
     _add_picture_fit(s, RENDERS_DIR / 'camino2_qm1_f001.png', 0.55, 1.2, 2.3, 4.1)
     _add_picture_fit(s, RENDERS_DIR / 'camino2_qm1_f010.png', 2.95, 1.2, 2.3, 4.1)
     _add_picture_fit(s, RENDERS_DIR / 'camino2_qm1_f040.png', 5.35, 1.2, 2.3, 4.1)
     _add_picture_fit(s, RENDERS_DIR / 'camino2_qm1_f120.png', 7.75, 1.2, 2.3, 4.1)
     _add_card(s, 10.2, 1.2, 2.6, 4.1, 'Capturas FBX Reales', [
-        '• captura_quickmagic_01.fbx',
+        '• captura_rokoko_01.fbx',
         '  255 frames @ 30 fps',
         '  (avatar_retargeting.blend)',
         '',
-        '• captura_quickmagic_02.fbx',
+        '• captura_rokoko_02.fbx',
         '  137 frames @ 30 fps',
         '  (avatar_retargeting_02.blend)',
         '',
         '• Incluye 30 huesos de dedos (Finger1..5) y Spine1..4.',
     ], ORANGE, WHITE, 12, 10)
     _add_card(s, 0.55, 5.5, 12.25, 1.4, 'Flujo Reproducible y Respaldo Local (src/camino_2/retarget_industrial.py)', [
-        '• Mapa explícito destino → fuente en src/mocap/bone_map_quickmagic.json (51 huesos activos desde Hips/Spine2/Spine4 hasta dedos y pies).',
+        '• Mapa explícito destino → fuente en src/mocap/bone_map_rokoko.json (51 huesos activos desde Hips/Spine2/Spine4 hasta dedos y pies).',
         '• Además soporta importación BVH/FBX de FreeMoCap (flujo local sin nube ni créditos) mediante los mismos argumentos CLI y Makefile (make retarget-bvh).',
     ], NAVY, WHITE, 12, 10.5)
 
     # Slide 6: Min 5 - Mathematical Fix T-Pose vs A-Pose
     s = _new_slide(prs)
-    _add_header(s, 'Minuto 5 (4:00 – 5:00) · Resolución Matemática T-Pose ↔ A-Pose', 'Hallazgos Reales en Blender 5.2.4 al Integrar QuickMagic FBX', ORANGE, 6)
+    _add_header(s, 'Minuto 5 (4:00 – 5:00) · Resolución Matemática T-Pose ↔ A-Pose', 'Hallazgos Reales en Blender 5.2.4 al Integrar Rokoko FBX', ORANGE, 6)
     _add_card(s, 0.55, 1.25, 6.0, 2.75, 'Problema 1: Diferencia de Postura Base (53°)', [
-        '• QuickMagic FBX inicia en Frame 1 con T-Pose horizontal perfecta: LeftArm = (+1, 0, 0).',
+        '• Rokoko FBX inicia en Frame 1 con T-Pose horizontal perfecta: LeftArm = (+1, 0, 0).',
         '• RIG_Viajero fue modelado en A-Pose: upper_arm.L = (+0.602, 0, -0.799).',
         '• Aplicar deltas relativos sin alinear reposo bajaba los brazos -53° extra al pasar de T a A, metiéndolos dentro del torso.',
     ], ORANGE, WHITE, 13, 11)
@@ -296,7 +296,7 @@ def main():
 
     # Slide 7: Min 6 - Telemetry Comparison
     s = _new_slide(prs)
-    _add_header(s, 'Minuto 6 (5:00 – 6:00) · Telemetría Articular Comparativa Real', 'Rango Geométrico (rad / °): Camino 1 vs Camino 2 QuickMagic', ORANGE, 7)
+    _add_header(s, 'Minuto 6 (5:00 – 6:00) · Telemetría Articular Comparativa Real', 'Rango Geométrico (rad / °): Camino 1 vs Camino 2 Rokoko', ORANGE, 7)
     _add_picture_fit(s, CHARTS_DIR / 'telemetry_comparison.png', 0.45, 1.18, 8.2, 5.75)
     _add_table(s, 8.75, 1.2, 4.05, 3.25, [
         ['Métrica CSV', 'Camino 1', 'Camino 2'],
@@ -306,8 +306,8 @@ def main():
         ['Rodilla Der', '19.4° – 32.6°', '0.0° – 17.6°'],
     ], [0.36, 0.32, 0.32], ORANGE, 9.5)
     _add_card(s, 8.75, 4.65, 4.05, 2.35, 'Hallazgos Físicos Clave', [
-        '• QuickMagic recupera +45°–50° extra de flexión de codo hacia cámara donde MediaPipe sufre acortamiento monocular en eje Z.',
-        '• Elevación de hombro coincide temporalmente y F1 marca 90.0° exactos.',
+        '• Estas capturas muestran rangos distintos; no constituyen una medición de precisión ni están sincronizadas.',
+        '• F1 del FBX se usa para calibración T-Pose; no se presupone sincronía con Camino 1.',
         '• Ángulos calculados geométricamente en radianes (joint_telemetry_*.csv).',
     ], NAVY, WHITE, 12, 10)
 
@@ -315,15 +315,15 @@ def main():
     s = _new_slide(prs)
     _add_header(s, 'Minuto 7 (6:00 – 7:00) · Criterio Técnico de Selección y Cierre', 'Comparativa Integral, Pruebas Verificadas y Entregables', GREEN, 8)
     _add_table(s, 0.55, 1.25, 12.23, 3.15, [
-        ['Dimensión', 'Camino 1 (MediaPipe + One Euro + UDP)', 'Camino 2A (QuickMagic FBX)', 'Camino 2B (FreeMoCap Local)'],
-        ['Modo de Operación', 'En vivo, offline local (17.75–18.41 ms/frame)', 'Nube / procesamiento posterior → FBX', 'Local multicámara → BVH/FBX'],
-        ['Fidelidad Cinemática', 'Buena en plano frontal; Z monocular atenuado', 'Alta en 3D profundo (codos 143°, dedos)', 'Alta con calibración multicámara'],
-        ['Coste y Privacidad', 'Gratis, sin subir videos personales a internet', 'Límites de cuota gratuita / requiere subida', 'Gratis y local; exige >=2 cámaras'],
+        ['Dimensión', 'Camino 1 (MediaPipe + One Euro + UDP)', 'Camino 2 (Rokoko FBX)', 'Alternativa no usada (FreeMoCap)'],
+        ['Modo de Operación', 'En vivo, offline local (17.75–18.41 ms/frame)', 'Exportación de Rokoko → FBX local', 'Local multicámara → BVH/FBX'],
+        ['Fidelidad Cinemática', 'Buena en plano frontal; Z monocular atenuado', 'Rango observado hasta 143°; dedos en FBX', 'Alta con calibración multicámara'],
+        ['Coste y Privacidad', 'Gratis, sin subir videos personales a internet', 'Captura previa no documentada; retarget local', 'Gratis y local; exige >=2 cámaras'],
         ['Recomendación', 'Teleoperación tiempo real y demos en vivo', 'Datasets robóticos limpios con manos', 'Estudio multicámara sin nube'],
     ], [0.18, 0.28, 0.28, 0.26], NAVY, 10)
-    _add_card(s, 0.55, 4.6, 5.95, 2.3, 'Suite de Pruebas Reproducibles (100% PASS)', [
-        '• make test: 12/12 unit tests en Python (matemática, One Euro, UDP loopback, oclusión).',
-        '• make test-blender: modal headless (12/12), replay con oclusión y T-Pose QuickMagic (3/3).',
+    _add_card(s, 0.55, 4.6, 5.95, 2.3, 'Pruebas reproducibles y sus informes', [
+        '• make test: 38 pruebas unitarias en Python (matemática, One Euro, UDP loopback, oclusión).',
+        '• make test-blender: modal headless (12/12), replay con oclusión y T-Pose Rokoko (3/3).',
         '• make validate-v1 / validate-v2 / test_modal_live (187/187 RTX 3070) aprobados.',
     ], GREEN, WHITE, 12, 10.5)
     _add_card(s, 6.75, 4.6, 6.03, 2.3, 'Entregables Organizados y Auditables', [

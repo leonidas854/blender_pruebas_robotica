@@ -15,7 +15,10 @@ for suffix in ["glb","fbx"]:
     else:
         bpy.ops.import_scene.fbx(filepath=str(path))
     rigs=[o for o in bpy.context.scene.objects if o.type=="ARMATURE"]
-    meshes=[o for o in bpy.context.scene.objects if o.type=="MESH"]
+    meshes=[
+        o for o in bpy.context.scene.objects
+        if o.type=="MESH" and not any(c.name=="glTF_not_exported" for c in o.users_collection)
+    ]
     assert rigs and len(rigs[0].data.bones)>=50,f"Rig ausente/incompleto en {suffix}"
     assert len(meshes)>100,f"Exportación incompleta en {suffix}"
     for rig in rigs:

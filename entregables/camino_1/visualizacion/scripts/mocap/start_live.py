@@ -11,7 +11,10 @@ def start():
     window=bpy.context.window
     if window is None:return .5
     layout=bpy.data.workspaces.get('Layout')
-    if layout:window.workspace=layout
+    if layout and window.workspace!=layout:
+        window.workspace=layout
+        # El contexto de pantalla se actualiza en el siguiente ciclo de UI.
+        return .1
     addon.prepare_view(bpy.context,'MATERIAL')
     if not addon.MOCAP_OT_start._active:
         bpy.ops.mocap.start()

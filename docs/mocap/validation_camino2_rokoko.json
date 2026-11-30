@@ -1,0 +1,36 @@
+{
+  "blend": "retargeting_humanoide.blend",
+  "provenance": "Rokoko FBX Export; Title y Author verificados. Captura previa no inferida.",
+  "sources": [
+    {
+      "path": "capturas/fbx/captura_rokoko_01.fbx",
+      "sha256": "1f8112a2baa594280aa34aba9649c444c9be23f9f8f5f0ff42691ded2a629b17",
+      "title": "Rokoko FBX Export",
+      "author": "Rokoko"
+    },
+    {
+      "path": "capturas/fbx/captura_rokoko_02.fbx",
+      "sha256": "435266fb49665605dd369d9e42bff65c010699993cb3c86ce1f8ca8fdda4aa2f",
+      "title": "Rokoko FBX Export",
+      "author": "Rokoko"
+    }
+  ],
+  "frames": 255,
+  "tpose_frame1_err_deg": {
+    "L": 0.0002,
+    "R": 0.0
+  },
+  "apose_frame10_dir_z": {
+    "L": -0.2039,
+    "R": -0.1894
+  },
+  "max_bone_length_drift_m": 1.4901161193847656e-07,
+  "finite_deformed_body": {
+    "1": true,
+    "10": true,
+    "40": true,
+    "120": true,
+    "255": true
+  },
+  "errors": []
+}

@@ -76,6 +76,28 @@ def torso_axes(p):
     up = unit(cross(left, back))
     return left, back, up
 
+def arm_reference(p):
+    """Marco corporal completo o aproximación erguida para captura sentada.
+
+    Sin caderas no se observa la inclinación adelante/atrás del torso.
+    Usar la línea de hombros y la vertical de cámara; no inventar codos,
+    muñecas ni puntos de cadera. El consumidor conserva la pose del torso.
+    """
+    try:
+        if norm(sub(p[11], p[12])) < .1:
+            return None, 'unavailable'
+        try:
+            return torso_axes(p), 'torso'
+        except (KeyError, ValueError):
+            left = unit(sub(p[11], p[12]))
+            back = cross((0., 0., 1.), left)
+            if norm(back) < .2:
+                return None, 'unavailable'
+            back = unit(back)
+            return (left, back, unit(cross(left, back))), 'shoulders'
+    except (KeyError, ValueError):
+        return None, 'unavailable'
+
 def joint_angles(p):
     """Hombro: pitch adelante y roll hacia izquierda en marco del torso.
 
@@ -89,8 +111,8 @@ def joint_angles(p):
             a,b,c = (p[i] for i in ids)
             out[label+'_flex'] = angle(sub(b,a),sub(c,b))
         except (KeyError,ValueError): pass
-    try: axes = torso_axes(p)
-    except (KeyError,ValueError): return out
+    axes, _ = arm_reference(p)
+    if axes is None:return out
     for side, a,b in [('left',11,13),('right',12,14)]:
         try:
             d = unit(sub(p[b],p[a]))
@@ -150,6 +172,9 @@ class PacketBuilder:
 
 def finite(x): return isinstance(x,(int,float)) and not isinstance(x,bool) and math.isfinite(x)
 def validate(p):
+    if isinstance(p,dict) and 'face' in p:
+        from mocap.face import validate_face
+        validate_face(p['face'])
     if not isinstance(p,dict) or p.get('schema_version')!=1: raise ValueError('Esquema desconocido')
     if p.get('coordinate_space')!='mediapipe_world_m': raise ValueError('Se requieren world landmarks')
     if not isinstance(p.get('session_id'),str) or not 1<=len(p['session_id'])<=100: raise ValueError('Sesión inválida')
@@ -165,6 +190,9 @@ def validate(p):
         if not all(finite(v.get(k)) for k in ('x','y','z','visibility')): raise ValueError('Landmark no finito')
         if not 0<=v['visibility']<=1 or any(abs(v[k])>20 for k in ('x','y','z')): raise ValueError('Fuera de rango')
     if not isinstance(p.get('joint_rotations'),dict): raise ValueError('Rotaciones inválidas')
+    if 'hands' in p:
+        from mocap.hands import validate_hands
+        validate_hands(p['hands'])
     for key,value in p['joint_rotations'].items():
         if key.endswith('_quaternion'):
             if not isinstance(value,(list,tuple)) or len(value)!=4 or not all(finite(v) for v in value) or abs(norm(value)-1)>.001:

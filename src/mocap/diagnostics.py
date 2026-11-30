@@ -3,6 +3,7 @@ import json
 import time
 import math
 from pathlib import Path
+from mocap.core import arm_reference, points_blender
 
 
 def tracking_quality(packet):
@@ -17,6 +18,25 @@ def tracking_quality(packet):
     quality['visible'] = len(visible)
     quality['state'] = ('SIN POSE' if not packet.get('tracking') else
                         'OK' if all(quality[name] for name in regions) else 'PARCIAL')
+    axes, reference = arm_reference(points_blender({'landmarks': landmarks}))
+    quality['arm_reference'] = reference
+    for side in ('left', 'right'):
+        quality[side+'_arm_ready'] = axes is not None and quality[side+'_arm']
+        wrist=15 if side=='left' else 16
+        quality[side+'_arm_estimated'] = axes is not None and wrist in visible and not quality[side+'_arm']
+    if not packet.get('tracking'):
+        quality['hint'] = 'Sin persona detectada: entra en el encuadre y mejora la luz.'
+    elif axes is None:
+        quality['hint'] = 'Brazos retenidos: muestra ambos hombros separados y de frente.'
+    elif not (quality['left_arm'] and quality['right_arm']):
+        missing = ', '.join(label for i, label in ((13,'codo I'),(15,'muneca I'),(14,'codo D'),(16,'muneca D')) if i not in visible)
+        quality['hint'] = 'Baja confianza: '+missing+'. Incluyelos en el encuadre.'
+    else:
+        quality['hint'] = 'Brazos observables. Para cuerpo completo, incluye tambien los pies.'
+    if reference == 'shoulders':
+        quality['hint'] = 'MEDIO CUERPO (torso aprox.) | '+quality['hint']
+    if any(quality[side+'_arm_estimated'] for side in ('left','right')):
+        quality['hint'] = 'Blender: codo estimado con muneca visible. '+quality['hint']
     return quality
 
 

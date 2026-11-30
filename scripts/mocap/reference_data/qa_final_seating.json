@@ -1,0 +1,44 @@
+{
+  "floating": [
+    {
+      "object": "Live_Laton",
+      "center": [
+        -0.081,
+        -0.14,
+        1.046
+      ]
+    },
+    {
+      "object": "Live_Bordado",
+      "center": [
+        -0.142,
+        -0.177,
+        0.836
+      ]
+    },
+    {
+      "object": "Live_Bordado",
+      "center": [
+        -0.14,
+        -0.177,
+        0.792
+      ]
+    },
+    {
+      "object": "Live_Bordado",
+      "center": [
+        -0.138,
+        -0.177,
+        0.748
+      ]
+    },
+    {
+      "object": "Live_Bordado",
+      "center": [
+        -0.138,
+        -0.177,
+        0.703
+      ]
+    }
+  ]
+}

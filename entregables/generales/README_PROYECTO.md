@@ -11,7 +11,7 @@ Proyecto integral de **Robótica y Visión Artificial** en **Blender 5.2.4 LTS +
 | `Makefile` | Orquestador de comandos (`make help`, pruebas, Blender GPU, Camino 1, Camino 2, reportes y entregables) |
 | **`entregables/`** | **Carpeta oficial de entrega** alineada a [`docs/consigna/entregables.pdf`](docs/consigna/entregables.pdf) (`generales/`, `camino_1/`, `camino_2/`, `historico_viajero/`) |
 | **`blender/`** | Todos los archivos `.blend` centralizados:<br>• `activos/`: escenas listas para trabajar (`avatar_mocap.blend`, `avatar_mocap_ligero.blend`, `avatar_retargeting.blend`, `prueba_A_sintetica.blend`, `viajero_v2_esculpido.blend`, `viajero_v1_final.blend`)<br>• `etapas_v1/`, `etapas_v2/`, `materiales/`, `historico/` |
-| **`capturas/`** | Insumos de captura de movimiento:<br>• `videos/`: videos personales grabados (`captura_persona_01.mp4`, `captura_persona_02.mp4`)<br>• `fbx/`: capturas QuickMagic/Newton (`captura_quickmagic_01.fbx`, `captura_quickmagic_02.fbx`)<br>• `bvh/` y `datos/`: fixtures y telemetrías generadas |
+| **`capturas/`** | Insumos de captura de movimiento:<br>• `videos/`: videos personales grabados (`captura_persona_01.mp4`, `captura_persona_02.mp4`)<br>• `fbx/`: capturas Rokoko/Newton (`captura_rokoko_01.fbx`, `captura_rokoko_02.fbx`)<br>• `bvh/` y `datos/`: fixtures y telemetrías generadas |
 | **`src/`** | Código fuente del sistema Mocap:<br>• `src/mocap/`: núcleo matemático (cuaterniones, One Euro Filter, contrato UDP, adaptador Blender)<br>• `src/camino_1/`: `mocap_producer.py`, `blender_consumer_modal.py`, `bake_mocap_recording.py`, `ros2_bridge.py`<br>• `src/camino_2/`: `retarget_industrial.py`, `extract_joint_angles.py` |
 | `scripts/` | Scripts auxiliares clasificados en `mocap/`, `viajero_v1/`, `viajero_v2/`, `reportes/`, `sistema/`, `archivo_robotica/` |
 | `referencias/` | Fotografías personales originales y fichas técnicas de diseño del personaje |
@@ -56,7 +56,7 @@ Guía actual: [webcam, materiales, esqueleto y brazos en ROS2](docs/mocap/GUIA_U
    make mocap-video VIDEO=capturas/videos/captura_persona_01.mp4
    make mocap-webcam CAM=0 SECONDS=90                # Sesión en vivo con webcam + grabación
    ```
-   La webcam muestra esqueleto, FPS y confianza por zona. El retargeting ajusta las manos al torso y suaviza saltos; `make mocap-contact-test` permite comprobar el gesto de mano al pecho sin cámara (fixture sintético). Cada ejecución crea una carpeta nueva; para los hombros deben verse también las caderas. `PREVIEW_FLAGS=--mirror-preview` espeja solo la vista.
+   La webcam muestra esqueleto, FPS y confianza por zona. El retargeting ajusta las manos al torso y suaviza saltos; `make mocap-contact-test` permite comprobar el gesto de mano al pecho sin cámara (fixture sintético). Cada ejecución crea una carpeta nueva. Sin caderas visibles se activa el modo de medio cuerpo, con referencia aproximada de hombros; deben verse ambos hombros y el codo y muñeca del brazo que se mueve. `PREVIEW_FLAGS=--mirror-preview` espeja solo la vista.
 3. Para hornear una grabación `.jsonl` y/o levantar el puente ROS 2:
    ```bash
    make mocap-bake RECORDING=capturas/datos/captura_personal.jsonl OUT_BLEND=blender/activos/captura_01.blend
@@ -65,11 +65,11 @@ Guía actual: [webcam, materiales, esqueleto y brazos en ROS2](docs/mocap/GUIA_U
 
 Para **ROS2 real con ambos brazos en RViz**, detener primero el puente JSON y ejecutar `make ros2-view`. Con el productor funcionando, `make ros2-check` comprueba `/joint_states`, límites y transformaciones. `make ros2-test` ejecuta la prueba sintética aislada. Se usa ROS2 Humble local o el contenedor existente `ros2dev`; el URDF es didáctico y no controla actuadores físicos.
 
-### Camino 2: Flujo Industrial (QuickMagic / FreeMoCap) + ROS 2
+### Camino 2: Flujo Industrial (Rokoko / FreeMoCap) + ROS 2
 
 ```bash
 # Retargeting de FBX real (ajustar MAP y CAL_FRAME al esqueleto fuente)
-make retarget-fbx FBX_SOURCE=capturas/fbx/captura_quickmagic_01.fbx MAP=src/mocap/bone_map_quickmagic.json CAL_FRAME=1 OUT_BLEND=blender/activos/retargeting_real_01.blend
+make retarget-fbx FBX_SOURCE=capturas/fbx/captura_rokoko_01.fbx MAP=src/mocap/bone_map_rokoko.json CAL_FRAME=1 OUT_BLEND=blender/activos/retargeting_real_01.blend
 
 # Extraer telemetría articular en radianes para ROS 2
 make extract-telemetry BLEND_RETARGET=blender/activos/avatar_retargeting.blend OUT_CSV=capturas/datos/joint_telemetry_ros.csv
@@ -92,7 +92,11 @@ make clean                # Eliminar temporales (tmp/, __pycache__, *.blend1)
 
 Ejecuta `make verify-entregables` o consulta [`entregables/README_ENTREGABLES.md`](entregables/README_ENTREGABLES.md) para ver el tablero completo (14/14 `[LISTO]`).
 
-- **Generales (`entregables/generales/`):** `avatar_humanoide.blend`, `avatar_humanoide_ligero.blend`, `foto_personal_referencia.png`, `presentacion_defensa.pptx/.pdf` (defensa de 7 min + Minuto 8), `video_demostrativo_mocap.mp4` (split-screen sincronizado con telemetría), `Guia_de_Defensa.pdf` y `README.md`.
+- **Generales (`entregables/generales/`):** `avatar_humanoide.blend`, `avatar_humanoide_ligero.blend`, `presentacion_defensa.pptx/.pdf` (defensa de 7 min + Minuto 8), `Guia_de_Defensa.pdf` y `README.md`.
 - **Camino 1 (`entregables/camino_1/`):** `spec.md`, `prompt_history_ai.md`, `mocap_producer.py` (con `--annotate-video`), `blender_consumer_modal.py`, `bake_mocap_recording.py`, `ros2_bridge.py`, `teleop_joint_state_payload.json` (real), `Informe_Camino_A.pdf`, `avatar_mocap_persona_01/02.blend` y videos/JSONLs reales (`254/254` y `229/229` frames).
-- **Camino 2 (`entregables/camino_2/`):** `informe_comparativo_industrial.pdf` (con gráficas reales Camino 1 vs QuickMagic), `animacion_capturada_quickmagic_01/02.fbx`, `bone_map_quickmagic.json`, `retarget_industrial.py` (calibración `--align-rest-directions` T-Pose ↔ A-Pose), `retargeting_humanoide.blend` (`255` f) + `02.blend` (`137` f), `extract_telemetry_ros.py` y `joint_telemetry_ros.csv`.
+- **Camino 2 (`entregables/camino_2/`):** `informe_comparativo_industrial.pdf` (con gráficas reales Camino 1 vs Rokoko), `animacion_capturada_rokoko_01/02.fbx`, `bone_map_rokoko.json`, `retarget_industrial.py` (calibración `--align-rest-directions` T-Pose ↔ A-Pose), `retargeting_humanoide.blend` (`255` f) + `02.blend` (`137` f), `extract_telemetry_ros.py` y `joint_telemetry_ros.csv`.
 - **Nota sobre grabación en vivo adicional:** `video_demostrativo_mocap.mp4` ya combina de forma verificable los dos videos reales, Blender y telemetría ROS 2; antes de la defensa presencial puede complementarse opcionalmente con una captura de webcam en vivo con `make mocap-webcam`.
+
+Las fotografías originales, las primeras entregas de `privado_local/` y la demostración oficial se incluyen por autorización del usuario para revisión del ingeniero. Las grabaciones de prueba siguen excluidas. El maestro `avatar_humanoide.blend` conserva las referencias personales; las variantes expresiva y de escultura continúan sin fotografías incrustadas. Los FBX de Camino 2 son exportaciones de **Rokoko** (Title y Author verificados), antes mal atribuidas a QuickMagic.
+
+Para revisar la entrega, comenzar por [entregables/README_ENTREGABLES.md](entregables/README_ENTREGABLES.md). Las cinco fotos iniciales están en [referencias/fotografias_originales/](referencias/fotografias_originales/) y los antecedentes se explican en [privado_local/README.md](privado_local/README.md).

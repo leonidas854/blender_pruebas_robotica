@@ -3,7 +3,7 @@
 # install_blender_robotics.sh
 # Script de instalación y configuración integral para Blender, MCP,
 # aceleración NVIDIA OptiX y pipeline de caracterización robótica con IA.
-# Sistema objetivo: Arch Linux + NVIDIA RTX 4070 Laptop GPU + Blender 3.6 LTS
+# Sistema objetivo: Arch Linux + NVIDIA RTX 4070 Laptop GPU + Blender 5.2 LTS
 # ==============================================================================
 
 set -e
@@ -24,13 +24,13 @@ echo -e "${BLUE}================================================================
 
 # 1. Verificar Blender
 echo -e "\n${YELLOW}[1/7] Verificando instalación de Blender...${NC}"
-BLENDER_PATH="/usr/local/bin/blender"
+BLENDER_PATH="/opt/blender-lts/blender"
 if [ ! -x "$BLENDER_PATH" ]; then
     BLENDER_PATH=$(which blender 2>/dev/null || true)
 fi
 
 if [ -z "$BLENDER_PATH" ]; then
-    echo -e "${RED}[!] Blender no encontrado en /usr/local/bin/blender ni en el PATH.${NC}"
+    echo -e "${RED}[!] Blender no encontrado en /opt/blender-lts/blender ni en el PATH.${NC}"
     echo -e "[*] Asegúrate de tener Blender instalado en tu sistema."
     exit 1
 fi
@@ -70,14 +70,15 @@ if [ ! -d ".venv" ]; then
     "$UV_BIN" venv .venv --python 3.11
 fi
 
-echo -e "[*] Instalando librerías científicas y de visión por computador..."
+echo -e "[*] Instalando librerías científicas, visión por computador y reportes..."
 "$UV_BIN" pip install --python .venv/bin/python \
-    opencv-python \
-    mediapipe \
-    numpy \
+    -r config/requirements-mocap.txt \
+    -r config/requirements-report.txt \
     scipy \
     trimesh \
     pillow \
+    matplotlib \
+    pyyaml \
     requests \
     fastmcp \
     mcp \
@@ -95,14 +96,11 @@ echo -e "${GREEN}[+] Modelo neuronal listo: models/face_landmarker.task${NC}"
 
 # 6. Instalar y configurar Add-on MCP en Blender y aceleración OptiX
 echo -e "\n${YELLOW}[6/7] Configurando Blender (Add-on MCP, Rigify, MeasureIt y GPU OptiX)...${NC}"
-ADDON_DIR="$HOME/.config/blender/3.6/scripts/addons"
+ADDON_DIR="$HOME/.config/blender/5.2/scripts/addons"
 mkdir -p "$ADDON_DIR"
 
 # Instalar addon mcp-for-blender
 .venv/bin/mcp-for-blender install-addon >/dev/null 2>&1 || true
-if [ -f "$HOME/.config/blender/5.2/scripts/addons/blender_mcp.py" ] && [ ! -f "$ADDON_DIR/blender_mcp.py" ]; then
-    cp -f "$HOME/.config/blender/5.2/scripts/addons/blender_mcp.py" "$ADDON_DIR/blender_mcp.py"
-fi
 
 # Guardar configuración en Blender
 "$BLENDER_PATH" -b --python-expr "
@@ -136,7 +134,7 @@ except Exception as e:
 bpy.ops.wm.save_userpref()
 " >/dev/null 2>&1
 
-echo -e "${GREEN}[+] Blender 3.6 configurado con Addons y NVIDIA GeForce RTX 4070 (OptiX).${NC}"
+echo -e "${GREEN}[+] Blender 5.2 configurado con Addons y NVIDIA GeForce RTX 4070 (OptiX).${NC}"
 
 # 7. Registrar servidor MCP en Antigravity
 echo -e "\n${YELLOW}[7/7] Registrando servidor MCP en Antigravity (~/.gemini/config/mcp_config.json)...${NC}"
@@ -153,19 +151,20 @@ cat <<EOF > "$HOME/.gemini/config/mcp_config.json"
 EOF
 
 # Otorgar permisos de ejecución a los scripts
-chmod +x scripts/sistema/*.sh scripts/**/*.py 2>/dev/null || true
+chmod +x scripts/sistema/*.sh 2>/dev/null || true
 
 echo -e "\n${GREEN}===================================================================${NC}"
 echo -e "${GREEN}   ¡INSTALACIÓN Y CONFIGURACIÓN COMPLETADA CON ÉXITO!              ${NC}"
 echo -e "${GREEN}===================================================================${NC}"
 echo -e "Instrucciones de uso:"
-echo -e "  1. Para iniciar Blender con aceleración de GPU dedicada:"
-echo -e "     ${BLUE}./run_blender.sh${NC}"
-echo -e "  2. Para iniciar el servidor MCP dentro de Blender:"
+echo -e "  1. Para verificar el entorno completo:"
+echo -e "     ${BLUE}make check-env${NC}"
+echo -e "  2. Para iniciar Blender con aceleración de GPU dedicada:"
+echo -e "     ${BLUE}make blender-mocap${NC}  (o ${BLUE}./scripts/sistema/run_blender.sh${NC})"
+echo -e "  3. Para iniciar el servidor MCP dentro de Blender:"
 echo -e "     Abre Blender -> En el 3D Viewport presiona '${YELLOW}N${NC}' -> pestaña '${YELLOW}MCP for Blender${NC}' -> clic en '${GREEN}Start MCP Server${NC}'"
-echo -e "  3. Para probar la conexión MCP:"
-echo -e "     ${BLUE}.venv/bin/python scripts/test_blender_mcp.py${NC}"
+echo -e "     (o ejecuta: ${BLUE}/opt/blender-lts/blender -P scripts/viajero_v2/start_blender_mcp.py${NC})"
 echo -e "  4. Para caracterizar tu personaje robótico a partir de tu foto:"
-echo -e "     - Usando webcam:      ${BLUE}./characterize.sh --webcam${NC}"
-echo -e "     - Usando foto JPG/PNG: ${BLUE}./characterize.sh --image ruta/a/tu_foto.jpg${NC}"
+echo -e "     - Usando webcam:      ${BLUE}./scripts/sistema/characterize.sh --webcam${NC}"
+echo -e "     - Usando foto JPG/PNG: ${BLUE}./scripts/sistema/characterize.sh --image ruta/a/tu_foto.jpg${NC}"
 echo -e "${GREEN}===================================================================${NC}"

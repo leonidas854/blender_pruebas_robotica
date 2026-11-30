@@ -138,7 +138,7 @@ def _write_segment_frames(writer, v_lm, v_c1, v_c2, rows1, rows2, session_label,
                     (20, 35), cv2.FONT_HERSHEY_SIMPLEX, 0.62, BGR_TEXT, 2, cv2.LINE_AA)
         cv2.putText(canvas, 'C1: MediaPipe + 1-Euro', (W - 365, 35), cv2.FONT_HERSHEY_SIMPLEX, 0.45, BGR_CYAN, 1, cv2.LINE_AA)
         cv2.putText(canvas, '|', (W - 190, 35), cv2.FONT_HERSHEY_SIMPLEX, 0.45, BGR_MUTED, 1, cv2.LINE_AA)
-        cv2.putText(canvas, 'C2: QuickMagic FBX', (W - 178, 35), cv2.FONT_HERSHEY_SIMPLEX, 0.45, BGR_ORANGE, 1, cv2.LINE_AA)
+        cv2.putText(canvas, 'C2: Rokoko FBX', (W - 178, 35), cv2.FONT_HERSHEY_SIMPLEX, 0.45, BGR_ORANGE, 1, cv2.LINE_AA)
 
         f_lm = v_lm[min(i, len(v_lm) - 1)]
         f_c1 = v_c1[min(i, len(v_c1) - 1)]
@@ -147,7 +147,7 @@ def _write_segment_frames(writer, v_lm, v_c1, v_c2, rows1, rows2, session_label,
         labels = [
             ('1. Captura + Landmarks 2D', BGR_CYAN),
             ('2. Camino 1 Blender (1-Euro)', BGR_GREEN),
-            ('3. Camino 2 QuickMagic FBX', BGR_ORANGE),
+            ('3. Camino 2 Rokoko FBX', BGR_ORANGE),
         ]
         for x, fr, (lbl, col_bgr) in zip(xs, (f_lm, f_c1, f_c2), labels):
             canvas[y_panels + 24:y_panels + 24 + ph, x:x + pw] = _fit_panel(fr, pw, ph)
@@ -176,7 +176,7 @@ def _write_segment_frames(writer, v_lm, v_c1, v_c2, rows1, rows2, session_label,
             f"ROS 2 JointState [REP-103 rad]  |  t={float(r1['timestamp_s']):5.2f}s  |  "
             f"C1(MediaPipe): L_elb={float(r1['left_elbow_flex_rad']):.3f} R_elb={float(r1['right_elbow_flex_rad']):.3f} "
             f"L_sh={float(r1['left_shoulder_elevation_rad']):.3f}  |  "
-            f"C2(QuickMagic): L_elb={float(r2['left_elbow_flex_rad']):.3f} R_elb={float(r2['right_elbow_flex_rad']):.3f}"
+            f"C2(Rokoko): L_elb={float(r2['left_elbow_flex_rad']):.3f} R_elb={float(r2['right_elbow_flex_rad']):.3f}"
         )
         cv2.putText(canvas, msg1, (34, fy + 38), cv2.FONT_HERSHEY_SIMPLEX, 0.45, BGR_MINT, 1, cv2.LINE_AA)
         cv2.putText(
@@ -196,7 +196,7 @@ def main():
     m1 = json.loads((ROOT / 'docs/mocap/camino1_persona_01_metrics.json').read_text())
     m2 = json.loads((ROOT / 'docs/mocap/camino1_persona_02_metrics.json').read_text())
     modal = json.loads((ROOT / 'docs/mocap/validation_modal_lite.json').read_text())
-    qm = json.loads((ROOT / 'docs/mocap/validation_camino2_quickmagic.json').read_text())
+    qm = json.loads((ROOT / 'docs/mocap/validation_camino2_rokoko.json').read_text())
 
     v1_lm = _read_all_frames(ROOT / 'media/renders/mocap/camino1_landmarks_01.mp4')
     v1_c1 = _read_all_frames(ROOT / 'media/renders/mocap/camino1_blender_01.mp4')
@@ -212,10 +212,10 @@ def main():
 
     intro = _render_card_pil(
         'Gemelo Digital «Viajero entre Épocas» · Demo Camino 1 + Camino 2',
-        'Blender 5.2.4 LTS · MediaPipe Tasks · Filtro One Euro · UDP No Bloqueante · QuickMagic FBX · ROS 2 REP-103',
+        'Blender 5.2.4 LTS · MediaPipe Tasks · Filtro One Euro · UDP No Bloqueante · Rokoko FBX · ROS 2 REP-103',
         [
             f"• Camino 1 Real: {m1['tracked']}/{m1['frames']}f (17.75 ms) y {m2['tracked']}/{m2['frames']}f (18.41 ms) · Modal RTX 3070 máx {modal['max_tick_ms']:.3f} ms",
-            f"• Camino 2 QuickMagic: 51 huesos (con dedos) · Frame 1 T-Pose calibrada ({qm['tpose_frame1_err_deg']['L']}° L / {qm['tpose_frame1_err_deg']['R']}° R)",
+            f"• Camino 2 Rokoko: 51 huesos (con dedos) · Frame 1 T-Pose calibrada ({qm['tpose_frame1_err_deg']['L']}° L / {qm['tpose_frame1_err_deg']['R']}° R)",
             '• Comparación sincronizada cuadro a cuadro y telemetría ROS 2 en tiempo real.',
         ],
         ROOT / 'docs/mocap/charts/visual_evidence_strip.png',
@@ -225,7 +225,7 @@ def main():
         'Resumen Cuantitativo Medido · Pruebas y Entregables Verificados',
         'make test (12/12) · make test-blender (3/3) · ros2_bridge UDP 5006 (0% pérdida) · SHA-256 Verificado',
         [
-            '• Rango codo C1 (MediaPipe) 13.9°–98.0° vs C2 (QuickMagic FBX) 0.0°–143.1° (+45° en flexión Z frontal).',
+            '• Rango codo C1 (MediaPipe) 13.9°–98.0° vs C2 (Rokoko FBX) 0.0°–143.1° (+45° en flexión Z frontal).',
             '• Ambos caminos exportan telemetría REP-103 verificada hacia ROS 2 sin modificar los .blend originales.',
         ],
         ROOT / 'docs/mocap/charts/telemetry_comparison.png',
@@ -241,7 +241,7 @@ def main():
             writer.write(intro)
         _write_segment_frames(writer, v1_lm, v1_c1, v1_c2, r1_c1, r1_c2, 'Captura 01')
         _write_segment_frames(writer, v2_lm, v2_c1, v2_c2, r2_c1, r2_c2, 'Captura 02',
-                              qm_limit_note='QuickMagic 02 termina en F137 (hold)')
+                              qm_limit_note='Rokoko 02 termina en F137 (hold)')
         for _ in range(FPS * 4):
             writer.write(outro)
         writer.release()
