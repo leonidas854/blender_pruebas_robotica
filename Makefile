@@ -31,7 +31,7 @@ REPORT_OUT  ?= capturas/datos/sesion_personal.metrics.json
 OUT_BLEND   ?= blender/activos/captura_horneada_01.blend
 FBX_SOURCE  ?= capturas/fbx/captura_quickmagic_01.fbx
 BVH_SOURCE  ?= capturas/bvh/source_SYNTHETIC_NOT_FREEMOCAP.bvh
-MAP         ?= src/mocap/bone_map_viajero.json
+MAP         ?= src/mocap/bone_map_quickmagic.json
 CAL_FRAME   ?= 1
 SCALE       ?= 1.0
 PROVENANCE  ?= captura_real_local
@@ -68,10 +68,11 @@ setup-venv: ## Crear entorno virtual .venv e instalar dependencias de config/
 test: ## Ejecutar pruebas unitarias Python de Mocap (Camino 1 + protocolo UDP)
 	$(PYTHON) -m unittest discover -s tests -p test_mocap.py -v
 
-test-blender: ## Ejecutar pruebas headless en Blender (modal UDP, grabación y assets)
+test-blender: ## Ejecutar pruebas headless en Blender (modal UDP, grabación y retargeting Camino 2)
 	mkdir -p tmp/mocap
 	$(BLENDER) -b --python-exit-code 1 $(BLEND_MOCAP_LIGERO) -P scripts/mocap/test_modal_headless.py
 	$(BLENDER) -b --python-exit-code 1 $(BLEND_MOCAP_LIGERO) -P scripts/mocap/test_recording_blender.py
+	$(BLENDER) -b --python-exit-code 1 $(BLEND_RETARGET) -P scripts/mocap/test_retarget_quickmagic.py
 
 tree: ## Mostrar vista rápida de carpetas principales y archivos .blend
 	@find blender capturas src scripts docs media entregables -maxdepth 2 -not -path '*/__pycache__*' | sort
@@ -113,7 +114,7 @@ mocap-ros-bridge: ## Iniciar puente UDP 5006 -> JointState JSONL (o BRIDGE_FLAGS
 retarget-fbx: ## Retargeting Camino 2 desde FBX (FBX_SOURCE=..., MAP=..., CAL_FRAME=1)
 	$(BLENDER) -b $(BLEND_MOCAP) --python-exit-code 1 -P src/camino_2/retarget_industrial.py -- \
 		--source "$(FBX_SOURCE)" --map "$(MAP)" --calibration-frame $(CAL_FRAME) --scale $(SCALE) \
-		--provenance "$(PROVENANCE)" --output "$(OUT_BLEND)"
+		--align-rest-directions --overwrite --provenance "$(PROVENANCE)" --output "$(OUT_BLEND)"
 
 retarget-bvh: ## Retargeting Camino 2 desde BVH (BVH_SOURCE=..., MAP=..., CAL_FRAME=1)
 	$(BLENDER) -b $(BLEND_MOCAP) --python-exit-code 1 -P src/camino_2/retarget_industrial.py -- \

@@ -1,0 +1,22 @@
+{
+  "blend": "avatar_retargeting.blend",
+  "provenance": "QuickMagic AI mocap FBX: captura_quickmagic_01.fbx (255 frames @ 30fps, Frame 1 T-Pose calibrated to RIG_Viajero A-Pose)",
+  "frames": 255,
+  "tpose_frame1_err_deg": {
+    "L": 0.0002,
+    "R": 0.0
+  },
+  "apose_frame10_dir_z": {
+    "L": -0.2039,
+    "R": -0.1894
+  },
+  "max_bone_length_drift_m": 1.4901161193847656e-07,
+  "finite_deformed_body": {
+    "1": true,
+    "10": true,
+    "40": true,
+    "120": true,
+    "255": true
+  },
+  "errors": []
+}
