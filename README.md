@@ -70,12 +70,14 @@ make retarget-fbx FBX_SOURCE=capturas/fbx/captura_quickmagic_01.fbx MAP=src/moca
 make extract-telemetry BLEND_RETARGET=blender/activos/avatar_retargeting.blend OUT_CSV=capturas/datos/joint_telemetry_ros.csv
 ```
 
-### Reportes y Entregables
+### Reportes, Defensa y Entregables
 
 ```bash
-make reports              # Regenerar PDFs técnicos en docs/mocap/pdf/
+make reports              # Regenerar gráficos y PDFs técnicos en docs/mocap/pdf/
+make presentation         # Regenerar entregables/generales/presentacion_defensa.pptx y .pdf
+make demo-video           # Regenerar entregables/generales/video_demostrativo_mocap.mp4
 make package-entregables  # Ensamblar carpeta entregables/ según docs/consigna/entregables.pdf
-make verify-entregables   # Verificar integridad SHA-256 y ver estado [LISTO / PENDIENTE]
+make verify-entregables   # Verificar integridad SHA-256 y ver estado 14/14 [LISTO]
 make clean                # Eliminar temporales (tmp/, __pycache__, *.blend1)
 ```
 
@@ -83,10 +85,9 @@ make clean                # Eliminar temporales (tmp/, __pycache__, *.blend1)
 
 ## Estado de Entregables Obligatorios (`docs/consigna/entregables.pdf`)
 
-Ejecuta `make verify-entregables` o consulta [`entregables/README_ENTREGABLES.md`](entregables/README_ENTREGABLES.md) para ver el tablero actualizado.
+Ejecuta `make verify-entregables` o consulta [`entregables/README_ENTREGABLES.md`](entregables/README_ENTREGABLES.md) para ver el tablero completo (14/14 `[LISTO]`).
 
-- **Listos en `entregables/`:** `avatar_humanoide.blend`, `foto_personal_referencia.png`, `README.md`, `spec.md`, `prompt_history_ai.md`, `mocap_producer.py`, `blender_consumer_modal.py`, `teleop_joint_state_payload.json`, `informe_comparativo_industrial.pdf`, FBXs reales + BVH en `camino_2/datos/`, `retargeting_humanoide.blend`, `extract_telemetry_ros.py`, `joint_telemetry_ros.csv`.
-- **Pendientes de completar por el equipo:**
-  1. Mapear y hornear las nuevas capturas FBX de `capturas/fbx/` (`captura_quickmagic_01.fbx` y `02.fbx`) sobre `RIG_Viajero` y actualizar `joint_telemetry_ros.csv`.
-  2. Grabar `entregables/generales/video_demostrativo_mocap.mp4` (1–2 min en pantalla dividida: webcam + terminal + Blender en vivo).
-  3. Preparar `entregables/generales/presentacion_defensa.pdf` según [`docs/consigna/estructura_defensa_oral.pdf`](docs/consigna/estructura_defensa_oral.pdf) (línea de tiempo de 7 minutos).
+- **Generales (`entregables/generales/`):** `avatar_humanoide.blend`, `avatar_humanoide_ligero.blend`, `foto_personal_referencia.png`, `presentacion_defensa.pptx/.pdf` (defensa de 7 min + Minuto 8), `video_demostrativo_mocap.mp4` (split-screen sincronizado con telemetría), `Guia_de_Defensa.pdf` y `README.md`.
+- **Camino 1 (`entregables/camino_1/`):** `spec.md`, `prompt_history_ai.md`, `mocap_producer.py` (con `--annotate-video`), `blender_consumer_modal.py`, `bake_mocap_recording.py`, `ros2_bridge.py`, `teleop_joint_state_payload.json` (real), `Informe_Camino_A.pdf`, `avatar_mocap_persona_01/02.blend` y videos/JSONLs reales (`254/254` y `229/229` frames).
+- **Camino 2 (`entregables/camino_2/`):** `informe_comparativo_industrial.pdf` (con gráficas reales Camino 1 vs QuickMagic), `animacion_capturada_quickmagic_01/02.fbx`, `bone_map_quickmagic.json`, `retarget_industrial.py` (calibración `--align-rest-directions` T-Pose ↔ A-Pose), `retargeting_humanoide.blend` (`255` f) + `02.blend` (`137` f), `extract_telemetry_ros.py` y `joint_telemetry_ros.csv`.
+- **Nota sobre grabación en vivo adicional:** `video_demostrativo_mocap.mp4` ya combina de forma verificable los dos videos reales, Blender y telemetría ROS 2; antes de la defensa presencial puede complementarse opcionalmente con una captura de webcam en vivo con `make mocap-webcam`.

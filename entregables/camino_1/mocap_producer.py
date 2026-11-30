@@ -15,6 +15,60 @@ if str(SRC_DIR) not in sys.path:
 
 from mocap.core import PacketBuilder, encode, joint_state
 
+POSE_CONNECTIONS = (
+    (11, 12), (11, 23), (12, 24), (23, 24),
+    (11, 13), (13, 15), (15, 17), (15, 19), (15, 21), (17, 19),
+    (12, 14), (14, 16), (16, 18), (16, 20), (16, 22), (18, 20),
+    (23, 25), (25, 27), (27, 29), (27, 31), (29, 31),
+    (24, 26), (26, 28), (28, 30), (28, 32), (30, 32),
+    (0, 1), (1, 2), (2, 3), (3, 7), (0, 4), (4, 5), (5, 6), (6, 8), (9, 10),
+)
+
+
+def _draw_pose_overlay(cv2_mod, frame, landmarks_2d, frame_idx, fps, source_name):
+    """Dibuja landmarks 2D MediaPipe y telemetria sobre una copia del frame."""
+    annotated = frame.copy()
+    h, w = annotated.shape[:2]
+    pts = {}
+    if landmarks_2d:
+        for idx, lm in enumerate(landmarks_2d):
+            vis = getattr(lm, 'visibility', 1.0)
+            if vis is not None and vis < 0.35:
+                continue
+            px = max(0, min(w - 1, int(round(lm.x * w))))
+            py = max(0, min(h - 1, int(round(lm.y * h))))
+            pts[idx] = (px, py)
+        for a, b in POSE_CONNECTIONS:
+            if a in pts and b in pts:
+                cv2_mod.line(annotated, pts[a], pts[b], (64, 220, 255), 2, cv2_mod.LINE_AA)
+        for idx, xy in pts.items():
+            color = (0, 255, 140) if idx % 2 == 1 else (255, 170, 50)
+            cv2_mod.circle(annotated, xy, 4, color, -1, cv2_mod.LINE_AA)
+    cv2_mod.rectangle(annotated, (0, 0), (w, 52), (18, 22, 30), -1)
+    status = f'TRACK OK ({len(pts)} pts)' if landmarks_2d else 'NO POSE'
+    cv2_mod.putText(
+        annotated,
+        f'CAMINO 1 | {source_name} | F:{frame_idx:03d} | {fps:.1f}fps | {status}',
+        (10, 22),
+        cv2_mod.FONT_HERSHEY_SIMPLEX,
+        0.46,
+        (235, 240, 245),
+        1,
+        cv2_mod.LINE_AA,
+    )
+    cv2_mod.putText(
+        annotated,
+        'MediaPipe WORLD -> One Euro -> UDP 5005/5006 -> Blender + ROS2',
+        (10, 42),
+        cv2_mod.FONT_HERSHEY_SIMPLEX,
+        0.40,
+        (90, 225, 180),
+        1,
+        cv2_mod.LINE_AA,
+    )
+    return annotated
+
+
 def main():
     ap=argparse.ArgumentParser(description=__doc__)
     source_args=ap.add_mutually_exclusive_group()
@@ -31,17 +85,18 @@ def main():
     ap.add_argument('--sample',type=Path,help='Último JointState válido')
     ap.add_argument('--no-preview',action='store_true')
     ap.add_argument('--camera-output',type=Path,help='Guardar imagen de cámara/video en MP4; no graba Blender')
+    ap.add_argument('--annotate-video',type=Path,help='Guardar video anotado con esqueleto 2D MediaPipe en MP4')
     ap.add_argument('--report',type=Path,help='Métricas y procedencia de esta sesión, en JSON')
     args=ap.parse_args()
     if not math.isfinite(args.seconds) or args.seconds<0:ap.error('--seconds debe ser finito y >= 0')
-    if args.synthetic and args.camera_output:ap.error('--camera-output requiere cámara o video')
-    paths=[p.resolve() for p in (args.record,args.sample,args.camera_output,args.report) if p]
+    if args.synthetic and (args.camera_output or args.annotate_video):ap.error('--camera-output y --annotate-video requieren cámara o video')
+    paths=[p.resolve() for p in (args.record,args.sample,args.camera_output,args.annotate_video,args.report) if p]
     if args.camera_output:paths.append(args.camera_output.with_suffix('.frames.jsonl').resolve())
     if len(set(paths))!=len(paths):ap.error('Cada salida requiere una ruta diferente')
     if any(p.exists() for p in paths):ap.error('La salida ya existe; usar nombres nuevos para conservar la captura anterior')
     source='synthetic_fixture' if args.synthetic else ('video:'+args.video.name if args.video else 'webcam')
     builder=PacketBuilder(source,args.min_cutoff,args.beta)
-    writer=None;cap=None;detector=None;video_writer=None;video_index=None
+    writer=None;cap=None;detector=None;video_writer=None;video_index=None;annotate_writer=None
     count=0;tracked=0;durations=[];start=time.monotonic()
     sock=socket.socket(socket.AF_INET,socket.SOCK_DGRAM)
     try:
@@ -79,6 +134,7 @@ def main():
                 rgb=cv2.cvtColor(frame,cv2.COLOR_BGR2RGB)
                 result=detector.detect_for_video(mp.Image(image_format=mp.ImageFormat.SRGB,data=rgb),stamp)
                 points=[dict(x=p.x,y=p.y,z=p.z,visibility=p.visibility) for p in result.pose_world_landmarks[0]] if result.pose_world_landmarks else []
+                landmarks_2d=result.pose_landmarks[0] if result.pose_landmarks else []
                 if args.camera_output:
                     if video_writer is None:
                         args.camera_output.parent.mkdir(parents=True,exist_ok=True)
@@ -87,6 +143,12 @@ def main():
                         video_index=args.camera_output.with_suffix('.frames.jsonl').open('x',encoding='utf8')
                     video_writer.write(frame)
                     video_index.write(json.dumps(dict(frame_id=count,captured_timestamp_ms=captured_ms,video_time_s=count/fps))+'\n')
+                if args.annotate_video:
+                    if annotate_writer is None:
+                        args.annotate_video.parent.mkdir(parents=True,exist_ok=True)
+                        annotate_writer=cv2.VideoWriter(str(args.annotate_video),cv2.VideoWriter_fourcc(*'mp4v'),fps,(frame.shape[1],frame.shape[0]))
+                        if not annotate_writer.isOpened():raise RuntimeError('No se pudo crear MP4 anotado')
+                    annotate_writer.write(_draw_pose_overlay(cv2,frame,landmarks_2d,count,fps,source))
                 if not args.no_preview:
                     cv2.putText(frame,'Q: salir | WORLD landmarks | '+str(bool(points)),(15,30),cv2.FONT_HERSHEY_SIMPLEX,.65,(0,220,0),2)
                     cv2.imshow('Mocap Viajero - imagen sin espejo',frame)
@@ -116,10 +178,12 @@ def main():
         if writer:writer.close()
         if video_writer:video_writer.release()
         if video_index:video_index.close()
+        if annotate_writer:annotate_writer.release()
         sock.close()
     report=dict(source=source,session_id=builder.session,frames=count,tracked=tracked,elapsed_s=time.monotonic()-start,
                 mean_producer_ms=sum(durations)/len(durations) if durations else None,
                 camera_video=str(args.camera_output) if args.camera_output else None,
+                annotated_video=str(args.annotate_video) if args.annotate_video else None,
                 warning='Tiempo de productor, NO latencia extremo a extremo. MP4 a FPS nominal; marcas reales en .frames.jsonl.')
     if args.report:
         args.report.parent.mkdir(parents=True,exist_ok=True)

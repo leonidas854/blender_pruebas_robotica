@@ -6,12 +6,54 @@ from pathlib import Path
 import bpy
 from mathutils import Quaternion,Matrix
 
-def retarget(source,target,mapping,start,end,calibration_frame=1,root_motion=False):
-    """El frame de calibración debe representar la A-pose física del destino.
+ALIGNED_LIMB_PREFIXES = (
+    'upper_arm.', 'forearm.', 'hand.',
+    'thumb.', 'index.', 'middle.', 'ring.', 'pinky.',
+    'thigh.', 'shin.',
+)
 
-    Permite rest pose T distinta si la fuente se posa en A en ese frame.
-    No inferimos automáticamente que el primer frame sea una pose válida.
-    """
+
+def _calibrated_rest_orientations(source, target, mapping, ordered, align, dst_world, rest):
+    """Alinea las direcciones de reposo de extremidades al frame de calibración fuente (T-Pose <-> A-Pose)."""
+    cal_rest = dict(rest)
+    dir_fix = {}
+    for pb in ordered:
+        dst = pb.name
+        if dst not in mapping or not dst.startswith(ALIGNED_LIMB_PREFIXES):
+            continue
+        dst_bone = target.data.bones[dst]
+        dst_child = None
+        if dst.startswith('hand.'):
+            cand = 'middle.01.' + dst[-1]
+            if cand in mapping:
+                dst_child = cand
+        if dst_child is None:
+            dst_child = next((c.name for c in dst_bone.children if c.name in mapping), None)
+
+        src = mapping[dst]
+        src_pb = source.pose.bones[src]
+        src_head = source.matrix_world @ src_pb.head
+        v_src = None
+        if dst_child and mapping[dst_child] in source.pose.bones:
+            v_src = (source.matrix_world @ source.pose.bones[mapping[dst_child]].head) - src_head
+        elif len(src_pb.children) == 1:
+            v_src = (source.matrix_world @ src_pb.children[0].head) - src_head
+
+        if v_src is not None and v_src.length > 1e-5:
+            v_dst = target.matrix_world.to_3x3() @ (dst_bone.tail_local - dst_bone.head_local)
+            fix = v_dst.normalized().rotation_difference((align @ v_src).normalized()) if v_dst.length > 1e-5 else Quaternion()
+        elif pb.parent and pb.parent.name in dir_fix:
+            fix = dir_fix[pb.parent.name]
+        else:
+            fix = Quaternion()
+
+        dir_fix[dst] = fix
+        cal_rest[dst] = dst_world.inverted() @ fix @ dst_world @ rest[dst]
+    return cal_rest
+
+
+def retarget(source,target,mapping,start,end,calibration_frame=1,root_motion=False,align_rest_directions=False):
+    """El frame de calibración debe representar la postura base de referencia (A-pose o T-pose con align_rest_directions)."""
     for dst,src in mapping.items():
         if dst not in target.pose.bones or src not in source.pose.bones:raise ValueError(f'Mapa inválido: {dst} <- {src}')
     if any(abs(x-1)>1e-5 for x in target.scale):raise ValueError('Aplicar escala del destino')
@@ -37,6 +79,7 @@ def retarget(source,target,mapping,start,end,calibration_frame=1,root_motion=Fal
     target.animation_data_create();target.animation_data.use_nla=False
     target.animation_data.action=bpy.data.actions.new('B_Retarget_'+source.name)
     ordered=sorted(target.pose.bones,key=lambda b:len(b.parent_recursive))
+    cal_rest=_calibrated_rest_orientations(source,target,mapping,ordered,align,dst_world,rest) if align_rest_directions else dict(rest)
     root_name=mapping.get('pelvis');origin=source.matrix_world@source.pose.bones[root_name].head if root_name else None
     ratio=1.
     if root_motion:
@@ -50,7 +93,7 @@ def retarget(source,target,mapping,start,end,calibration_frame=1,root_motion=Fal
         for dst,src in mapping.items():
             q=src_world@source.pose.bones[src].matrix.to_quaternion()
             delta=align@(q@base[src].inverted())@align.inverted()
-            desired[dst]=dst_world.inverted()@delta@dst_world@rest[dst]
+            desired[dst]=dst_world.inverted()@delta@dst_world@cal_rest[dst]
         for pb in ordered:
             basis=current[pb.parent.name]@rest[pb.parent.name].inverted()@rest[pb.name] if pb.parent else rest[pb.name]
             pb.rotation_mode='QUATERNION'
@@ -71,7 +114,7 @@ def retarget(source,target,mapping,start,end,calibration_frame=1,root_motion=Fal
                 for fc in bag.fcurves:
                     for k in fc.keyframe_points:k.interpolation='LINEAR'
     s.frame_start=start;s.frame_end=end;s.frame_set(start)
-    return dict(mapped=len(mapping),frames=end-start+1,calibration_frame=calibration_frame,root_motion=root_motion)
+    return dict(mapped=len(mapping),frames=end-start+1,calibration_frame=calibration_frame,root_motion=root_motion,align_rest_directions=align_rest_directions)
 
 def main():
     p=argparse.ArgumentParser(description=__doc__)
@@ -79,9 +122,12 @@ def main():
     p.add_argument('--output',type=Path,required=True);p.add_argument('--rig',default='RIG_Viajero')
     p.add_argument('--scale',type=float,default=1.);p.add_argument('--calibration-frame',type=int,required=True)
     p.add_argument('--axis-forward',default='Y');p.add_argument('--axis-up',default='Z')
-    p.add_argument('--root-motion',action='store_true');p.add_argument('--provenance',required=True)
+    p.add_argument('--root-motion',action='store_true')
+    p.add_argument('--align-rest-directions',action='store_true',help='Corregir diferencia T-Pose / A-Pose alineando extremidades al frame de calibración')
+    p.add_argument('--overwrite',action='store_true',help='Permitir sobrescribir el .blend de salida')
+    p.add_argument('--provenance',required=True)
     a=p.parse_args(sys.argv[sys.argv.index('--')+1:]);before=set(bpy.data.objects)
-    if a.output.exists():raise FileExistsError('Elegir salida nueva; no sobrescribir escenas')
+    if a.output.exists() and not a.overwrite:raise FileExistsError('Elegir salida nueva; no sobrescribir escenas')
     if not a.source.is_file() or not a.map.is_file():raise FileNotFoundError('Falta fuente o mapa')
     if a.source.suffix.lower()=='.bvh':
         bpy.ops.import_anim.bvh(filepath=str(a.source.resolve()),global_scale=a.scale,axis_forward=a.axis_forward,axis_up=a.axis_up,update_scene_fps=True,update_scene_duration=True)
@@ -94,7 +140,7 @@ def main():
     if action is None:raise ValueError('La fuente no contiene una acción animada')
     start,end=map(int,action.frame_range)
     if not start<=a.calibration_frame<=end:raise ValueError('Frame de calibración fuera de la captura')
-    result=retarget(source,target,json.loads(a.map.read_text(encoding='utf8')),start,end,a.calibration_frame,a.root_motion)
+    result=retarget(source,target,json.loads(a.map.read_text(encoding='utf8')),start,end,a.calibration_frame,a.root_motion,align_rest_directions=a.align_rest_directions)
     target['mocap_provenance']=a.provenance
     for obj in set(bpy.data.objects)-before:
         obj.hide_render=True;obj.hide_set(True)

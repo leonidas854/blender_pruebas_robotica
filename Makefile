@@ -41,7 +41,7 @@ OUT_CSV     ?= capturas/datos/joint_telemetry_personal.csv
         blender-mocap blender-mocap-full blender-retarget blender-v2 blender-v1 \
         mocap-synthetic mocap-webcam mocap-video mocap-bake mocap-ros-bridge \
         retarget-fbx retarget-bvh extract-telemetry \
-        validate-v1 validate-v1-exports validate-v2 reports package-entregables verify-entregables clean
+        validate-v1 validate-v1-exports validate-v2 reports presentation demo-video package-entregables verify-entregables clean
 
 help: ## Mostrar esta ayuda con todos los comandos disponibles
 	@echo "================================================================================"
@@ -134,8 +134,14 @@ validate-v1: ## Validar escena Viajero v1 en Blender headless
 validate-v1-exports: ## Validar reimportación de exportaciones GLB/FBX de Viajero v1
 	$(BLENDER) -b --python-exit-code 1 -P scripts/viajero_v1/validate_exports_viajero.py
 
-reports: ## Regenerar informes PDF técnicos (Informe_Camino_A, reporte_herramienta, Guia_de_Defensa)
+reports: ## Regenerar gráficos y PDFs técnicos (Informe_Camino_A, reporte_herramienta, Guia_de_Defensa)
 	$(PYTHON) scripts/reportes/build_mocap_reports.py
+
+presentation: ## Regenerar presentación oral de defensa (PPTX + PDF) en entregables/generales/
+	$(PYTHON) scripts/reportes/build_presentation.py
+
+demo-video: ## Regenerar video demostrativo split-screen MP4 en entregables/generales/
+	$(PYTHON) scripts/reportes/build_demo_video.py
 
 package-entregables: ## Construir y actualizar carpeta entregables/ según docs/consigna/entregables.pdf
 	$(PYTHON) scripts/reportes/package_entregables.py

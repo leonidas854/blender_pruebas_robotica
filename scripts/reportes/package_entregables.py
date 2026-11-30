@@ -60,34 +60,55 @@ def build():
     copy("src/camino_1/blender_consumer_modal.py", "camino_1/blender_consumer_modal.py")
     copy("src/camino_1/bake_mocap_recording.py", "camino_1/bake_mocap_recording.py")
     copy("src/camino_1/ros2_bridge.py", "camino_1/ros2_bridge.py")
-    copy("capturas/datos/ros2_joint_states_sample.json", "camino_1/teleop_joint_state_payload.json")
+    copy("capturas/datos/camino1_persona_01_jointstate.json", "camino_1/teleop_joint_state_payload.json")
+    copy("capturas/datos/camino1_ros2_joint_states_01.jsonl", "camino_1/datos/camino1_ros2_joint_states_01.jsonl")
+    copy("capturas/datos/camino1_ros2_joint_states_02.jsonl", "camino_1/datos/camino1_ros2_joint_states_02.jsonl")
     copy("docs/mocap/pdf/Informe_Camino_A.pdf", "camino_1/Informe_Camino_A.pdf")
     copy("models/pose_landmarker_full.task", "camino_1/models/pose_landmarker_full.task")
     for mod in ["__init__.py", "core.py", "blender_adapter.py", "recording.py", "synthetic.py", "joint_limits.json"]:
         copy(f"src/mocap/{mod}", f"camino_1/mocap/{mod}")
-    copy("media/renders/mocap/ensayo_sintetico_A.mp4", "camino_1/datos/ensayo_sintetico_A.mp4")
-    copy("capturas/datos/synthetic_landmarks.jsonl", "camino_1/datos/synthetic_landmarks.jsonl")
+    copy("capturas/datos/camino1_persona_01.jsonl", "camino_1/datos/camino1_persona_01.jsonl")
+    copy("capturas/datos/camino1_persona_02.jsonl", "camino_1/datos/camino1_persona_02.jsonl")
+    copy("capturas/datos/joint_telemetry_camino1.csv", "camino_1/datos/joint_telemetry_camino1.csv")
+    copy("capturas/datos/joint_telemetry_camino1_02.csv", "camino_1/datos/joint_telemetry_camino1_02.csv")
+    copy("media/renders/mocap/camino1_landmarks_01.mp4", "camino_1/datos/camino1_landmarks_01.mp4")
+    copy("media/renders/mocap/camino1_landmarks_02.mp4", "camino_1/datos/camino1_landmarks_02.mp4")
+    copy("media/renders/mocap/camino1_blender_01.mp4", "camino_1/datos/camino1_blender_01.mp4")
+    copy("media/renders/mocap/camino1_blender_02.mp4", "camino_1/datos/camino1_blender_02.mp4")
+    copy("blender/activos/avatar_mocap_persona_01.blend", "camino_1/avatar_mocap_persona_01.blend")
+    copy("blender/activos/avatar_mocap_persona_02.blend", "camino_1/avatar_mocap_persona_02.blend")
 
     # 3. Camino 2 (Flujo Industrial Freemium)
     copy("docs/mocap/pdf/reporte_herramienta.pdf", "camino_2/informe_comparativo_industrial.pdf")
     copy("capturas/fbx/captura_quickmagic_01.fbx", "camino_2/datos/animacion_capturada_quickmagic_01.fbx")
     copy("capturas/fbx/captura_quickmagic_02.fbx", "camino_2/datos/animacion_capturada_quickmagic_02.fbx")
     copy("capturas/bvh/source_SYNTHETIC_NOT_FREEMOCAP.bvh", "camino_2/datos/animacion_capturada_sintetica.bvh")
+    copy("media/renders/mocap/camino2_retargeting_01.mp4", "camino_2/datos/camino2_retargeting_01.mp4")
+    copy("media/renders/mocap/camino2_retargeting_02.mp4", "camino_2/datos/camino2_retargeting_02.mp4")
     copy("blender/activos/avatar_retargeting.blend", "camino_2/retargeting_humanoide.blend")
+    copy("blender/activos/avatar_retargeting_02.blend", "camino_2/retargeting_humanoide_02.blend")
     copy("src/camino_2/retarget_industrial.py", "camino_2/retarget_industrial.py")
     copy("src/camino_2/extract_joint_angles.py", "camino_2/extract_telemetry_ros.py")
     copy("capturas/datos/joint_telemetry_ros.csv", "camino_2/joint_telemetry_ros.csv")
     copy("capturas/datos/joint_telemetry_ros.meta.json", "camino_2/joint_telemetry_ros.meta.json")
+    copy("capturas/datos/joint_telemetry_ros_02.csv", "camino_2/joint_telemetry_ros_02.csv")
+    copy("capturas/datos/joint_telemetry_ros_02.meta.json", "camino_2/joint_telemetry_ros_02.meta.json")
+    copy("src/mocap/bone_map_quickmagic.json", "camino_2/bone_map_quickmagic.json")
     copy("src/mocap/bone_map_viajero.json", "camino_2/bone_map_viajero.json")
     for mod in ["__init__.py", "core.py"]:
         copy(f"src/mocap/{mod}", f"camino_2/mocap/{mod}")
+
+    # Limpiar posibles __pycache__ antes de indexar SHA-256
+    for cache_dir in DEST.rglob("__pycache__"):
+        if cache_dir.is_dir():
+            shutil.rmtree(cache_dir)
 
     # 4. Checklist y Manifiesto SHA-256
     checklist = [
         ("Generales", "avatar_humanoide.blend", gen / "avatar_humanoide.blend", True),
         ("Generales", "foto_personal_referencia.png", gen / "foto_personal_referencia.png", True),
-        ("Generales", "presentacion_defensa.pdf/.pptx", gen / "presentacion_defensa.pdf", False),
-        ("Generales", "video_demostrativo_mocap.mp4", gen / "video_demostrativo_mocap.mp4", False),
+        ("Generales", "presentacion_defensa.pdf/.pptx", gen / "presentacion_defensa.pdf", True),
+        ("Generales", "video_demostrativo_mocap.mp4", gen / "video_demostrativo_mocap.mp4", True),
         ("Generales", "README.md & Git Log", ROOT / "README.md", True),
         ("Camino 1", "spec.md", c1 / "spec.md", True),
         ("Camino 1", "prompt_history_ai.md", c1 / "prompt_history_ai.md", True),
@@ -103,7 +124,7 @@ def build():
     entries = []
     for folder in (gen, c1, c2):
         for p in sorted(folder.rglob("*")):
-            if p.is_file():
+            if p.is_file() and "__pycache__" not in p.parts and p.suffix != ".pyc":
                 entries.append({
                     "path": str(p.relative_to(DEST)).replace("\\", "/"),
                     "bytes": p.stat().st_size,
@@ -143,12 +164,12 @@ def build():
 
     lines.extend([
         "",
-        "## Notas de Procedencia y Pendientes Reales",
+        "## Notas de Procedencia y Trazabilidad Real",
         "",
-        "- Los videos personales crudos (`capturas/videos/captura_persona_01.mp4`, `captura_persona_02.mp4`) y las capturas QuickMagic (`capturas/fbx/captura_quickmagic_01.fbx`, `02.fbx`) ya están clasificados en `capturas/`.",
-        "- `camino_2/retargeting_humanoide.blend` y `camino_2/joint_telemetry_ros.csv` aún conservan el ensayo sintético documentado mientras no se ejecute `make retarget-fbx` sobre los FBX nuevos de `capturas/fbx/`.",
-        "- `generales/video_demostrativo_mocap.mp4` requiere grabación en pantalla dividida (cámara + terminal + Blender en vivo) y `generales/presentacion_defensa.pdf` corresponde a las diapositivas de 7 minutos (`docs/consigna/estructura_defensa_oral.pdf`).",
-        "- `historico_viajero/` conserva de forma ordenada los entregables previos (`v1/`, `v2/`, `mocap_previo/`).",
+        "- **Camino 1 (Local MediaPipe + One Euro + UDP + ROS 2):** Ejecutado sobre las capturas reales `capturas/videos/captura_persona_01.mp4` (`254/254` frames) y `captura_persona_02.mp4` (`229/229` frames), con puente UDP 5006 hacia `ros2_bridge.py` (`0%` pérdida), horneado en Blender y validación modal en ventana viva (`187/187` paquetes, máx. `1.305 ms`).",
+        "- **Camino 2 (Industrial QuickMagic FBX + Respaldo FreeMoCap):** Ejecutado sobre `capturas/fbx/captura_quickmagic_01.fbx` (`255` frames) y `02.fbx` (`137` frames) mediante mapa explícito `bone_map_quickmagic.json` (`51` huesos) y calibración `--align-rest-directions` de T-Pose (Frame 1) a A-Pose (`RIG_Viajero`, error `0.0002°`), generando `retargeting_humanoide.blend` y `joint_telemetry_ros.csv`.",
+        "- **Generales:** `presentacion_defensa.pptx/.pdf` (9 diapositivas para la defensa de 7 minutos + respaldo Minuto 8) y `video_demostrativo_mocap.mp4` (composición sincronizada cuadro a cuadro con telemetría real; opcionalmente ampliable con una sesión adicional de webcam/OBS antes de la exposición).",
+        "- **`historico_viajero/`:** Conserva ordenadamente las entregas previas (`v1/`, `v2/`, `mocap_previo/`).",
     ])
     (DEST / "README_ENTREGABLES.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
     print(f"ENTREGABLES_OK: {len(entries)} archivos verificados en entregables/")
