@@ -1,0 +1,8 @@
+00:03.111  blend            | Read blend: "/tmp/viajero_optimizado_20261130/avatar_delivery.blend"
+BlenderMCP addon registered
+EXPRESSIVE_OK {"supported_expressions": 15, "missing_face_returns_neutral": true, "head_touch_wrist_error_m": [1.3328003749250113e-07, 5.4504256279764817e-08, 2.4273239482980896e-07, 0.025053574854069127]}
+HAIR_DYNAMICS_OK 6
+BlenderMCP addon unregistered
+Blender 5.2.5 LTS (hash 5f2fd03c4701 built 2026-11-24 02:15:05)
+
+Blender quit

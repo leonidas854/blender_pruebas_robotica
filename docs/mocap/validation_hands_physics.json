@@ -1,0 +1,109 @@
+{
+  "blend": "blender/activos/avatar_mocap_fisica.blend",
+  "frames": 90,
+  "frames_with_fingers": 28,
+  "unique_finger_poses": 28,
+  "missing_hands_held": true,
+  "contact_proxies_pass": true,
+  "mean_retarget_ms": 4.960652266658548,
+  "max_retarget_ms": 7.759011999951326,
+  "dynamic_objects": {
+    "dynamic_clothing": [
+      "Abrigo",
+      "Bolsillo_abrigo.L",
+      "Bolsillo_abrigo.R",
+      "Bufanda_cola",
+      "Ribete_abrigo.L",
+      "Ribete_abrigo.R"
+    ],
+    "hidden_inner_layers": [
+      "Camisa_manga.L",
+      "Camisa_manga.R"
+    ],
+    "masked_body_vertices": 18120,
+    "hand_vertices_reweighted": 4970
+  },
+  "triangles": 367960,
+  "qa_warnings": [
+    "Cuello_camisa.L: degenerate faces=0 zero-len edges=2",
+    "Cuello_camisa.L: duplicate verts=16 loose verts=0",
+    "Cuello_camisa.R: degenerate faces=0 zero-len edges=2",
+    "Cuello_camisa.R: duplicate verts=16 loose verts=0",
+    "Tapeta_cargo.L: 3 zero-area UV faces",
+    "Tapeta_cargo.L: degenerate faces=16 zero-len edges=16",
+    "Tapeta_cargo.L: duplicate verts=16 loose verts=0",
+    "Tapeta_cargo.R: 3 zero-area UV faces",
+    "Tapeta_cargo.R: degenerate faces=16 zero-len edges=16",
+    "Tapeta_cargo.R: duplicate verts=16 loose verts=0",
+    "Bolso_tapa: 5 zero-area UV faces",
+    "Bolso_tapa: degenerate faces=13 zero-len edges=16",
+    "Bolso_tapa: duplicate verts=16 loose verts=0",
+    "Bolsa_aux_tapa: 1 zero-area UV faces",
+    "Bolsa_aux_tapa: degenerate faces=16 zero-len edges=16",
+    "Bolsa_aux_tapa: duplicate verts=16 loose verts=0",
+    "Mocap_Cuerpo_Cerrado: 84 verts with >4 bone influences",
+    "Mocap_Cuerpo_Cerrado: ~35.87% UV overlap (ok only if mirrored/stacked on purpose; bakes break)",
+    "367960 tris > max_tris 300000: z-fighting/floating checks skipped"
+  ],
+  "finite_meshes": true,
+  "tracking_regression": {
+    "tests_passed": 35,
+    "recordings": [
+      {
+        "session": "20261130_104531_882091801",
+        "frames": 453,
+        "left_complete_observations": 108,
+        "left_updates_with_estimated_elbow": 176,
+        "right_updates": 249
+      },
+      {
+        "session": "20261130_104732_449462734",
+        "frames": 432,
+        "left_complete_observations": 91,
+        "left_updates_with_estimated_elbow": 120,
+        "right_updates": 152
+      }
+    ],
+    "note": "Actualizaciones con codo estimado no equivalen a observaciones completas. F\u00edsica puede retener objetivos sin soluci\u00f3n v\u00e1lida."
+  },
+  "inference_comparison": {
+    "frames": 45,
+    "warmup_excluded": 3,
+    "sequential_mean_ms": 181.4,
+    "parallel_mean_ms": 100.4,
+    "hands_each_run": 26
+  },
+  "parallel_producer": {
+    "source": "video:input.mp4",
+    "session_id": "872741cd-e606-4635-b4c7-afa4cee675c6",
+    "frames": 90,
+    "tracked": 90,
+    "elapsed_s": 10.339194842000325,
+    "effective_fps": 8.704735950230914,
+    "quality_frames": {
+      "torso": 0,
+      "left_arm": 29,
+      "right_arm": 0,
+      "left_arm_ready": 29,
+      "right_arm_ready": 0
+    },
+    "arm_reference_frames": {
+      "torso": 0,
+      "shoulders": 90,
+      "unavailable": 0
+    },
+    "hand_frames": {
+      "L": 28,
+      "R": 0
+    },
+    "skipped_camera_frames": 0,
+    "capture_resolution": [
+      1280,
+      720
+    ],
+    "mean_producer_ms": 109.40709731110272,
+    "camera_video": null,
+    "annotated_video": null,
+    "warning": "Tiempo de productor, NO latencia extremo a extremo. MP4 a FPS nominal; marcas reales en .frames.jsonl."
+  }
+}

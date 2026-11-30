@@ -2,7 +2,7 @@
   "date": "2026-11-30",
   "scope": "Pulido del flujo de captura de cuerpo completo de pie; sin cambios a mallas/pesos",
   "unit_tests": 17,
-  "headless_blender": "modal UDP, restauración de pose, grabación, retargeting QuickMagic y presets de vista: PASS",
+  "headless_blender": "modal UDP, restauración de pose, grabación, retargeting Rokoko y presets de vista: PASS",
   "gui_blender": {
     "sent": 153,
     "applied": 125,

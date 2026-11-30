@@ -1,0 +1,41 @@
+{
+  "references": [
+    {
+      "path": "referencias/personaje_aprobado/01_concepto_viajero_entre_epocas.png",
+      "role": "concepto principal: rostro, pelo, frente, perfil y vestuario",
+      "sha256": "b67f4051f02b64b9bddea99955b1f63b1bc8fac5a4f46b989a8b52aaa13606bb"
+    },
+    {
+      "path": "referencias/fichas_detalladas/ficha_04_bufanda_guantes_telas.png",
+      "role": "capas, guantes y telas",
+      "sha256": "d320a02516033cb02c5c68378fd01ab5920890d0e07487a998f871f0a0b3cb2d"
+    }
+  ],
+  "priority": "bocetos aprobados; originales personales reservados en local",
+  "preserved_originals": [
+    "blender/activos/viajero_v2_esculpido.blend",
+    "blender/activos/avatar_mocap.blend"
+  ],
+  "required_parts": [
+    "rostro",
+    "ojos",
+    "párpados",
+    "boca",
+    "gafas",
+    "cabello",
+    "abrigo",
+    "chaleco",
+    "bufanda",
+    "guantes",
+    "botas",
+    "bolso",
+    "talismán"
+  ],
+  "goals": {
+    "landmark_front_drift_fraction": 0.02,
+    "character_height_m": 1.8,
+    "dynamic_hair_roots_fixed": true,
+    "no_unobserved_face_animation": true
+  },
+  "note": "La geometría estimada desde una imagen no constituye fotogrametría ni certifica parecido exacto. Evaluar frente, perfil y expresiones combinadas."
+}
