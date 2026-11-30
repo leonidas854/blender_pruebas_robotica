@@ -16,7 +16,7 @@ if __name__=='__main__':
     import importlib
     old=getattr(bpy.types,'MOCAP_OT_start',None)
     if old and old._active:old.stop(bpy.context)
-    for name in ('mocap.stability','mocap.core','mocap.diagnostics','mocap.blender_adapter'):
+    for name in ('mocap.stability','mocap.core','mocap.face','mocap.face_retarget','mocap.hands','mocap.hand_retarget','mocap.physics','mocap.live_physics','mocap.diagnostics','mocap.blender_adapter'):
         importlib.reload(importlib.import_module(name))
 from mocap.core import Receiver
 from mocap.blender_adapter import Retargeter
@@ -44,7 +44,7 @@ def prepare_view(context, mode='MATERIAL'):
         space.shading.type='RENDERED' if mode=='RENDERED' else 'MATERIAL'
         space.shading.use_scene_lights=False
         space.shading.use_scene_world=False
-        space.overlay.show_overlays=True
+        space.overlay.show_overlays=mode=='SKELETON'
         space.overlay.show_extras=False
         space.overlay.show_relationship_lines=False
         space.overlay.show_floor=False
@@ -57,6 +57,7 @@ def prepare_view(context, mode='MATERIAL'):
         space.region_3d.view_rotation=Euler((math.pi/2,0,0)).to_quaternion()
         space.region_3d.view_location=(low+high)/2
         space.region_3d.view_distance=max(2.8,(high-low).length*1.5)
+        if hasattr(context.scene,'eevee'):context.scene.eevee.taa_samples=16
         area.tag_redraw()
 
 
@@ -87,6 +88,7 @@ class MOCAP_OT_start(bpy.types.Operator):
         if rig is None or rig.type!='ARMATURE':
             self.report({'ERROR'},'Rig no encontrado');return {'CANCELLED'}
         try:
+            rig['mocap_contact_mode']=context.scene.mocap_contact_mode
             retarget=Retargeter(rig,smoothing=True)
             receiver=Receiver(context.scene.mocap_port)
         except (OSError,ValueError) as exc:
@@ -105,7 +107,7 @@ class MOCAP_OT_start(bpy.types.Operator):
         MOCAP_OT_start._active=SimpleNamespace(receiver=receiver,retarget=retarget,timer=timer,
             previous_action=previous_action,previous_slot=previous_slot,previous_pose=previous_pose,previous_nla=previous_nla,
             last_ms=0.,last_count=0,token=self._token,events=0,timer_events=0,last_tick=0.,
-            packet=None,quality=None,started=time.monotonic(),bridge=None,bridge_check=0.)
+            packet=None,quality=None,started=time.monotonic(),bridge=None,bridge_check=0.,last_redraw=0.)
         context.window_manager.modal_handler_add(self)
         context.scene.mocap_status='Esperando UDP'
         return {'RUNNING_MODAL'}
@@ -137,9 +139,13 @@ class MOCAP_OT_start(bpy.types.Operator):
                 run.bridge=read_status(bpy.path.abspath(context.scene.mocap_bridge_status))
                 run.bridge_check=now
         except Exception as exc:
-            self.report({'ERROR'},str(exc));self.cancel(context);return {'CANCELLED'}
-        for area in context.screen.areas:
-            if area.type=='VIEW_3D':area.tag_redraw()
+            self.report({'ERROR'},str(exc));self.cancel(context)
+            context.scene.mocap_status='ERROR: '+str(exc)
+            return {'CANCELLED'}
+        if not run.receiver.stale or now-run.last_redraw>.5:
+            for area in context.screen.areas:
+                if area.type=='VIEW_3D':area.tag_redraw()
+            run.last_redraw=now
         return {'RUNNING_MODAL'}
 
     def cancel(self,context):
@@ -152,6 +158,7 @@ class MOCAP_OT_start(bpy.types.Operator):
         if run is None:return
         run.receiver.close();context.window_manager.event_timer_remove(run.timer)
         MOCAP_OT_start._active=None
+        run.retarget.face.restore()
         run.retarget.rig.animation_data.action=run.previous_action
         if run.previous_slot:run.retarget.rig.animation_data.action_slot=run.previous_slot
         run.retarget.rig.animation_data.use_nla=run.previous_nla
@@ -178,6 +185,7 @@ class MOCAP_PT_panel(bpy.types.Panel):
             col.operator('mocap.view',text=label,icon=icon).mode=mode
         col.separator();col.label(text='2. Captura',icon='CAMERA_DATA')
         col.prop(context.scene,'mocap_rig');col.prop(context.scene,'mocap_port')
+        col.prop(context.scene,'mocap_contact_mode')
         row=col.row(align=True);row.operator('mocap.start');row.operator('mocap.stop')
         run=MOCAP_OT_start._active
         box=col.box()
@@ -186,6 +194,13 @@ class MOCAP_PT_panel(bpy.types.Panel):
             box.label(text=f'{run.last_count} huesos | actualización {run.last_ms:.1f} ms')
             if run.retarget.held_arms:
                 box.label(text='Brazo retenido: '+', '.join(run.retarget.held_arms),icon='ERROR')
+            if run.retarget.estimated_arms:
+                box.label(text='Codo estimado: '+', '.join(run.retarget.estimated_arms),icon='INFO')
+            box.label(text='Dedos observados: '+(', '.join(run.retarget.tracked_hands) or 'ninguno'))
+            box.label(text='Expresiones: '+('recibiendo' if run.retarget.face.observed else 'sin rostro'))
+            box.label(text='Física en vivo: colisiones + resortes')
+            if run.retarget.physics.contacts:
+                box.label(text='Contacto: '+', '.join(sorted(set(run.retarget.physics.contacts))))
             if run.retarget.limited:box.label(text='Suavizando movimiento rápido')
             if run.retarget.contact_adjusted:box.label(text='Mano ajustada al torso: '+', '.join(run.retarget.contact_adjusted))
             box.label(text=f"Paquetes {run.receiver.stats['received']} | rechazados {run.receiver.stats['rejected']}")
@@ -195,11 +210,14 @@ class MOCAP_PT_panel(bpy.types.Panel):
                 box.label(text=f'Edad del paquete: {age:.0f} ms')
             if run.quality:
                 box.label(text=f"{run.quality['state']} | visibles {run.quality['visible']}/33")
+                if run.quality['arm_reference']=='shoulders':
+                    box.label(text='Medio cuerpo: referencia de hombros',icon='INFO')
+                    box.label(text='Torso retenido; inclinación aproximada')
                 for name,label in [('torso','Torso'),('left_arm','Brazo izquierdo'),('right_arm','Brazo derecho'),('legs','Piernas')]:
                     box.label(text=label+(': OK' if run.quality[name] else ': oculto / baja confianza'))
             bridge=run.bridge
         else:
-            box.label(text='Receptor detenido');bridge=None
+            box.label(text=context.scene.mocap_status);bridge=None
         col.separator();box=col.box();box.label(text='3. ROS2 / brazos',icon='CONSTRAINT_BONE')
         if bridge:
             box.label(text='ROS2: /joint_states' if bridge['mode']=='ros2' else 'Solo JSON (ROS2 apagado)')
@@ -217,6 +235,10 @@ class MOCAP_PT_panel(bpy.types.Panel):
         col.label(text='ESC detiene UDP; Q cierra webcam.')
 
 CLASSES=(MOCAP_OT_view,MOCAP_OT_start,MOCAP_OT_stop,MOCAP_PT_panel)
+def update_contact(scene,context):
+    rig=bpy.data.objects.get(scene.mocap_rig)
+    if rig:rig['mocap_contact_mode']=scene.mocap_contact_mode
+
 def register():
     old=getattr(bpy.types,'MOCAP_OT_start',None)
     if old and old._active:old.stop(bpy.context)
@@ -226,6 +248,9 @@ def register():
     bpy.types.Scene.mocap_rig=bpy.props.StringProperty(name='Armature',default='RIG_Viajero')
     bpy.types.Scene.mocap_port=bpy.props.IntProperty(name='Puerto',default=5005,min=1024,max=65535)
     bpy.types.Scene.mocap_status=bpy.props.StringProperty(default='Detenido')
+    bpy.types.Scene.mocap_contact_mode=bpy.props.EnumProperty(name='Contacto',items=[
+        ('SOFT','Suave','Corregir contactos conservando el movimiento observado'),
+        ('OFF','Libre','Seguir el gesto sin correcciones de contacto de brazos')],default='SOFT',update=update_contact)
     bpy.types.Scene.mocap_bridge_status=bpy.props.StringProperty(name='Estado puente',subtype='FILE_PATH',default=str(ROOT/'tmp/mocap/bridge_status.json'))
     for cls in CLASSES:bpy.utils.register_class(cls)
 

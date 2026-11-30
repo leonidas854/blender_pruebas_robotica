@@ -13,6 +13,22 @@ from mocap.core import Receiver,joint_state
 from mocap.diagnostics import write_status,tracking_quality,JointMotionFilter
 from mocap.stability import PoseGuard
 
+def _rest_positions(limits):
+    """Pose neutra dentro de límites para inicializar TF antes del primer paquete."""
+    return {name: max(bounds[0], min(bounds[1], 0.0)) for name, bounds in limits.items()}
+
+def _publish_ros(publisher, msg_cls, names, positions, stamp_ns, last_stamp_ns):
+    """Publica JointState completo con marcas temporales monotónicas para robot_state_publisher."""
+    stamp_ns = max(last_stamp_ns + 1, int(stamp_ns))
+    msg = msg_cls()
+    msg.header.stamp.sec = stamp_ns // 1_000_000_000
+    msg.header.stamp.nanosec = stamp_ns % 1_000_000_000
+    msg.header.frame_id = 'base_link'
+    msg.name = list(names)
+    msg.position = [float(positions[name]) for name in names]
+    publisher.publish(msg)
+    return stamp_ns
+
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('--port',type=int,default=5006)
@@ -28,6 +44,7 @@ def main():
     receiver=Receiver(args.port);node=None;writer=None
     health=dict(mode='ros2' if args.ros else 'json',state='ESPERANDO',published=0,subscribers=0,positions={},clamped=[],port=args.port)
     guard=PoseGuard();motion=JointMotionFilter();session=None
+    joint_names=list(limits);ros_positions=_rest_positions(limits)
     try:
         if args.ros:
             import rclpy
@@ -38,15 +55,17 @@ def main():
             args.output.parent.mkdir(parents=True,exist_ok=True)
             writer=args.output.open('x',encoding='utf8')
         start=time.monotonic();last_status=0.;last_console=0.;last_valid=None;quality=None
+        last_ros_pub=None;last_ros_stamp_ns=0
         while not args.seconds or time.monotonic()-start<args.seconds:
             packet=receiver.poll()
             if packet:
                 if packet['session_id']!=session:
-                    motion=JointMotionFilter();session=packet['session_id']
+                    motion=JointMotionFilter();ros_positions=_rest_positions(limits);session=packet['session_id']
                 packet=guard.process(packet)
             payload=joint_state(packet,limits) if packet and packet['tracking'] else None
             if packet:
                 quality=tracking_quality(packet)
+                health['arm_reference']=quality['arm_reference']
                 health['stability_rejections']=guard.reasons
                 health['held_arms']=[side for side,key in [('left','left_arm'),('right','right_arm')] if not quality[key]]
             if payload and payload['name']:
@@ -67,12 +86,17 @@ def main():
                 health['published']+=1
                 if writer:writer.write(json.dumps(payload,allow_nan=False)+'\n');writer.flush()
                 if node:
-                    msg=JointState();stamp=payload['header']['stamp']
-                    msg.header.stamp.sec=stamp['sec'];msg.header.stamp.nanosec=stamp['nanosec']
-                    msg.header.frame_id='base_link';msg.name=payload['name'];msg.position=payload['position']
-                    publisher.publish(msg)
+                    ros_positions.update(zip(payload['name'],payload['position']))
+                    stamp=payload['header']['stamp']
+                    stamp_ns=stamp['sec']*1_000_000_000+stamp['nanosec']
+                    last_ros_stamp_ns=_publish_ros(publisher,JointState,joint_names,ros_positions,stamp_ns,last_ros_stamp_ns)
+                    last_ros_pub=time.monotonic()
                 elif not writer:print(json.dumps(payload))
             now=time.monotonic()
+            if node and (last_ros_pub is None or now-last_ros_pub>=.1):
+                now_ns=node.get_clock().now().nanoseconds
+                last_ros_stamp_ns=_publish_ros(publisher,JointState,joint_names,ros_positions,now_ns,last_ros_stamp_ns)
+                last_ros_pub=now
             if now-last_status>=.2:
                 health['state']=('STALE' if last_valid is None or now-last_valid>.5 else
                                  'RECIBIENDO' if quality and quality['torso'] and quality['left_arm'] and quality['right_arm'] else 'PARCIAL')
