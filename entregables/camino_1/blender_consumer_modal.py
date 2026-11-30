@@ -4,12 +4,65 @@ import sys
 import time
 from types import SimpleNamespace
 import bpy
+from mathutils import Vector, Euler, Matrix
+import math
 HERE=Path(__file__).resolve().parent
 ROOT=HERE if (HERE/'mocap').is_dir() else HERE.parents[1]
 SRC_DIR=HERE if (HERE/'mocap').is_dir() else ROOT/'src'
 if str(SRC_DIR) not in sys.path:sys.path.insert(0,str(SRC_DIR))
 from mocap.core import Receiver
 from mocap.blender_adapter import Retargeter
+from mocap.diagnostics import tracking_quality, read_status
+
+
+def prepare_view(context, mode='MATERIAL'):
+    """Encuadra el rig, sin usar cámaras/luces para calcular el tamaño de vista."""
+    rig=bpy.data.objects.get(context.scene.mocap_rig)
+    if rig is None or rig.type!='ARMATURE':raise ValueError('Rig no encontrado')
+    rig.hide_set(False)
+    rig.show_in_front=True
+    rig.data.display_type='OCTAHEDRAL'
+    for obj in context.selected_objects:obj.select_set(False)
+    rig.select_set(True);context.view_layer.objects.active=rig
+    points=[rig.matrix_world @ p for b in rig.pose.bones for p in (b.head,b.tail)]
+    low=Vector(tuple(min(p[i] for p in points) for i in range(3)))
+    high=Vector(tuple(max(p[i] for p in points) for i in range(3)))
+    # WORKBENCH no ofrece MATERIAL en el enum del viewport.
+    if mode=='RENDERED' or context.scene.render.engine=='BLENDER_WORKBENCH':
+        context.scene.render.engine='BLENDER_EEVEE'
+    for area in context.screen.areas:
+        if area.type!='VIEW_3D':continue
+        space=area.spaces.active
+        space.shading.type='RENDERED' if mode=='RENDERED' else 'MATERIAL'
+        space.shading.use_scene_lights=False
+        space.shading.use_scene_world=False
+        space.overlay.show_overlays=True
+        space.overlay.show_extras=False
+        space.overlay.show_relationship_lines=False
+        space.overlay.show_floor=False
+        space.overlay.show_axis_x=False;space.overlay.show_axis_y=False
+        space.overlay.show_cursor=False
+        space.overlay.show_bones=mode=='SKELETON'
+        space.overlay.show_text=True
+        space.show_region_ui=True
+        space.region_3d.view_perspective='ORTHO'
+        space.region_3d.view_rotation=Euler((math.pi/2,0,0)).to_quaternion()
+        space.region_3d.view_location=(low+high)/2
+        space.region_3d.view_distance=max(2.8,(high-low).length*1.5)
+        area.tag_redraw()
+
+
+class MOCAP_OT_view(bpy.types.Operator):
+    bl_idname='mocap.view'
+    bl_label='Encuadrar personaje'
+    mode:bpy.props.EnumProperty(items=[('MATERIAL','Materiales','Vista iluminada de materiales'),
+        ('SKELETON','Esqueleto','Huesos visibles a través del personaje'),
+        ('RENDERED','Render EEVEE','Luces y materiales de la escena')])
+    def execute(self,context):
+        try:prepare_view(context,self.mode)
+        except ValueError as exc:
+            self.report({'ERROR'},str(exc));return {'CANCELLED'}
+        return {'FINISHED'}
 
 class MOCAP_OT_start(bpy.types.Operator):
     bl_idname='mocap.start'
@@ -36,11 +89,15 @@ class MOCAP_OT_start(bpy.types.Operator):
         previous_nla=rig.animation_data.use_nla if rig.animation_data else True
         rig.animation_data_create();rig.animation_data.action=None
         rig.animation_data.use_nla=False
+        # Las zonas inicialmente ocultas empiezan en reposo; no heredan una
+        # pose de otra animación. stop() restaura la pose guardada arriba.
+        for bone in rig.pose.bones:bone.matrix_basis=Matrix.Identity(4)
         timer=context.window_manager.event_timer_add(1/30,window=context.window)
         MOCAP_OT_start._generation+=1;self._token=MOCAP_OT_start._generation
         MOCAP_OT_start._active=SimpleNamespace(receiver=receiver,retarget=retarget,timer=timer,
             previous_action=previous_action,previous_slot=previous_slot,previous_pose=previous_pose,previous_nla=previous_nla,
-            last_ms=0.,last_count=0,token=self._token,events=0,timer_events=0,last_tick=0.)
+            last_ms=0.,last_count=0,token=self._token,events=0,timer_events=0,last_tick=0.,
+            packet=None,quality=None,started=time.monotonic(),bridge=None,bridge_check=0.)
         context.window_manager.modal_handler_add(self)
         context.scene.mocap_status='Esperando UDP'
         return {'RUNNING_MODAL'}
@@ -60,10 +117,15 @@ class MOCAP_OT_start(bpy.types.Operator):
         start=time.perf_counter()
         try:
             packet=run.receiver.poll()
+            if packet:
+                run.packet=packet;run.quality=tracking_quality(packet)
             if packet and packet['tracking']:run.last_count=run.retarget.apply(packet)
             run.last_ms=(time.perf_counter()-start)*1000
-            state='STALE: pose retenida' if run.receiver.stale else 'RECIBIENDO'
+            state='STALE: pose retenida' if run.receiver.stale else ('RECIBIENDO' if run.quality and run.quality['state']=='OK' else 'PARCIAL / SIN POSE')
             context.scene.mocap_status=f'{state} | {run.last_count} huesos | tick {run.last_ms:.1f} ms | rechazados {run.receiver.stats["rejected"]}'
+            if now-run.bridge_check>.5:
+                run.bridge=read_status(bpy.path.abspath(context.scene.mocap_bridge_status))
+                run.bridge_check=now
         except Exception as exc:
             self.report({'ERROR'},str(exc));self.cancel(context);return {'CANCELLED'}
         for area in context.screen.areas:
@@ -100,12 +162,46 @@ class MOCAP_PT_panel(bpy.types.Panel):
     bl_idname='MOCAP_PT_panel'
     bl_space_type='VIEW_3D';bl_region_type='UI';bl_category='Mocap'
     def draw(self,context):
-        col=self.layout.column();col.prop(context.scene,'mocap_rig');col.prop(context.scene,'mocap_port')
-        col.operator('mocap.start');col.operator('mocap.stop')
-        col.label(text=context.scene.mocap_status)
-        col.label(text='Fuente: productor externo. ESC detiene.')
+        col=self.layout.column()
+        col.label(text='1. Ver personaje',icon='HIDE_OFF')
+        for mode,label,icon in [('MATERIAL','Materiales / encuadrar','MATERIAL'),('SKELETON','Esqueleto superpuesto','ARMATURE_DATA'),('RENDERED','Render en vivo (EEVEE)','SHADING_RENDERED')]:
+            col.operator('mocap.view',text=label,icon=icon).mode=mode
+        col.separator();col.label(text='2. Captura',icon='CAMERA_DATA')
+        col.prop(context.scene,'mocap_rig');col.prop(context.scene,'mocap_port')
+        row=col.row(align=True);row.operator('mocap.start');row.operator('mocap.stop')
+        run=MOCAP_OT_start._active
+        box=col.box()
+        if run:
+            box.label(text='STALE: pose retenida' if run.receiver.stale else 'UDP recibido',icon='ERROR' if run.receiver.stale else 'CHECKMARK')
+            box.label(text=f'{run.last_count} huesos | actualización {run.last_ms:.1f} ms')
+            box.label(text=f"Paquetes {run.receiver.stats['received']} | rechazados {run.receiver.stats['rejected']}")
+            if run.packet:
+                box.label(text='Fuente: '+run.packet['source'][:32])
+                age=max(0,time.time()*1000-run.packet['timestamp_ms'])
+                box.label(text=f'Edad del paquete: {age:.0f} ms')
+            if run.quality:
+                box.label(text=f"{run.quality['state']} | visibles {run.quality['visible']}/33")
+                for name,label in [('torso','Torso'),('left_arm','Brazo izquierdo'),('right_arm','Brazo derecho'),('legs','Piernas')]:
+                    box.label(text=label+(': OK' if run.quality[name] else ': oculto / baja confianza'))
+            bridge=run.bridge
+        else:
+            box.label(text='Receptor detenido');bridge=None
+        col.separator();box=col.box();box.label(text='3. ROS2 / brazos',icon='CONSTRAINT_BONE')
+        if bridge:
+            box.label(text='ROS2: /joint_states' if bridge['mode']=='ros2' else 'Solo JSON (ROS2 apagado)')
+            box.label(text=f"{bridge['state']} | mensajes {bridge['published']}")
+            box.label(text=f"Suscriptores ROS: {bridge.get('subscribers',0)}")
+            for name,value in bridge.get('positions',{}).items():
+                short=name.replace('left_','I ').replace('right_','D ').replace('shoulder_','hombro ').replace('elbow_flex','codo')
+                box.label(text=f'{short}: {value:.2f} rad')
+            if bridge.get('clamped'):box.label(text='Límite aplicado: '+', '.join(bridge['clamped']))
+        else:box.label(text='Sin señal del puente')
+        col.prop(context.scene,'mocap_bridge_status',text='Estado puente')
+        col.label(text='Webcam: make mocap-webcam')
+        col.label(text='Brazos: make ros2-view')
+        col.label(text='ESC detiene UDP; Q cierra webcam.')
 
-CLASSES=(MOCAP_OT_start,MOCAP_OT_stop,MOCAP_PT_panel)
+CLASSES=(MOCAP_OT_view,MOCAP_OT_start,MOCAP_OT_stop,MOCAP_PT_panel)
 def register():
     old=getattr(bpy.types,'MOCAP_OT_start',None)
     if old and old._active:old.stop(bpy.context)
@@ -115,6 +211,7 @@ def register():
     bpy.types.Scene.mocap_rig=bpy.props.StringProperty(name='Armature',default='RIG_Viajero')
     bpy.types.Scene.mocap_port=bpy.props.IntProperty(name='Puerto',default=5005,min=1024,max=65535)
     bpy.types.Scene.mocap_status=bpy.props.StringProperty(default='Detenido')
+    bpy.types.Scene.mocap_bridge_status=bpy.props.StringProperty(name='Estado puente',subtype='FILE_PATH',default=str(ROOT/'tmp/mocap/bridge_status.json'))
     for cls in CLASSES:bpy.utils.register_class(cls)
 
 if __name__=='__main__':register()

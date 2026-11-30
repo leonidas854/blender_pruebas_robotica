@@ -1,0 +1,26 @@
+{
+  "ok": true,
+  "ros_distro": "humble",
+  "domain_id": "43",
+  "messages": 165,
+  "joint_span_rad": {
+    "left_shoulder_pitch": 0.0,
+    "left_shoulder_roll": 0.7855663195795478,
+    "left_elbow_flex": 1.0692075770685225,
+    "right_shoulder_pitch": 0.0,
+    "right_shoulder_roll": 0.7858497593750973,
+    "right_elbow_flex": 1.0696561757426513
+  },
+  "tf_children": [
+    "left_forearm",
+    "left_shoulder",
+    "left_upper_arm",
+    "right_forearm",
+    "right_shoulder",
+    "right_upper_arm"
+  ],
+  "errors": [],
+  "scope": "Publicaci\u00f3n ROS2 real y cinem\u00e1tica URDF; no prueba de actuadores f\u00edsicos",
+  "stale_after_stop": true,
+  "source": "synthetic_fixture"
+}

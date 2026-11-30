@@ -1,112 +1,104 @@
-# Ejecutar y revisar mocap
+# Captura en vivo, personaje y ROS2
 
-Esta entrega contiene implementación y pruebas de ingeniería. Las animaciones incluidas son **sintéticas**: no sustituyen una captura personal ni prueban que se haya utilizado FreeMoCap. Consultar `ESTADO_ENTREGA.md` antes de presentar.
+Revisión del 30 de noviembre de 2026. Ejecutar desde la raíz del proyecto.
 
-## Archivos principales
+## Inicio en tres terminales
 
-- `blender/mocap/robot_humanoide_mocap.blend`: copia del Viajero preparada para UDP, cuerpo volumétrico cerrado y material con fotografía personal empaquetada.
-- `blender/mocap/prueba_A_sintetica.blend`: 180 frames de ensayo analítico del Camino A.
-- `blender/mocap/robot_humanoide_retargeting.blend`: transferencia del BVH de ensayo; todavía necesita una fuente industrial real.
-- `mocap_producer.py`: webcam/video, MediaPipe Tasks, filtro, UDP y registro JSONL.
-- `blender_consumer_modal.py`: receptor y panel de Blender; `mocap/blender_adapter.py`: conversión al espacio de los huesos.
-- `retarget_industrial.py`: importador BVH/FBX, calibración y horneado.
-- `extract_joint_angles.py`: CSV de diez ángulos geométricos.
-- `ros2_bridge.py`: JSONL o publicación ROS 2 opcional.
-- `spec.md`: contrato previo a la implementación de este módulo. `prompt_log.md`: bitácora de asistencia.
+```bash
+# Terminal 1: personaje con materiales, encuadre y receptor UDP automático
+make blender-mocap
 
-## Preparación
+# Terminal 2: ROS2 real, modelo de brazos y RViz
+make ros2-view
 
-Para la revisión actual en Linux, grabación MP4, horneado JSONL y comandos portátiles, seguir [GRABACION.md](GRABACION.md). Se recomienda el avatar `robot_humanoide_mocap_ligero.blend` para captura.
-
-### Windows (entorno anterior)
-
-Trabajar desde la raíz del repositorio. Se creó `.venv` aislado. Blender detectado: `C:\Program Files\Blender Foundation\Blender 5.2\blender.exe`.
-
-```powershell
-python -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -r requirements-mocap.txt
-python -m unittest discover -s tests -p test_mocap.py -v
+# Terminal 3: cámara con esqueleto y diagnóstico, captura de 90 segundos
+make mocap-webcam CAM=0 SECONDS=90
 ```
 
-Si existe una variable `SSLKEYLOGFILE` que apunta a una ruta inexistente, desactivarla solamente en la terminal de ejecución con `$env:SSLKEYLOGFILE=''`. No se modifica la configuración global.
+Si Blender ya estaba abierto, volver a ejecutar **Scripting → INICIAR_MOCAP.py**. Luego ir a **N → Mocap → Materiales / encuadrar → Iniciar UDP**. Esto carga el código actualizado; una ventana abierta antes del cambio conserva el panel antiguo hasta recargarlo.
 
-## Camino A: sesión real
+**Detener con Ctrl+C el antiguo `make mocap-ros-bridge` antes de abrir `ros2-view`**: ambos reciben en 5006 y no pueden compartir ese puerto. `ros2-view` usa ROS2 Humble local o el contenedor Distrobox `ros2dev` existente. No instala paquetes. El dominio ROS es 42 y la comunicación se limita al equipo local. Cerrar RViz o pulsar Ctrl+C termina los procesos de esa demostración.
 
-1. Abrir `blender/mocap/robot_humanoide_mocap.blend`. En Scripting seleccionar el texto `INICIAR_MOCAP.py` y ejecutarlo. No habilitar ejecución automática de archivos desconocidos.
-2. En la vista 3D, panel N > Mocap: rig `RIG_Viajero`, puerto 5005, **Iniciar UDP**. Detener reproducción de la línea de tiempo durante captura. La acción anterior se restaura al detener.
-3. En otra terminal:
+Cada ejecución de `mocap-webcam` crea carpetas nuevas en `capturas/datos/<sesión>/` y `capturas/videos/<sesión>/`. Conserva el video, landmarks, último JointState y métricas. Si se indican rutas personalizadas mediante `RECORDING`, `CAM_OUT`, `SAMPLE_OUT` o `REPORT_OUT`, también deben ser nuevas. Para no grabar y solo ensayar:
 
-```powershell
-.\.venv\Scripts\python.exe mocap_producer.py --camera 0 --seconds 90 --record entrega/mocap/captura_personal.jsonl --sample entrega/mocap/ros2_joint_states_personal.json
+```bash
+python3 src/camino_1/mocap_producer.py --camera 0 --seconds 0
 ```
 
-4. Mantener cuerpo completo dentro del encuadre. La entrada no se espeja. Probar primero elevar el brazo izquierdo, después el derecho; comprobar correspondencia antes de grabar evidencia. `Q` cierra la captura; **Detener UDP** o ESC libera el receptor.
-5. Hacer flexiones moderadas de codos, movimiento de hombros y paso lento. El método no incluye IK de contacto de pies, recuperación de twist axial completo ni correctivos de ropa para todas las poses. Las oclusiones retienen el último valor; a 500 ms sin pose el panel avisa STALE.
+`Q`, Escape o cerrar la ventana de cámara termina la captura. **Detener UDP** o Escape en Blender detiene el receptor y restaura la animación/pose anterior. Al iniciar, el personaje parte de reposo para que las zonas ocultas no hereden una pose de otra animación.
 
-Modo de ensayo sin cámara, para revisar instalación:
+## Ver el personaje y entender el esqueleto
 
-```powershell
-python mocap_producer.py --synthetic --seconds 10
+En **N → Mocap**:
+
+- **Materiales / encuadrar**: vista frontal iluminada, con colores y texturas. Es la opción recomendada para seguir el movimiento.
+- **Esqueleto superpuesto**: muestra los huesos por delante de la piel y la ropa. Permite ver hombros, codos, columna y piernas.
+- **Render en vivo (EEVEE)**: usa luces y materiales de la escena. La primera compilación de materiales puede tardar varios segundos; esperar a que termine “Compiling EEVEE engine shaders”.
+
+Los botones ocultan las guías de luces, cámaras y relaciones en el viewport, sin borrar objetos. El encuadre se calcula sobre el rig. Se puede orbitar, acercar y volver a encuadrar con cualquiera de los botones. Un viewport de materiales es una previsualización; no sustituye un render final ni garantiza 30 FPS.
+
+## Colocar bien la webcam
+
+Situar la cámara horizontal, aproximadamente a la altura del pecho. Iluminar el cuerpo de frente y evitar una lámpara brillante detrás. Para cuerpo completo, alejarse hasta incluir cabeza, caderas, manos y pies. Los hombros **y las caderas** son necesarios para resolver el marco del torso y los ángulos de hombro; un primer plano de cara/brazos no permite comprobar los seis joints.
+
+La imagen muestra el esqueleto: verde para el lado izquierdo de la persona, azul para el derecho. Solo dibuja puntos dentro de la imagen con confianza suficiente (0,6), la misma usada por el retargeting. Se muestran resolución negociada, FPS efectivos y calidad por zona. La webcam probada negoció **1024×768**, aunque se solicitan 1280×720; manda la capacidad del dispositivo.
+
+```bash
+# Espejo visual opcional: los datos y el video original mantienen sus ejes
+make mocap-webcam PREVIEW_FLAGS=--mirror-preview
 ```
 
-Para un video propio ya grabado: `--video ruta/al/video.mp4`. Es una reproducción a ritmo del archivo, no evidencia de sincronización con una persona en vivo. El registro JSONL contiene coordenadas corporales y debe tratarse como dato personal.
+En la revisión de las grabaciones previas, `captura_personal.jsonl` no tenía ningún cuadro con los cuatro puntos del torso utilizables; `webcam_vivo_02.jsonl` tenía 24 de 1174. Detectar una persona no significa tener articulaciones observables. El indicador nuevo hace visible esa diferencia.
 
-## ROS 2
+## Saber qué parte funciona
 
-El productor duplica datagramas al puerto 5006. Primero abrir el puente y después el productor:
+| Indicador | Qué comprueba | Qué hacer si falla |
+|---|---|---|
+| Cámara: OK / PARCIAL / SIN POSE | Visibilidad de torso, brazos y piernas | Ajustar distancia, luz y encuadre |
+| Blender: UDP recibido, contador creciente | Llegan datagramas al consumidor | Verificar Iniciar UDP y puerto 5005 |
+| Huesos actualizados | Se aplican direcciones observadas | Revisar zonas ocultas y mover cada brazo por separado |
+| STALE: pose retenida | Más de 0,5 s sin observación válida | Recuperar visibilidad o reiniciar productor |
+| ROS2: `/joint_states` | El puente está en modo ROS2 real | Abrir `make ros2-view` |
+| Solo JSON (ROS2 apagado) | Se está exportando JSON, sin publicación ROS2 | Cambiar el puente JSON por `ros2-view` |
+| Suscriptores ROS ≥ 1 | Existe al menos un receptor de JointState | Comprobar `robot_state_publisher` |
+| RViz: Global Status OK | El modelo tiene sus transformaciones | Revisar mensajes y Fixed Frame `base_link` |
+| Límite aplicado | El puente recortó un ángulo al rango del modelo | Revisar amplitud del gesto y confianza |
 
-```powershell
-python ros2_bridge.py --output entrega/mocap/joint_states_personal.jsonl
+El contador de “UDP enviado” de la cámara no confirma recepción. La edad del paquete y el tiempo de actualización de Blender tampoco son una medida de latencia visual extremo a extremo.
+
+## Comprobar ambos brazos en ROS2
+
+Con `ros2-view` y la cámara abiertos, elevar el brazo izquierdo, flexionar su codo y repetir con el derecho. Verde corresponde al brazo izquierdo del modelo y azul al derecho. En RViz activar **Ejes articulares** para inspeccionar las transformaciones internas.
+
+```bash
+# Suscriptor real durante 8 segundos: mensajes, límites, seis articulaciones y TF
+make ros2-check
+
+# Inspección manual, dentro del mismo entorno/dominio
+bash scripts/sistema/run_ros2.sh ros2 topic echo /joint_states
+bash scripts/sistema/run_ros2.sh ros2 topic hz /joint_states
+bash scripts/sistema/run_ros2.sh ros2 topic list
+
+# Prueba automática aislada, sin cámara y sin ocupar 5005/5006
+make ros2-test
 ```
 
-En un entorno con ROS 2 y sus paquetes cargados:
+`ros2-test` usa dominio 43, puerto 15066 y un fixture sintético, comprueba movimiento bilateral de codos, límites, seis TF y estado STALE tras detenerse. Guarda `docs/mocap/validation_ros2_live.json`. No confundirlo con evidencia de captura personal.
 
-```text
-python ros2_bridge.py --ros
-ros2 topic echo /joint_states
+El URDF `config/ros2/viajero_brazos.urdf` contiene dos hombros de dos ejes y dos codos: seis articulaciones. Sus límites coinciden con `src/mocap/joint_limits.json`. Es un **modelo cinemático didáctico**, sin controladores, actuadores ni simulación física. El pitch/roll del hombro sigue el marco del torso; la flexión de codo no recupera el giro axial completo ni el plano real del antebrazo. RViz ayuda a comprobar el circuito de datos, pero no demuestra control de un brazo físico.
+
+La arquitectura sigue el contrato de [robot_state_publisher](https://github.com/ros/robot_state_publisher): URDF + JointState producen las transformaciones del modelo.
+
+## Evidencia y límites de esta revisión
+
+Evidencias revisadas: [materiales](charts/live_material.png), [esqueleto](charts/live_skeleton.png), [render EEVEE](charts/live_rendered.png), [brazos en RViz](charts/rviz_preview.png) y [resultado completo](validation_live_review.json).
+
+```bash
+make test
+make test-blender
+make ros2-test
 ```
 
-No se instaló ni verificó ROS 2 en este equipo. La muestra JSON sí respeta la estructura JointState. La práctica permite exportar o simular esta salida. `mocap/joint_limits.json` contiene límites didácticos; faltan un URDF y una calibración de actuadores para afirmar compatibilidad con un robot físico. El puente omite articulaciones sin observación válida, mantiene arrays coherentes y no publica poses obsoletas.
+Se verificaron cámara disponible, recepción UDP con temporizadores reales de Blender, materiales/esqueleto en ventana, ROS2 real y visualización RViz. La prueba breve de webcam de esta revisión no detectó una persona; solo verifica apertura y resolución. Falta repetir una captura personal con el cuerpo bien encuadrado para evaluar fidelidad y fluidez del movimiento real. No se modificaron mallas, pesos ni el archivo maestro del personaje.
 
-## Camino B: completar con FreeMoCap real
-
-1. Grabar y procesar al estudiante en FreeMoCap. Conservar el proyecto y la versión. La documentación consultada corresponde a 2.0 alpha; sus pantallas pueden cambiar y su guía advierte que no todas las rutas fueron verificadas mediante exportación real.
-2. Seleccionar MediaPipe como tracker y exportar BVH o FBX. Conservar también los videos originales. Para reconstrucción multicámara, calibrar intrínsecos/extrínsecos; una estimación monocular no es triangulación métrica.
-3. Identificar los nombres de los huesos fuente. Crear un JSON destino->fuente a partir de `mocap/bone_map_viajero.json`; ese archivo contiene nombres del fixture, no promete coincidir con toda versión de FreeMoCap.
-4. Elegir un frame donde la fuente esté físicamente en la misma A-pose que el reposo del Viajero. Si la fuente tiene reposo T, crear una pose A de calibración en la fuente. No aplicar cambios de reposo a una malla ya pesada sin entender sus consecuencias.
-5. Importar/hornear desde una copia base:
-
-```powershell
-& 'C:\Program Files\Blender Foundation\Blender 5.2\blender.exe' -b blender/mocap/robot_humanoide_mocap.blend --python-exit-code 1 -P retarget_industrial.py -- --source RUTA_REAL.bvh --map MAPA_REAL.json --calibration-frame 1 --axis-forward=-Y --axis-up Z --scale 1 --provenance FreeMoCap_VERSION_CAPTURA_FECHA --output blender/mocap/retargeting_personal.blend
-```
-
-Los valores `axis-up`, `axis-forward` y `scale` deben corresponder al archivo real. El fixture incluido es Z-up, metros. Si el archivo usa centímetros, `--scale 0.01`; si es Y-up, elegir conversión apropiada y verificar una pose. `--root-motion` es opcional y exige origen/pelvis calibrados; por defecto el personaje queda en el sitio.
-
-6. Exportar telemetría de la captura real:
-
-```powershell
-& 'C:\Program Files\Blender Foundation\Blender 5.2\blender.exe' -b blender/mocap/retargeting_personal.blend --python-exit-code 1 -P extract_joint_angles.py -- --output entrega/mocap/joint_telemetry_personal.csv
-```
-
-El CSV incluido `joint_telemetry_ros.csv` tiene metadatos que identifican explícitamente su fuente sintética. No renombrarlo ni eliminar esa procedencia para presentarlo como captura real.
-
-## Demostraciones exigidas
-
-Camino A: video personal de 1-2 minutos mostrando simultáneamente cámara y Blender, inicio del receptor, movimiento bilateral, oclusión corta y recuperación. Mostrar el estado y medir latencia con marcas de tiempo o un gesto visible en ambas vistas; el tiempo del adaptador Python no es latencia extremo a extremo.
-
-Camino B: video de 1-2 minutos con fuente real, mapeo, calibración A/T, reproducción y CSV. Mostrar límites articulares como límites del modelo utilizado; no atribuirlos a un URDF inexistente.
-
-Guardar antes de la defensa. No grabar una reproducción de la acción sintética como si fuera mocap en vivo.
-
-## Reconstrucción y pruebas
-
-```powershell
-& 'C:\Program Files\Blender Foundation\Blender 5.2\blender.exe' -b --factory-startup blender/v2/sesion_antes_de_v2.blend --python-exit-code 1 -P scripts/build_mocap_asset.py
-& 'C:\Program Files\Blender Foundation\Blender 5.2\blender.exe' -b blender/mocap/robot_humanoide_mocap.blend --python-exit-code 1 -P scripts/verify_mocap_blender.py
-```
-
-La construcción usa módulos locales existentes de anatomía y conserva las escenas originales. Los números históricos de `docs/v2/` no describen la nueva copia. Los resultados actuales se encuentran en `docs/mocap/`.
-
-## Git
-
-La revisión del 23 de noviembre parte de `c49bc79` y no crea commits ni modifica autoría. Los avisos sobre el índice de la sesión anterior eran históricos; no describen el estado actual. La rúbrica exige 4-6 commits progresivos y participación real de ambos integrantes cuando hay pareja. No fabricar fechas, autores ni una secuencia retrospectiva para simular desarrollo. Registrar tus revisiones, correcciones y pruebas reales a partir de ahora.
+Para grabar la defensa, mostrar simultáneamente webcam, Blender y RViz; mover ambos brazos, ocultar brevemente una mano y recuperar el seguimiento. Las grabaciones MP4 del productor contienen la cámara, no la pantalla de Blender/RViz. La evidencia existente de Camino 2 y las exportaciones permanecen en sus rutas del README principal.

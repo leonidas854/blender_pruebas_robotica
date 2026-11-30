@@ -65,8 +65,34 @@ def build():
     copy("capturas/datos/camino1_ros2_joint_states_02.jsonl", "camino_1/datos/camino1_ros2_joint_states_02.jsonl")
     copy("docs/mocap/pdf/Informe_Camino_A.pdf", "camino_1/Informe_Camino_A.pdf")
     copy("models/pose_landmarker_full.task", "camino_1/models/pose_landmarker_full.task")
-    for mod in ["__init__.py", "core.py", "blender_adapter.py", "recording.py", "synthetic.py", "joint_limits.json"]:
+    for mod in ["__init__.py", "core.py", "blender_adapter.py", "recording.py", "synthetic.py", "diagnostics.py", "joint_limits.json"]:
         copy(f"src/mocap/{mod}", f"camino_1/mocap/{mod}")
+    # Suplemento reproducible de visualización: mantiene la estructura de rutas
+    # que usan el launch ROS2 y los scripts de arranque del panel.
+    live_files = [
+        "config/ros2/viajero_brazos.urdf", "config/ros2/viajero.rviz",
+        "scripts/ros2/view.launch.py", "scripts/ros2/check_topics.py",
+        "scripts/sistema/run_ros2.sh", "scripts/mocap/start_live.py",
+        "src/camino_1/ros2_bridge.py", "src/camino_1/blender_consumer_modal.py",
+        "src/mocap/__init__.py", "src/mocap/core.py", "src/mocap/diagnostics.py",
+        "src/mocap/blender_adapter.py", "src/mocap/joint_limits.json",
+        "docs/mocap/GUIA_USO.md", "docs/mocap/validation_ros2_live.json",
+        "docs/mocap/validation_live_review.json",
+        "docs/mocap/charts/live_material.png", "docs/mocap/charts/live_skeleton.png",
+        "docs/mocap/charts/live_rendered.png", "docs/mocap/charts/rviz_preview.png",
+    ]
+    for relative in live_files:
+        copy(relative, "camino_1/visualizacion/" + relative)
+    (c1 / "visualizacion/README.md").write_text(
+        "# Visualización del personaje y brazos en ROS2\n\n"
+        "Este suplemento conserva la estructura del proyecto. Desde esta carpeta:\n\n"
+        "```bash\nbash scripts/sistema/run_ros2.sh ros2 launch scripts/ros2/view.launch.py\n"
+        "bash scripts/sistema/run_ros2.sh python3 scripts/ros2/check_topics.py\n```\n\n"
+        "El productor incluido en la carpeta superior envía al puerto 5006. Detener otros puentes antes de abrir este. "
+        "Para abrir el avatar de generales con el panel actualizado, ejecutar Blender con "
+        "`-P scripts/mocap/start_live.py`. La guía de docs explica los comandos make del repositorio completo. "
+        "El archivo de validación identifica explícitamente la prueba sintética de ROS2.\n",
+        encoding="utf8")
     copy("capturas/datos/camino1_persona_01.jsonl", "camino_1/datos/camino1_persona_01.jsonl")
     copy("capturas/datos/camino1_persona_02.jsonl", "camino_1/datos/camino1_persona_02.jsonl")
     copy("capturas/datos/joint_telemetry_camino1.csv", "camino_1/datos/joint_telemetry_camino1.csv")

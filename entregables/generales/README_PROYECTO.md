@@ -47,18 +47,23 @@ make blender-v2           # Escultura artística v2
 
 ### Camino 1: Ingeniería Pura + Spec-Driven Development
 
-1. Abre Blender con `make blender-mocap`, ve a **Scripting** → ejecuta `INICIAR_MOCAP.py` → en el viewport 3D presiona `N` → pestaña **Mocap** → **Iniciar UDP** (puerto `5005`).
+Guía actual: [webcam, materiales, esqueleto y brazos en ROS2](docs/mocap/GUIA_USO.md).
+
+1. Abre Blender con `make blender-mocap`: prepara materiales, encuadre y receptor UDP (puerto `5005`). En **N → Mocap** puedes elegir **Materiales**, **Esqueleto superpuesto** o **Render en vivo (EEVEE)**. Si la ventana ya estaba abierta, vuelve a ejecutar `INICIAR_MOCAP.py` y pulsa **Iniciar UDP**.
 2. En otra terminal ejecuta:
    ```bash
    make mocap-synthetic                              # Prueba rápida sintética (10 s)
    make mocap-video VIDEO=capturas/videos/captura_persona_01.mp4
    make mocap-webcam CAM=0 SECONDS=90                # Sesión en vivo con webcam + grabación
    ```
+   La webcam muestra esqueleto, FPS y confianza por zona. Cada ejecución crea una carpeta nueva; para los hombros deben verse también las caderas. `PREVIEW_FLAGS=--mirror-preview` espeja solo la vista.
 3. Para hornear una grabación `.jsonl` y/o levantar el puente ROS 2:
    ```bash
    make mocap-bake RECORDING=capturas/datos/captura_personal.jsonl OUT_BLEND=blender/activos/captura_01.blend
    make mocap-ros-bridge
    ```
+
+Para **ROS2 real con ambos brazos en RViz**, detener primero el puente JSON y ejecutar `make ros2-view`. Con el productor funcionando, `make ros2-check` comprueba `/joint_states`, límites y transformaciones. `make ros2-test` ejecuta la prueba sintética aislada. Se usa ROS2 Humble local o el contenedor existente `ros2dev`; el URDF es didáctico y no controla actuadores físicos.
 
 ### Camino 2: Flujo Industrial (QuickMagic / FreeMoCap) + ROS 2
 

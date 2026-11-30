@@ -1,0 +1,137 @@
+{
+  "session_folder": "capturas/datos/20261130_021643_233204673",
+  "frames": 1027,
+  "duration_s": 89.389,
+  "source": {
+    "webcam": 1027
+  },
+  "counts": {
+    "SIN POSE": 338,
+    "torso": 275,
+    "left_arm": 349,
+    "right_arm": 369,
+    "legs": 23,
+    "all_six_joints": 227,
+    "PARCIAL": 666,
+    "OK": 23
+  },
+  "pct": {
+    "SIN POSE": 32.9,
+    "torso": 26.8,
+    "left_arm": 34.0,
+    "right_arm": 35.9,
+    "legs": 2.2,
+    "all_six_joints": 22.1,
+    "PARCIAL": 64.8,
+    "OK": 2.2
+  },
+  "joint_stats": {
+    "left_elbow_flex": {
+      "frames": 349,
+      "min_rad": 0.279,
+      "max_rad": 2.187,
+      "span_rad": 1.908,
+      "clipped_frames": 0
+    },
+    "right_elbow_flex": {
+      "frames": 369,
+      "min_rad": 0.307,
+      "max_rad": 2.434,
+      "span_rad": 2.127,
+      "clipped_frames": 0
+    },
+    "right_shoulder_pitch": {
+      "frames": 275,
+      "min_rad": -0.346,
+      "max_rad": 0.721,
+      "span_rad": 1.067,
+      "clipped_frames": 0
+    },
+    "right_shoulder_roll": {
+      "frames": 275,
+      "min_rad": -0.832,
+      "max_rad": 0.051,
+      "span_rad": 0.883,
+      "clipped_frames": 0
+    },
+    "left_shoulder_pitch": {
+      "frames": 235,
+      "min_rad": -0.397,
+      "max_rad": 0.735,
+      "span_rad": 1.132,
+      "clipped_frames": 0
+    },
+    "left_shoulder_roll": {
+      "frames": 235,
+      "min_rad": -0.031,
+      "max_rad": 0.736,
+      "span_rad": 0.767,
+      "clipped_frames": 0
+    },
+    "right_knee_flex": {
+      "frames": 27,
+      "min_rad": 0.574,
+      "max_rad": 2.191,
+      "span_rad": 1.617,
+      "clipped_frames": 0
+    },
+    "left_knee_flex": {
+      "frames": 23,
+      "min_rad": 0.51,
+      "max_rad": 0.952,
+      "span_rad": 0.441,
+      "clipped_frames": 0
+    }
+  },
+  "median_visibility": {
+    "LEFT_SHOULDER": 1.0,
+    "RIGHT_SHOULDER": 1.0,
+    "LEFT_WRIST": 0.68,
+    "RIGHT_WRIST": 0.67,
+    "LEFT_HIP": 0.21,
+    "RIGHT_HIP": 0.22,
+    "LEFT_KNEE": 0.08,
+    "RIGHT_KNEE": 0.06,
+    "LEFT_ANKLE": 0.02,
+    "RIGHT_ANKLE": 0.02
+  },
+  "frames_with_any_ros_joint": 416,
+  "producer_metrics": {
+    "source": "webcam",
+    "session_id": "126327a3-4b4f-47e9-95c1-a5552889544b",
+    "frames": 1027,
+    "tracked": 689,
+    "elapsed_s": 90.24595346699971,
+    "effective_fps": 11.380011372086594,
+    "capture_resolution": [
+      1024,
+      768
+    ],
+    "mean_producer_ms": 87.72086557156155,
+    "camera_video": "capturas/videos/20261130_021643_233204673/camara.mp4",
+    "annotated_video": null,
+    "warning": "Tiempo de productor, NO latencia extremo a extremo. MP4 a FPS nominal; marcas reales en .frames.jsonl."
+  },
+  "bridge_status_snapshot": {
+    "mode": "ros2",
+    "state": "STALE",
+    "published": 416,
+    "subscribers": 1,
+    "positions": {
+      "left_elbow_flex": 1.0235073348939352,
+      "right_elbow_flex": 1.2006162356420527
+    },
+    "clamped": [],
+    "port": 5006,
+    "received": 1027,
+    "rejected": 0,
+    "updated_at": 1796019623.9319367
+  },
+  "interpretation": {
+    "ros_model_scope": "Solo hombros y codos: seis articulaciones. El URDF no tiene piernas y joint_state no publica rodillas.",
+    "capture_quality": "Parcial: 2,2% de cuadros con torso, ambos brazos y piernas utilizables; no demuestra seguimiento continuo de cuerpo completo.",
+    "visual_review": "Muestras del video a 5,20,35,50,65,80 segundos reales. Predomina plano superior/cercano, luz detrás/arriba; piernas incompletas. Al alejarse aparece mejor torso, pero siguen faltando pies/tobillos.",
+    "limits": "Ninguno de los ángulos observables de brazos necesitaba recorte a los límites configurados.",
+    "evidence_limits": "Landmarks guardados y estado final del puente; no hay grabación de pantalla sincronizada Blender/RViz ni rosbag de esta sesión. No se calcula error de pose ni latencia extremo a extremo."
+  }
+}

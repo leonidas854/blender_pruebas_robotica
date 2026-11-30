@@ -15,7 +15,7 @@ if [ -z "$BLENDER_BIN" ]; then
     exit 1
 fi
 
-echo "[*] Iniciando Blender con aceleración NVIDIA RTX 4070..."
+echo "[*] Iniciando Blender con selección de GPU NVIDIA..."
 
 # Forzar render offload en NVIDIA si prime-run está disponible o mediante variables de entorno NVIDIA
 if command -v prime-run >/dev/null 2>&1; then

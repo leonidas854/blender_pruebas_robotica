@@ -23,9 +23,13 @@ fake.cancel=lambda context:addon.MOCAP_OT_start.cancel(fake,context)
 errors=[];sent=0
 try:
     rig=bpy.data.objects['RIG_Viajero']
+    # Una captura parcial no debe heredar una pose animada invertida anterior.
+    rig.pose.bones['pelvis'].rotation_mode='XYZ'
+    rig.pose.bones['pelvis'].rotation_euler.x=3.141592653589793
     initial_action=rig.animation_data.action if rig.animation_data else None
     initial_pose={b.name:b.matrix_basis.copy() for b in rig.pose.bones}
     assert addon.MOCAP_OT_start.execute(fake,ctx)=={'RUNNING_MODAL'}
+    assert abs(rig.pose.bones['pelvis'].matrix_basis.to_quaternion().angle)<1e-6, 'Captura hereda la pose anterior'
     run=addon.MOCAP_OT_start._active;event=SimpleNamespace(type='TIMER',timer=run.timer)
     before=tuple(bpy.data.objects['RIG_Viajero'].pose.bones['forearm.L'].rotation_quaternion)
     sender=socket.socket(socket.AF_INET,socket.SOCK_DGRAM);builder=PacketBuilder('synthetic_modal_integration')

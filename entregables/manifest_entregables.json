@@ -1,6 +1,6 @@
 {
   "spec_source": "docs/consigna/entregables.pdf",
-  "files_count": 58,
+  "files_count": 80,
   "checklist": [
     {
       "categoria": "Generales",
@@ -109,8 +109,8 @@
     },
     {
       "path": "generales/README_PROYECTO.md",
-      "bytes": 6509,
-      "sha256": "9885c17109906557207dba9e35d667a871c8dfc8257cb5ad81eb6a8875c9b1b3"
+      "bytes": 7302,
+      "sha256": "fa97573abcf156ad515e1c38dd1f8a80aa93a15b69f8e225f28ec24450bcc9e0"
     },
     {
       "path": "generales/avatar_humanoide.blend",
@@ -189,8 +189,8 @@
     },
     {
       "path": "camino_1/blender_consumer_modal.py",
-      "bytes": 5895,
-      "sha256": "b294476a85d191fb8d0df1aa23f0601d4e162dbe03ed56b8462713050607fd41"
+      "bytes": 11702,
+      "sha256": "180b60865e6c6af106f27aaf14a01ffc35c31a1be1c99637c584b4a4d567148e"
     },
     {
       "path": "camino_1/datos/camino1_blender_01.mp4",
@@ -258,9 +258,14 @@
       "sha256": "8c9886d9a0920f86acf602b8f11732c35e6a8f6a7ba321e0bc07e86e9f96b776"
     },
     {
+      "path": "camino_1/mocap/diagnostics.py",
+      "bytes": 1292,
+      "sha256": "4db229dcbfe32f565d94bdc33583c27a69ea67e97817dc0f2c8cae27ee897eae"
+    },
+    {
       "path": "camino_1/mocap/joint_limits.json",
-      "bytes": 419,
-      "sha256": "8f648a75a40f97177395ebc91609287b9c4f14e9f2a291eba1424295fb0a68a8"
+      "bytes": 461,
+      "sha256": "7608608b105fef81d79f17cfd006066a547ad21926b50d1df877570697061470"
     },
     {
       "path": "camino_1/mocap/recording.py",
@@ -274,8 +279,8 @@
     },
     {
       "path": "camino_1/mocap_producer.py",
-      "bytes": 10503,
-      "sha256": "7a6c41099f33393f40633f8f519d5e470f69a07cb56efec70b836d766e68752a"
+      "bytes": 13318,
+      "sha256": "e7d16393594db3248af072be3323257994f2ea5ba790e327b9302d048a5db9df"
     },
     {
       "path": "camino_1/models/pose_landmarker_full.task",
@@ -289,8 +294,8 @@
     },
     {
       "path": "camino_1/ros2_bridge.py",
-      "bytes": 2349,
-      "sha256": "d6ecc1e1a98ae4b0fea033bd449b0d04cb793bebd7809f6db36629d36ecfae0a"
+      "bytes": 4254,
+      "sha256": "444eec6162df5f082968173c5f47acabd63248dc5504bea91f9ebfc31d1cb461"
     },
     {
       "path": "camino_1/spec.md",
@@ -301,6 +306,111 @@
       "path": "camino_1/teleop_joint_state_payload.json",
       "bytes": 495,
       "sha256": "488299c7e7fb4f3b08764271dd65b0b606a8460308e34b30ea86e9989d7cee79"
+    },
+    {
+      "path": "camino_1/visualizacion/README.md",
+      "bytes": 657,
+      "sha256": "93da5066da299ed92bc83f99688d9b3fefd5fe852657495e550ccc99e2d8b4e1"
+    },
+    {
+      "path": "camino_1/visualizacion/config/ros2/viajero.rviz",
+      "bytes": 1120,
+      "sha256": "46bfd4618c6aa3afb5cc3919c4a279f98541ca250b4fe22d7d694a09bf878acb"
+    },
+    {
+      "path": "camino_1/visualizacion/config/ros2/viajero_brazos.urdf",
+      "bytes": 4981,
+      "sha256": "061210308dcbd71e71f33ac1a377fae49f05d7e5c7139e489b4db211a7406a89"
+    },
+    {
+      "path": "camino_1/visualizacion/docs/mocap/GUIA_USO.md",
+      "bytes": 7891,
+      "sha256": "5667f8fb2c81a592e95864123eb67383763ab72b9de26877407c05d1bfac6bb8"
+    },
+    {
+      "path": "camino_1/visualizacion/docs/mocap/charts/live_material.png",
+      "bytes": 294464,
+      "sha256": "78329a96e180d90d5593d4bf1375b03177114c73dc4d75d2207ac84e639d07f6"
+    },
+    {
+      "path": "camino_1/visualizacion/docs/mocap/charts/live_rendered.png",
+      "bytes": 296000,
+      "sha256": "17e149e012c18e5e8f41505b258a4c1d0bcc3fa06fee9de8eb9e9123f4611bbe"
+    },
+    {
+      "path": "camino_1/visualizacion/docs/mocap/charts/live_skeleton.png",
+      "bytes": 231928,
+      "sha256": "f73b414d940e13d379f01caf35b281c2f365e967c3d1f3d0466dcbc91d2ec7e8"
+    },
+    {
+      "path": "camino_1/visualizacion/docs/mocap/charts/rviz_preview.png",
+      "bytes": 48006,
+      "sha256": "df58e0c239ff477130f20a10749cec63fd231294f0332518247cc00c24015cdd"
+    },
+    {
+      "path": "camino_1/visualizacion/docs/mocap/validation_live_review.json",
+      "bytes": 2660,
+      "sha256": "2c96f1c97c71388511d25cb46c47d872c12f177c63b66ae5f17ab8700852e4cf"
+    },
+    {
+      "path": "camino_1/visualizacion/docs/mocap/validation_ros2_live.json",
+      "bytes": 685,
+      "sha256": "47ee67fc706436fbd4a249179a3bb862d1244d8c1c6a4bcd791168a78e2ca950"
+    },
+    {
+      "path": "camino_1/visualizacion/scripts/mocap/start_live.py",
+      "bytes": 630,
+      "sha256": "defd4677922c42b2f5527c14dd5bc3d784bff4d8c575d162cb561e9dca282122"
+    },
+    {
+      "path": "camino_1/visualizacion/scripts/ros2/check_topics.py",
+      "bytes": 2993,
+      "sha256": "4b50ee2ee8bbabfdde3d24323dd1f0ea10e36ad2f619252efd7c75b22d0838ed"
+    },
+    {
+      "path": "camino_1/visualizacion/scripts/ros2/view.launch.py",
+      "bytes": 1734,
+      "sha256": "b09f8582e592f20a1bb2f2984999591f7c3d93e0c4c390ce1cad7de10e3ea42b"
+    },
+    {
+      "path": "camino_1/visualizacion/scripts/sistema/run_ros2.sh",
+      "bytes": 620,
+      "sha256": "078b981710e86706485d1bf63be5a6a2c4a34a381ff8875221c33d15cd7a7895"
+    },
+    {
+      "path": "camino_1/visualizacion/src/camino_1/blender_consumer_modal.py",
+      "bytes": 11702,
+      "sha256": "180b60865e6c6af106f27aaf14a01ffc35c31a1be1c99637c584b4a4d567148e"
+    },
+    {
+      "path": "camino_1/visualizacion/src/camino_1/ros2_bridge.py",
+      "bytes": 4254,
+      "sha256": "444eec6162df5f082968173c5f47acabd63248dc5504bea91f9ebfc31d1cb461"
+    },
+    {
+      "path": "camino_1/visualizacion/src/mocap/__init__.py",
+      "bytes": 75,
+      "sha256": "fdc82c571e9eca8483d2fe9f2e71e1bf8a69f2e5077441a89222f36622583489"
+    },
+    {
+      "path": "camino_1/visualizacion/src/mocap/blender_adapter.py",
+      "bytes": 2575,
+      "sha256": "e2ca8d1b03ea93109d1d28d3423dc5c643fb860d01741d9c6e18305730086096"
+    },
+    {
+      "path": "camino_1/visualizacion/src/mocap/core.py",
+      "bytes": 10708,
+      "sha256": "8c9886d9a0920f86acf602b8f11732c35e6a8f6a7ba321e0bc07e86e9f96b776"
+    },
+    {
+      "path": "camino_1/visualizacion/src/mocap/diagnostics.py",
+      "bytes": 1292,
+      "sha256": "4db229dcbfe32f565d94bdc33583c27a69ea67e97817dc0f2c8cae27ee897eae"
+    },
+    {
+      "path": "camino_1/visualizacion/src/mocap/joint_limits.json",
+      "bytes": 461,
+      "sha256": "7608608b105fef81d79f17cfd006066a547ad21926b50d1df877570697061470"
     },
     {
       "path": "camino_2/bone_map_quickmagic.json",

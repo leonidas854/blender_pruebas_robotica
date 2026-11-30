@@ -1,0 +1,83 @@
+{
+  "date": "2026-11-30",
+  "scope": "Pulido del flujo de captura de cuerpo completo de pie; sin cambios a mallas/pesos",
+  "unit_tests": 17,
+  "headless_blender": "modal UDP, restauración de pose, grabación, retargeting QuickMagic y presets de vista: PASS",
+  "gui_blender": {
+    "sent": 153,
+    "applied": 125,
+    "live_window_TIMER": true,
+    "stale_detected": true,
+    "max_tick_ms": 1.0875260004468146,
+    "socket_released": true,
+    "errors": [],
+    "armature_only": false,
+    "events": 1652,
+    "timer_events": 546
+  },
+  "webcam_open": {
+    "source": "webcam",
+    "session_id": "c6113475-d7d0-4c46-9e5e-c7124d56172d",
+    "frames": 55,
+    "tracked": 0,
+    "elapsed_s": 3.18699621199994,
+    "effective_fps": 17.257621464148134,
+    "capture_resolution": [
+      1024,
+      768
+    ],
+    "mean_producer_ms": 55.0171851818463,
+    "camera_video": null,
+    "annotated_video": null,
+    "warning": "Tiempo de productor, NO latencia extremo a extremo. MP4 a FPS nominal; marcas reales en .frames.jsonl."
+  },
+  "prerecorded_video_preview": {
+    "source": "video:captura_persona_01.mp4",
+    "session_id": "5fd5c298-9751-43de-8a75-3ad016b75d52",
+    "frames": 240,
+    "tracked": 240,
+    "elapsed_s": 8.159464596999896,
+    "effective_fps": 29.413682423908714,
+    "capture_resolution": [
+      478,
+      850
+    ],
+    "mean_producer_ms": 18.272212729182986,
+    "camera_video": null,
+    "annotated_video": null,
+    "warning": "Tiempo de productor, NO latencia extremo a extremo. MP4 a FPS nominal; marcas reales en .frames.jsonl."
+  },
+  "ros2": {
+    "ok": true,
+    "ros_distro": "humble",
+    "domain_id": "43",
+    "messages": 165,
+    "joint_span_rad": {
+      "left_shoulder_pitch": 0.0,
+      "left_shoulder_roll": 0.7855663195795478,
+      "left_elbow_flex": 1.0692075770685225,
+      "right_shoulder_pitch": 0.0,
+      "right_shoulder_roll": 0.7858497593750973,
+      "right_elbow_flex": 1.0696561757426513
+    },
+    "tf_children": [
+      "left_forearm",
+      "left_shoulder",
+      "left_upper_arm",
+      "right_forearm",
+      "right_shoulder",
+      "right_upper_arm"
+    ],
+    "errors": [],
+    "scope": "Publicación ROS2 real y cinemática URDF; no prueba de actuadores físicos",
+    "stale_after_stop": true,
+    "source": "synthetic_fixture"
+  },
+  "visual_review": [
+    "Materiales con personaje visible",
+    "Esqueleto superpuesto",
+    "EEVEE con luces de escena",
+    "RViz: Global Status OK"
+  ],
+  "remaining_personal_check": "Repetir captura de pie con cuerpo completo, luz frontal y webcam horizontal. Webcam abierta sin persona en la prueba breve; no se afirma fidelidad de seguimiento en vivo."
+}

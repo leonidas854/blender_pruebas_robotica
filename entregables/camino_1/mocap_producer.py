@@ -14,6 +14,7 @@ if str(SRC_DIR) not in sys.path:
     sys.path.insert(0, str(SRC_DIR))
 
 from mocap.core import PacketBuilder, encode, joint_state
+from mocap.diagnostics import tracking_quality
 
 POSE_CONNECTIONS = (
     (11, 12), (11, 23), (12, 24), (23, 24),
@@ -25,6 +26,14 @@ POSE_CONNECTIONS = (
 )
 
 
+def _put_text(cv2_mod, image, text, xy, scale, color):
+    """Ajustar etiquetas también a videos verticales y cámaras de baja resolución."""
+    width=cv2_mod.getTextSize(text,cv2_mod.FONT_HERSHEY_SIMPLEX,scale,1)[0][0]
+    available=max(1,image.shape[1]-xy[0]-10)
+    fitted=scale*min(1,available/max(1,width))
+    cv2_mod.putText(image,text,xy,cv2_mod.FONT_HERSHEY_SIMPLEX,fitted,color,1,cv2_mod.LINE_AA)
+
+
 def _draw_pose_overlay(cv2_mod, frame, landmarks_2d, frame_idx, fps, source_name):
     """Dibuja landmarks 2D MediaPipe y telemetria sobre una copia del frame."""
     annotated = frame.copy()
@@ -33,7 +42,7 @@ def _draw_pose_overlay(cv2_mod, frame, landmarks_2d, frame_idx, fps, source_name
     if landmarks_2d:
         for idx, lm in enumerate(landmarks_2d):
             vis = getattr(lm, 'visibility', 1.0)
-            if vis is not None and vis < 0.35:
+            if vis is None or vis < 0.6 or not (0 <= lm.x < 1 and 0 <= lm.y < 1):
                 continue
             px = max(0, min(w - 1, int(round(lm.x * w))))
             py = max(0, min(h - 1, int(round(lm.y * h))))
@@ -45,27 +54,9 @@ def _draw_pose_overlay(cv2_mod, frame, landmarks_2d, frame_idx, fps, source_name
             color = (0, 255, 140) if idx % 2 == 1 else (255, 170, 50)
             cv2_mod.circle(annotated, xy, 4, color, -1, cv2_mod.LINE_AA)
     cv2_mod.rectangle(annotated, (0, 0), (w, 52), (18, 22, 30), -1)
-    status = f'TRACK OK ({len(pts)} pts)' if landmarks_2d else 'NO POSE'
-    cv2_mod.putText(
-        annotated,
-        f'CAMINO 1 | {source_name} | F:{frame_idx:03d} | {fps:.1f}fps | {status}',
-        (10, 22),
-        cv2_mod.FONT_HERSHEY_SIMPLEX,
-        0.46,
-        (235, 240, 245),
-        1,
-        cv2_mod.LINE_AA,
-    )
-    cv2_mod.putText(
-        annotated,
-        'MediaPipe WORLD -> One Euro -> UDP 5005/5006 -> Blender + ROS2',
-        (10, 42),
-        cv2_mod.FONT_HERSHEY_SIMPLEX,
-        0.40,
-        (90, 225, 180),
-        1,
-        cv2_mod.LINE_AA,
-    )
+    status = f'{len(pts)}/33 puntos visibles' if landmarks_2d else 'SIN POSE'
+    _put_text(cv2_mod,annotated,f'{fps:.1f} FPS | {status} | F:{frame_idx:03d}',(10,22),.46,(235,240,245))
+    _put_text(cv2_mod,annotated,'Verde: izquierdo | Azul: derecho | Q: salir',(10,42),.40,(90,225,180))
     return annotated
 
 
@@ -84,11 +75,16 @@ def main():
     ap.add_argument('--record',type=Path,help='JSONL de landmarks; contiene datos personales')
     ap.add_argument('--sample',type=Path,help='Último JointState válido')
     ap.add_argument('--no-preview',action='store_true')
+    ap.add_argument('--mirror-preview',action='store_true',help='Espejar solo la vista, nunca los datos ni la grabación')
+    ap.add_argument('--width',type=int,default=1280,help='Resolución solicitada a webcam')
+    ap.add_argument('--height',type=int,default=720)
+    ap.add_argument('--fps',type=float,default=30,help='FPS solicitados a webcam; no garantiza FPS de inferencia')
     ap.add_argument('--camera-output',type=Path,help='Guardar imagen de cámara/video en MP4; no graba Blender')
     ap.add_argument('--annotate-video',type=Path,help='Guardar video anotado con esqueleto 2D MediaPipe en MP4')
     ap.add_argument('--report',type=Path,help='Métricas y procedencia de esta sesión, en JSON')
     args=ap.parse_args()
     if not math.isfinite(args.seconds) or args.seconds<0:ap.error('--seconds debe ser finito y >= 0')
+    if args.width < 1 or args.height < 1 or not math.isfinite(args.fps) or args.fps <= 0:ap.error('Resolución y FPS deben ser positivos')
     if args.synthetic and (args.camera_output or args.annotate_video):ap.error('--camera-output y --annotate-video requieren cámara o video')
     paths=[p.resolve() for p in (args.record,args.sample,args.camera_output,args.annotate_video,args.report) if p]
     if args.camera_output:paths.append(args.camera_output.with_suffix('.frames.jsonl').resolve())
@@ -109,6 +105,15 @@ def main():
             if not args.model.is_file():raise FileNotFoundError(args.model)
             cap=cv2.VideoCapture(str(args.video) if args.video else args.camera)
             if not cap.isOpened():raise RuntimeError('No se pudo abrir cámara/video')
+            if not args.video:
+                cap.set(cv2.CAP_PROP_FOURCC, cv2.VideoWriter_fourcc(*'MJPG'))
+                cap.set(cv2.CAP_PROP_FRAME_WIDTH,args.width)
+                cap.set(cv2.CAP_PROP_FRAME_HEIGHT,args.height)
+                cap.set(cv2.CAP_PROP_FPS,args.fps)
+                cap.set(cv2.CAP_PROP_BUFFERSIZE,1)
+            if not args.no_preview:
+                cv2.namedWindow('Mocap Viajero | seguimiento',cv2.WINDOW_NORMAL | cv2.WINDOW_KEEPRATIO)
+                cv2.resizeWindow('Mocap Viajero | seguimiento',960,600)
             options=mp.tasks.vision.PoseLandmarkerOptions(
                 base_options=mp.tasks.BaseOptions(model_asset_path=str(args.model)),
                 running_mode=mp.tasks.vision.RunningMode.VIDEO,num_poses=1,
@@ -149,12 +154,28 @@ def main():
                         annotate_writer=cv2.VideoWriter(str(args.annotate_video),cv2.VideoWriter_fourcc(*'mp4v'),fps,(frame.shape[1],frame.shape[0]))
                         if not annotate_writer.isOpened():raise RuntimeError('No se pudo crear MP4 anotado')
                     annotate_writer.write(_draw_pose_overlay(cv2,frame,landmarks_2d,count,fps,source))
-                if not args.no_preview:
-                    cv2.putText(frame,'Q: salir | WORLD landmarks | '+str(bool(points)),(15,30),cv2.FONT_HERSHEY_SIMPLEX,.65,(0,220,0),2)
-                    cv2.imshow('Mocap Viajero - imagen sin espejo',frame)
-                    quit_requested=cv2.waitKey(1)&255==ord('q')
             packet=builder.build(points,filter_t)
             if not args.synthetic:packet['captured_timestamp_ms']=captured_ms
+            if not args.synthetic and not args.no_preview:
+                quality=tracking_quality(packet)
+                measured_fps=(count+1)/max(.001,time.monotonic()-start)
+                preview_frame=cv2.flip(frame,1) if args.mirror_preview else frame
+                if args.mirror_preview:
+                    from types import SimpleNamespace
+                    shown_landmarks=[SimpleNamespace(x=1-p.x,y=p.y,visibility=p.visibility) for p in landmarks_2d]
+                else:shown_landmarks=landmarks_2d
+                preview=_draw_pose_overlay(cv2,preview_frame,shown_landmarks,count,measured_fps,source)
+                h,w=preview.shape[:2]
+                cv2.rectangle(preview,(0,h-92),(w,h),(18,22,30),-1)
+                color=(100,230,120) if quality['state']=='OK' else (70,190,255)
+                rows=[f"{quality['state']} | Torso: {'OK' if quality['torso'] else 'oculto'} | Brazos I/D: "
+                      f"{'OK' if quality['left_arm'] else '--'}/{'OK' if quality['right_arm'] else '--'} | Piernas: {'OK' if quality['legs'] else '--'}",
+                      f"{w}x{h} | {'ESPEJO visual' if args.mirror_preview else 'SIN espejo'} | UDP enviado: {args.port}/{args.ros_port} (no confirma recepcion)",
+                      'Incluye caderas y manos; para cuerpo completo, alejate. Evita contraluz.']
+                for row,text in enumerate(rows):
+                    _put_text(cv2,preview,text,(10,h-68+row*25),.45,color)
+                cv2.imshow('Mocap Viajero | seguimiento',preview)
+                quit_requested=(cv2.waitKey(1)&255 in (ord('q'),27) or cv2.getWindowProperty('Mocap Viajero | seguimiento',cv2.WND_PROP_VISIBLE)<1)
             data=encode(packet)
             sock.sendto(data,('127.0.0.1',args.port))
             sock.sendto(data,('127.0.0.1',args.ros_port))
@@ -181,6 +202,8 @@ def main():
         if annotate_writer:annotate_writer.release()
         sock.close()
     report=dict(source=source,session_id=builder.session,frames=count,tracked=tracked,elapsed_s=time.monotonic()-start,
+                effective_fps=count/max(.001,time.monotonic()-start),
+                capture_resolution=[int(frame.shape[1]),int(frame.shape[0])] if not args.synthetic and count else None,
                 mean_producer_ms=sum(durations)/len(durations) if durations else None,
                 camera_video=str(args.camera_output) if args.camera_output else None,
                 annotated_video=str(args.annotate_video) if args.annotate_video else None,

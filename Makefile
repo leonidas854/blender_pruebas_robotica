@@ -24,10 +24,12 @@ SECONDS     ?= 90
 MIN_CUTOFF  ?= 1.0
 BETA        ?= 0.03
 VIDEO       ?= capturas/videos/captura_persona_01.mp4
-RECORDING   ?= capturas/datos/captura_personal.jsonl
-CAM_OUT     ?= capturas/videos/camara_personal.mp4
-SAMPLE_OUT  ?= capturas/datos/jointstate_personal.json
-REPORT_OUT  ?= capturas/datos/sesion_personal.metrics.json
+SESSION_ID  := $(shell date +%Y%m%d_%H%M%S_%N)
+RECORDING   ?= capturas/datos/$(SESSION_ID)/landmarks.jsonl
+CAM_OUT     ?= capturas/videos/$(SESSION_ID)/camara.mp4
+SAMPLE_OUT  ?= capturas/datos/$(SESSION_ID)/jointstate.json
+REPORT_OUT  ?= capturas/datos/$(SESSION_ID)/metrics.json
+PREVIEW_FLAGS ?=
 OUT_BLEND   ?= blender/activos/captura_horneada_01.blend
 FBX_SOURCE  ?= capturas/fbx/captura_quickmagic_01.fbx
 BVH_SOURCE  ?= capturas/bvh/source_SYNTHETIC_NOT_FREEMOCAP.bvh
@@ -66,19 +68,20 @@ setup-venv: ## Crear entorno virtual .venv e instalar dependencias de config/
 	.venv/bin/python -m pip install -r config/requirements-mocap.txt -r config/requirements-report.txt
 
 test: ## Ejecutar pruebas unitarias Python de Mocap (Camino 1 + protocolo UDP)
-	$(PYTHON) -m unittest discover -s tests -p test_mocap.py -v
+	$(PYTHON) -m unittest discover -s tests -p 'test_mocap*.py' -v
 
 test-blender: ## Ejecutar pruebas headless en Blender (modal UDP, grabación y retargeting Camino 2)
 	mkdir -p tmp/mocap
 	$(BLENDER) -b --python-exit-code 1 $(BLEND_MOCAP_LIGERO) -P scripts/mocap/test_modal_headless.py
 	$(BLENDER) -b --python-exit-code 1 $(BLEND_MOCAP_LIGERO) -P scripts/mocap/test_recording_blender.py
 	$(BLENDER) -b --python-exit-code 1 $(BLEND_RETARGET) -P scripts/mocap/test_retarget_quickmagic.py
+	$(BLENDER) -b --python-exit-code 1 $(BLEND_MOCAP_LIGERO) -P scripts/mocap/test_live_view.py
 
 tree: ## Mostrar vista rápida de carpetas principales y archivos .blend
 	@find blender capturas src scripts docs media entregables -maxdepth 2 -not -path '*/__pycache__*' | sort
 
 blender-mocap: ## Abrir avatar ligero en Blender con GPU RTX 4070 (recomendado para captura en vivo)
-	$(BLENDER_GPU) $(BLEND_MOCAP_LIGERO)
+	$(BLENDER_GPU) $(BLEND_MOCAP_LIGERO) -P scripts/mocap/start_live.py
 
 blender-mocap-full: ## Abrir avatar completo detallado en Blender con GPU RTX 4070
 	$(BLENDER_GPU) $(BLEND_MOCAP)
@@ -98,7 +101,7 @@ mocap-synthetic: ## Enviar stream UDP sintético de prueba (10 s) hacia Blender
 mocap-webcam: ## Captura en vivo desde webcam (CAM=0, SECONDS=90) hacia Blender + registro JSONL
 	$(PYTHON) src/camino_1/mocap_producer.py --camera $(CAM) --seconds $(SECONDS) --port $(PORT) --ros-port $(ROS_PORT) \
 		--min-cutoff $(MIN_CUTOFF) --beta $(BETA) \
-		--record "$(RECORDING)" --camera-output "$(CAM_OUT)" --sample "$(SAMPLE_OUT)" --report "$(REPORT_OUT)"
+		--record "$(RECORDING)" --camera-output "$(CAM_OUT)" --sample "$(SAMPLE_OUT)" --report "$(REPORT_OUT)" $(PREVIEW_FLAGS)
 
 mocap-video: ## Procesar video pregrabado (VIDEO=...) hacia Blender UDP
 	$(PYTHON) src/camino_1/mocap_producer.py --video "$(VIDEO)" --port $(PORT) --ros-port $(ROS_PORT) \
@@ -109,7 +112,17 @@ mocap-bake: ## Hornear archivo JSONL (RECORDING=...) sobre avatar ligero (OUT_BL
 		--recording "$(RECORDING)" --fps 30 --rig $(RIG) --output "$(OUT_BLEND)"
 
 mocap-ros-bridge: ## Iniciar puente UDP 5006 -> JointState JSONL (o BRIDGE_FLAGS=--ros para ROS 2)
-	$(PYTHON) src/camino_1/ros2_bridge.py --port $(ROS_PORT) $(BRIDGE_FLAGS) --output capturas/datos/joint_states_bridge.jsonl
+	$(PYTHON) src/camino_1/ros2_bridge.py --port $(ROS_PORT) $(BRIDGE_FLAGS) --output capturas/datos/$(SESSION_ID)/joint_states_bridge.jsonl
+
+.PHONY: ros2-view ros2-check ros2-test
+ros2-view: ## Mostrar brazos articulados en RViz + puente ROS2 real (detener primero puente JSON)
+	bash scripts/sistema/run_ros2.sh ros2 launch "$(CURDIR)/scripts/ros2/view.launch.py" port:=$(ROS_PORT) $(ROS_FLAGS)
+
+ros2-check: ## Verificar mensajes reales /joint_states y transformaciones /tf (con ros2-view abierto)
+	bash scripts/sistema/run_ros2.sh python3 "$(CURDIR)/scripts/ros2/check_topics.py"
+
+ros2-test: ## Prueba ROS2 automática con movimiento sintético y detección de pérdida de señal
+	$(PYTHON) scripts/ros2/test_pipeline.py
 
 retarget-fbx: ## Retargeting Camino 2 desde FBX (FBX_SOURCE=..., MAP=..., CAL_FRAME=1)
 	$(BLENDER) -b $(BLEND_MOCAP) --python-exit-code 1 -P src/camino_2/retarget_industrial.py -- \

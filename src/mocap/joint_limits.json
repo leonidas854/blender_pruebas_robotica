@@ -1,5 +1,5 @@
 {
-  "status": "Limites didacticos; no existe URDF certificado en este proyecto",
+  "status": "Límites del modelo cinemático didáctico config/ros2/viajero_brazos.urdf; no certificados para hardware",
   "limits_rad": {
     "left_shoulder_pitch": [-1.5707963267948966, 1.5707963267948966],
     "left_shoulder_roll": [-2.8, 2.8],
