@@ -5,8 +5,8 @@ import math
 import mathutils
 
 BASE_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
-RENDERS_DIR = os.path.join(BASE_DIR, "renders", "cuerpo_base")
-sys.path.insert(0, os.path.join(BASE_DIR, "scripts"))
+RENDERS_DIR = os.path.join(BASE_DIR, "media", "renders", "cuerpo_base")
+sys.path.insert(0, os.path.join(BASE_DIR, "scripts", "archivo_robotica"))
 
 from human_modeling.metrics import get_user_biometrics
 from human_modeling.skeleton_core import create_continuous_apose_core

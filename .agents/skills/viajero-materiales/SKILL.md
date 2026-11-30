@@ -5,9 +5,9 @@ description: Ajustar materiales, iluminación, renders y evidencias del personaj
 
 # Materiales y presentación del Viajero
 
-Localiza la raíz del proyecto y lee `docs/materiales.md`.
-Usa `blender/personaje_final.blend`, no los modelos del archivo robótico.
-Biblioteca reutilizable: `assets/materiales/viajero_materiales.blend`.
+Localiza la raíz del proyecto y lee `docs/v1/materiales.md`.
+Usa `blender/activos/viajero_v1_final.blend`, no los modelos del archivo robótico.
+Biblioteca reutilizable: `blender/materiales/viajero_materiales.blend`.
 
 La paleta viene de `referencias/personaje_aprobado/`: abrigo azul grisáceo,
 camisa cruda, chaleco marrón, pantalón carbón, bufanda burdeos, cuero marrón,
@@ -19,13 +19,13 @@ Evita poros excesivos, reflejos plásticos en telas y pelo plateado por contralu
 Para cambiar de material, inspecciona los slots por objeto y sus conexiones.
 
 ```bash
-blender -b --python-exit-code 1 -P scripts/render_viajero.py
+blender -b --python-exit-code 1 -P scripts/viajero_v1/render_viajero.py
 ```
 
 Este comando vuelve a renderizar, exporta y guarda cámaras en el archivo final;
 trabaja sobre copia si hay una toma manual que deba conservarse.
 `CAM_Frente`, `CAM_Perfil` y `CAM_Espalda` son ortográficas; `CAM_Hero` es
-perspectiva. No presentes unas como otras. `docs/evidencia_escena.json` registra
+perspectiva. No presentes unas como otras. `docs/v1/evidencia_escena.json` registra
 luces y nodos realmente usados.
 
 Verifica primero un render pequeño. El entorno comprobado tiene Blender 5.2.2

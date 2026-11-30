@@ -5,8 +5,13 @@ import random
 import socket
 import time
 import unittest
+import sys
 import tempfile
 from pathlib import Path
+ROOT = Path(__file__).resolve().parents[1]
+SRC_DIR = ROOT if (ROOT / "mocap").is_dir() else ROOT / "src"
+if str(SRC_DIR) not in sys.path:
+    sys.path.insert(0, str(SRC_DIR))
 from mocap.core import *
 from mocap.recording import load_recording,sample_frames
 from mocap.synthetic import pose

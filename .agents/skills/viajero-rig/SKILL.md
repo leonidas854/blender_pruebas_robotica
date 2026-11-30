@@ -5,7 +5,7 @@ description: Revisar pesos, poses, dedos y expresiones del rig FK nativo del Via
 
 # Rig del Viajero
 
-Lee `docs/rigging.md` y abre una copia de `blender/personaje_final.blend`.
+Lee `docs/v1/rigging.md` y abre una copia de `blender/activos/viajero_v1_final.blend`.
 El armature se llama `RIG_Viajero`. No necesita Rigify ni servicios externos.
 
 - Es un rig FK: no promete controles IK, cambio IK/FK ni simulación de telas.
@@ -22,7 +22,7 @@ El armature se llama `RIG_Viajero`. No necesita Rigify ni servicios externos.
 Para verificar en un proceso nuevo:
 
 ```bash
-blender -b --python-exit-code 1 -P scripts/validate_viajero.py
+blender -b --python-exit-code 1 -P scripts/viajero_v1/validate_viajero.py
 ```
 
 Evalúa las mallas con el depsgraph en A, T, codos flexionados y la pose nueva;

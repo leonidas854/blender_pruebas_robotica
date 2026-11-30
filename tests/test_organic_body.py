@@ -5,7 +5,7 @@ import math
 import mathutils
 
 BASE_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
-sys.path.insert(0, os.path.join(BASE_DIR, "scripts"))
+sys.path.insert(0, os.path.join(BASE_DIR, "scripts", "archivo_robotica"))
 
 from human_modeling.metrics import get_user_biometrics
 

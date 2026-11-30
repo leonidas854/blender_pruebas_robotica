@@ -15,6 +15,9 @@ __pycache__/
 *.blend@
 *.crash.txt
 
+# Temporales locales
+tmp/
+
 # System & Editor files
 .DS_Store
 Thumbs.db
