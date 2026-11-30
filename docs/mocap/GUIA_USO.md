@@ -14,7 +14,11 @@ Esta entrega contiene implementación y pruebas de ingeniería. Las animaciones 
 - `ros2_bridge.py`: JSONL o publicación ROS 2 opcional.
 - `spec.md`: contrato previo a la implementación de este módulo. `prompt_log.md`: bitácora de asistencia.
 
-## Preparación en Windows
+## Preparación
+
+Para la revisión actual en Linux, grabación MP4, horneado JSONL y comandos portátiles, seguir [GRABACION.md](GRABACION.md). Se recomienda el avatar `robot_humanoide_mocap_ligero.blend` para captura.
+
+### Windows (entorno anterior)
 
 Trabajar desde la raíz del repositorio. Se creó `.venv` aislado. Blender detectado: `C:\Program Files\Blender Foundation\Blender 5.2\blender.exe`.
 
@@ -105,4 +109,4 @@ La construcción usa módulos locales existentes de anatomía y conserva las esc
 
 ## Git
 
-No se ejecutaron add, reset, commit ni push. El índice ya mostraba numerosos borrados preparados y archivos presentes como no rastreados antes de este trabajo; revisarlo cuidadosamente. La rúbrica exige 4-6 commits progresivos y participación real de ambos integrantes cuando hay pareja. No fabricar fechas, autores ni una secuencia retrospectiva para simular desarrollo. Registrar tus revisiones, correcciones y pruebas reales a partir de ahora.
+La revisión del 23 de noviembre parte de `c49bc79` y no crea commits ni modifica autoría. Los avisos sobre el índice de la sesión anterior eran históricos; no describen el estado actual. La rúbrica exige 4-6 commits progresivos y participación real de ambos integrantes cuando hay pareja. No fabricar fechas, autores ni una secuencia retrospectiva para simular desarrollo. Registrar tus revisiones, correcciones y pruebas reales a partir de ahora.

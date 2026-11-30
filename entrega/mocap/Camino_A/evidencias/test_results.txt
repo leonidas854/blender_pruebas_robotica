@@ -1,0 +1,17 @@
+test_angles (test_mocap.MathTests.test_angles) ... ok
+test_coordinate_handedness (test_mocap.MathTests.test_coordinate_handedness) ... ok
+test_filter_adapts_and_resets (test_mocap.MathTests.test_filter_adapts_and_resets) ... ok
+test_filter_reduces_stationary_noise (test_mocap.MathTests.test_filter_reduces_stationary_noise) ... ok
+test_known_synthetic_angles (test_mocap.MathTests.test_known_synthetic_angles) ... ok
+test_quaternion_antiparallel (test_mocap.MathTests.test_quaternion_antiparallel) ... ok
+test_occlusion_omits_angle (test_mocap.ProtocolTests.test_occlusion_omits_angle) ... ok
+test_order_session_and_expiry (test_mocap.ProtocolTests.test_order_session_and_expiry) ... ok
+test_reject_invalid_data (test_mocap.ProtocolTests.test_reject_invalid_data) ... ok
+test_roundtrip_and_jointstate (test_mocap.ProtocolTests.test_roundtrip_and_jointstate) ... ok
+test_udp_real_loopback (test_mocap.ProtocolTests.test_udp_real_loopback) ... ok
+test_recording_preserves_gaps_and_occlusion (test_mocap.RecordingTests.test_recording_preserves_gaps_and_occlusion) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 0.021s
+
+OK

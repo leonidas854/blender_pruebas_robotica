@@ -34,7 +34,8 @@ def retarget(source,target,mapping,start,end,calibration_frame=1,root_motion=Fal
     required=('upper_arm.L','upper_arm.R','thigh.L','thigh.R')
     if not all(n in mapping for n in required):raise ValueError('Mapa debe incluir hombros y muslos para calibrar marco corporal')
     align=body_frame(target,{n:n for n in required},False)@body_frame(source,mapping,True).inverted()
-    target.animation_data_create();target.animation_data.action=bpy.data.actions.new('B_Retarget_'+source.name)
+    target.animation_data_create();target.animation_data.use_nla=False
+    target.animation_data.action=bpy.data.actions.new('B_Retarget_'+source.name)
     ordered=sorted(target.pose.bones,key=lambda b:len(b.parent_recursive))
     root_name=mapping.get('pelvis');origin=source.matrix_world@source.pose.bones[root_name].head if root_name else None
     ratio=1.
@@ -80,6 +81,8 @@ def main():
     p.add_argument('--axis-forward',default='Y');p.add_argument('--axis-up',default='Z')
     p.add_argument('--root-motion',action='store_true');p.add_argument('--provenance',required=True)
     a=p.parse_args(sys.argv[sys.argv.index('--')+1:]);before=set(bpy.data.objects)
+    if a.output.exists():raise FileExistsError('Elegir salida nueva; no sobrescribir escenas')
+    if not a.source.is_file() or not a.map.is_file():raise FileNotFoundError('Falta fuente o mapa')
     if a.source.suffix.lower()=='.bvh':
         bpy.ops.import_anim.bvh(filepath=str(a.source.resolve()),global_scale=a.scale,axis_forward=a.axis_forward,axis_up=a.axis_up,update_scene_fps=True,update_scene_duration=True)
     elif a.source.suffix.lower()=='.fbx':bpy.ops.import_scene.fbx(filepath=str(a.source.resolve()),global_scale=a.scale)
@@ -87,11 +90,14 @@ def main():
     rigs=[o for o in set(bpy.data.objects)-before if o.type=='ARMATURE']
     if len(rigs)!=1:raise ValueError('Se requiere exactamente un esqueleto fuente')
     source=rigs[0];target=bpy.data.objects[a.rig]
-    action=source.animation_data.action
+    action=source.animation_data.action if source.animation_data else None
+    if action is None:raise ValueError('La fuente no contiene una acción animada')
     start,end=map(int,action.frame_range)
+    if not start<=a.calibration_frame<=end:raise ValueError('Frame de calibración fuera de la captura')
     result=retarget(source,target,json.loads(a.map.read_text(encoding='utf8')),start,end,a.calibration_frame,a.root_motion)
     target['mocap_provenance']=a.provenance
-    source.hide_render=True;source.hide_set(True)
+    for obj in set(bpy.data.objects)-before:
+        obj.hide_render=True;obj.hide_set(True)
     a.output.parent.mkdir(parents=True,exist_ok=True)
     bpy.ops.file.pack_all();bpy.ops.wm.save_as_mainfile(filepath=str(a.output.resolve()))
     print(json.dumps(result))

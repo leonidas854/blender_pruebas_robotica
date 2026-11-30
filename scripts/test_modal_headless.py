@@ -22,6 +22,9 @@ fake.stop=addon.MOCAP_OT_start.stop
 fake.cancel=lambda context:addon.MOCAP_OT_start.cancel(fake,context)
 errors=[];sent=0
 try:
+    rig=bpy.data.objects['RIG_Viajero']
+    initial_action=rig.animation_data.action if rig.animation_data else None
+    initial_pose={b.name:b.matrix_basis.copy() for b in rig.pose.bones}
     assert addon.MOCAP_OT_start.execute(fake,ctx)=={'RUNNING_MODAL'}
     run=addon.MOCAP_OT_start._active;event=SimpleNamespace(type='TIMER',timer=run.timer)
     before=tuple(bpy.data.objects['RIG_Viajero'].pose.bones['forearm.L'].rotation_quaternion)
@@ -39,11 +42,13 @@ try:
     assert 'STALE' in ctx.scene.mocap_status
     applied=run.receiver.stats['applied']
     fake.cancel(ctx);sender.close()
+    assert rig.animation_data.action==initial_action
+    assert all(max(abs(b.matrix_basis[i][j]-initial_pose[b.name][i][j]) for i in range(4) for j in range(4))<1e-5 for b in rig.pose.bones)
     probe=socket.socket(socket.AF_INET,socket.SOCK_DGRAM);probe.bind(('127.0.0.1',15056));probe.close()
     assert wm.removed
     report=dict(events='SIMULATED_TIMER',UDP='real_localhost',sent=sent,applied=applied,
                 pose_changed=before!=after,stale_detected=True,socket_released=True,timer_removed=True,
-                pass_through=True,errors=[],visual_GUI_test='See separate validation_modal_live.json; personal visual demonstration still pending')
+                pass_through=True,previous_action_and_pose_restored=True,errors=[],visual_GUI_test='See separate validation_modal_live.json; personal visual demonstration still pending')
 except Exception as exc:report=dict(errors=[repr(exc)],sent=sent)
 (ROOT/'docs/mocap/validation_modal_integration.json').write_text(json.dumps(report,indent=2),encoding='utf8')
 print(json.dumps(report))

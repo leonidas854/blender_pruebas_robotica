@@ -12,8 +12,11 @@ from reportlab.lib.utils import ImageReader
 ROOT=Path(__file__).resolve().parents[1];sys.path.insert(0,str(ROOT))
 from mocap.core import OneEuro
 OUT=ROOT/'output/pdf';OUT.mkdir(parents=True,exist_ok=True)
-for name,file in [('Body','arial.ttf'),('Bold','arialbd.ttf'),('Title','ARIALNB.TTF'),('Mono','consola.ttf')]:
-    pdfmetrics.registerFont(TTFont(name,str(Path('C:/Windows/Fonts')/file)))
+for name,file,fallback in [('Body','arial.ttf','DejaVuSans.ttf'),('Bold','arialbd.ttf','DejaVuSans-Bold.ttf'),('Title','ARIALNB.TTF','DejaVuSansCondensed-Bold.ttf'),('Mono','consola.ttf','DejaVuSansMono.ttf')]:
+    candidates=[Path('C:/Windows/Fonts')/file,Path('/usr/share/fonts/TTF')/fallback,Path('/usr/share/fonts/truetype/dejavu')/fallback]
+    path=next((p for p in candidates if p.is_file()),None)
+    if path is None:raise FileNotFoundError(f'Instalar DejaVu fonts para {name}')
+    pdfmetrics.registerFont(TTFont(name,str(path)))
 W,H=595.276,841.89;M=42;CW=W-2*M
 INK=HexColor('#16191D');RED=HexColor('#E73D46');PINK=HexColor('#F7DADD');BLUE=HexColor('#61759C');PALE=HexColor('#DDE3EE');PAPER=HexColor('#F5F4F1');GRAY=HexColor('#62666D')
 validation=json.loads((ROOT/'docs/mocap/validation_blender.json').read_text())
@@ -32,7 +35,7 @@ class Doc:
         c.setFont('Bold',8);c.drawString(M+33,H-47,kicker.upper())
         self.y=H-68;self.p(title,font='Title',size=27,leading=29,gap=13)
         c.setStrokeColor(INK);c.setLineWidth(.8);c.line(M,self.y,W-M,self.y);self.y-=17
-        c.setFont('Body',7.4);c.setFillColor(GRAY);c.drawString(M,27,self.label+'  /  22 NOV 2026')
+        c.setFont('Body',7.4);c.setFillColor(GRAY);c.drawString(M,27,self.label+'  /  23 NOV 2026')
         c.drawRightString(W-M,27,f'{self.page:02d}')
     def p(self,text,font='Body',size=10.2,leading=14,gap=10,x=None,width=None,color=INK):
         x=M if x is None else x;width=CW if width is None else width
@@ -107,7 +110,7 @@ def report_a():
     d.y=top-242;d.p('Izquierda: reposo. Derecha: pose de ensayo. Son renders de la malla real; el cuerpo permanece cerrado bajo la deformación.',size=9,leading=12)
     d.table(['Comprobación','Resultado medido'],[['Cuerpo anatómico','227 722 vértices; 227 724 caras; una componente'],['Superficie','0 bordes abiertos; 0 aristas no manifold; 0 aristas inconsistentes'],['Rig y pesos','57 huesos; sin sumas de peso inválidas en la revisión'],['Escena de personaje','1 097 092 triángulos de malla base; incluye vestuario'],['Fotografía','Imagen personal de cuerpo completo empaquetada; proyección frontal localizada']],widths=[155,CW-155])
     d.box('ALCANCE DE LA REVISIÓN','El chequeo automático de asset pasa en perfil render. Conserva 19 advertencias: degeneraciones/UV heredadas de prendas, UV superpuestas de proyección y omisión del chequeo exhaustivo de colisiones por densidad. No se certifican todas las poses ni semejanza exacta.',tint=PALE)
-    d.p('El original y la sesión previa se conservaron. No se reutilizan como evidencia los números del antiguo informe v2, cuyo archivo final no estaba disponible.',size=9,leading=12)
+    d.p('Los originales y la versión artística v2 se conservan. Las cifras de esta página corresponden al avatar mocap detallado; la copia ligera tiene su propio informe de topología.',size=9,leading=12)
 
     d.new('02 / arquitectura','DATOS SEPARADOS DE LA INTERFAZ')
     d.table(['Etapa','Responsabilidad'],[['1. Productor externo','OpenCV convierte BGR a RGB; MediaPipe Tasks estima 33 world landmarks.'],['2. Procesamiento','Umbral de visibilidad 0,6; filtro One Euro por coordenada; vectores, ángulos y cuaterniones.'],['3. Transporte','JSON UTF-8 por UDP a 127.0.0.1:5005. Una copia va al puente ROS en 5006.'],['4. Blender','Socket no bloqueante y evento TIMER. El retargeter transforma orientación global a base local del hueso.'],['5. Salida','Pose del avatar; registro JSONL; estructura JointState opcional.']],widths=[135,CW-135])
@@ -133,9 +136,9 @@ def report_a():
     d.p('Ensayo de señal estacionaria: ruido sintético de 2 cm de desviación estándar; min_cutoff=1 Hz, beta=0, 30 Hz. Gris: entrada. Rojo: salida. No son mediciones de una webcam.',size=9,leading=12)
     chart(d,[raw,filtered],[HexColor('#A8ADB5'),RED],height=140)
     d.code('fc = min_cutoff + beta * abs(derivada_filtrada)\nalpha = 1 / (1 + 1/(2*pi*fc*dt))')
-    d.table(['Prueba','Resultado'],[['Núcleo Python','11 pruebas pasan: geometría, filtro, contrato, orden, sesiones, oclusión y UDP.'],['Retargeter A','180 frames; error direccional máximo '+f"{validation['max_direction_error_deg']:.7f}"+' grados.'],['Longitudes','Deriva máxima '+f"{validation['max_bone_length_drift_m']:.2e}"+' m.'],['Método modal','UDP real y eventos TIMER simulados: '+str(modal.get('applied',0))+' paquetes aplicados; prueba de STALE y liberación.'],['Retargeting B','180 frames; diferencia máxima frente a A < 0,000001 rad, excluyendo calibración.']],widths=[128,CW-128])
+    d.table(['Prueba','Resultado'],[['Núcleo Python','12 pruebas pasan: geometría, filtro, contrato, orden, sesiones, oclusión y UDP.'],['Retargeter A','180 frames; error direccional máximo '+f"{validation['max_direction_error_deg']:.7f}"+' grados.'],['Longitudes','Deriva máxima '+f"{validation['max_bone_length_drift_m']:.2e}"+' m.'],['Método modal','UDP real y eventos TIMER simulados: '+str(modal.get('applied',0))+' paquetes aplicados; prueba de STALE y liberación.'],['Retargeting B','180 frames; diferencia máxima frente a A < 0,000001 rad, excluyendo calibración.']],widths=[128,CW-128])
     d.p(f"Tiempo medio del adaptador con inserción de claves: {validation['mean_apply_and_keyframe_ms']:.2f} ms en este ensayo. Excluye inferencia, cámara, evaluación de escena y pantalla; no debe llamarse latencia extremo a extremo.",size=9,leading=12)
-    d.box('VALIDACIÓN PENDIENTE EN VIVO','La ventana oculta no despachó TIMER de forma fiable en la automatización. La prueba de integración usa eventos simulados y está etiquetada. Falta comprobar respuesta visual con Blender visible, cámara personal y medición extremo a extremo.',tint=PALE)
+    d.box('PRUEBA DE VENTANA Y CAPTURA PENDIENTE','El avatar ligero completo recibió 55 paquetes sintéticos con eventos TIMER reales en Blender 5.2.4. STALE y liberación del puerto pasan. Se verificaron grabación estática y horneado JSONL; falta la sesión personal y medir latencia extremo a extremo. Pasos en GRABACION.md.',tint=PALE)
 
     d.new('05 / evaluación','EVIDENCIA Y CIERRE DE LA ENTREGA')
     d.table(['Requisito','Evidencia / estado'],[['Humanoide completo','Cuerpo cerrado, foto proyectada, rig y pesos revisados; warnings de vestuario documentados.'],['Especificación y asistencia','spec.md previo al módulo y prompt_log.md real; conservar/exportar la conversación.'],['Camino A','Código y escenas verificadas con ensayo; inferencia y cámara requieren comprobar entorno y sesión personal.'],['Camino B','Importador y CSV verificados con fixture; falta archivo FreeMoCap real y proyecto de captura.'],['ROS 2','Muestra estructurada y puente opcional; publicación con rclpy no verificada.'],['Videos','Faltan demostraciones personales de 1-2 minutos para ambos caminos.'],['Git y defensa','Sin commits del asistente. Registrar revisiones reales del equipo y practicar cambios en 60 s.']],widths=[137,CW-137],size=9)

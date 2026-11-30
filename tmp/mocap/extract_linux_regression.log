@@ -1,0 +1,13 @@
+00:03.076  blend            | Read blend: "/home/leonidas/deveploment/blender_pruebas_robotica/tmp/mocap/retarget_linux_regression.blend"
+{
+  "source_blend": "/home/leonidas/deveploment/blender_pruebas_robotica/tmp/mocap/retarget_linux_regression.blend",
+  "action": "B_Retarget_source_SYNTHETIC_NOT_FREEMOCAP",
+  "provenance": "synthetic_fixture_linux_regression_NOT_FreeMoCap",
+  "frames": 180,
+  "fps": 30.00030041041785,
+  "units": "radians",
+  "definition": "Geometric angles from evaluated joint positions. No arbitrary local Euler components.",
+  "hardware_limits": "Not certified; no URDF supplied"
+}
+Blender 5.2.4 LTS (hash cd5dc428cce1 built 2026-11-10 01:31:47)
+pa_write() failed while trying to wake up the mainloop: Operation not permitted

@@ -1,3 +1,9 @@
+# Pendientes actuales — 23 de noviembre de 2026
+
+La preparación técnica de mocap y empaquetado se describe en [mocap/ESTADO_ENTREGA.md](mocap/ESTADO_ENTREGA.md). Falta realizar las capturas personales de ambos caminos, procesar la fuente FreeMoCap real, medir latencia con evidencia y ensayar la defensa. Pasos concretos: [mocap/GRABACION.md](mocap/GRABACION.md).
+
+Los refinamientos artísticos siguientes siguen siendo limitaciones conocidas y no se presentan como resueltos por las pruebas técnicas.
+
 # Trabajo que requiere revisión adicional
 
 Esta entrega incluye un personaje vestido, con materiales, rig FK, poses de

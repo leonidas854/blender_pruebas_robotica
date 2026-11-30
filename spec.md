@@ -1,4 +1,4 @@
-﻿# Especificación de mocap y retargeting del Viajero
+# Especificación de mocap y retargeting del Viajero
 
 Fecha de trabajo: 22-11-2026 (Bolivia). Especificación preparada con asistencia de IA antes de implementar el módulo mocap. No representa una especificación previa escrita por el estudiante.
 
@@ -6,7 +6,7 @@ Fecha de trabajo: 22-11-2026 (Bolivia). Especificación preparada con asistencia
 
 Implementar Camino A local (MediaPipe Tasks + One Euro + UDP + Blender modal) y herramientas de Camino B (importación BVH/FBX, mapeo, calibración, horneado y telemetría). Conservar los originales. Generar copias en `blender/mocap/`. No crear commits. No inventar capturas, latencias humanas, uso de FreeMoCap ni historial de autoría. Las pruebas sintéticas deben llevar esa etiqueta; no sustituyen los videos personales requeridos por la práctica.
 
-La rúbrica exige volumen cerrado, anatomía completa, identidad fotográfica y pesos funcionales. La imagen añade texturado por fotografía. Se conservará la indumentaria del Viajero y se verificará/proyectará su referencia fotográfica en la copia de entrega. El archivo v2 final anunciado por ESTADO.md no está en disco; existe `blender/v2/sesion_antes_de_v2.blend`. No se asume vigente la validación histórica.
+La rúbrica exige volumen cerrado, anatomía completa, identidad fotográfica y pesos funcionales. La imagen añade texturado por fotografía. Se conservará la indumentaria del Viajero y se verificará/proyectará su referencia fotográfica en la copia de entrega. En la sesión original de Windows no estaba disponible el v2 final. En la revisión Linux del 23-11-2026 sí existe `blender/v2/viajero_esculpido.blend`; se conserva y se trabaja con las copias mocap. Las validaciones históricas no se atribuyen a archivos diferentes.
 
 ## Flujo
 
@@ -49,3 +49,7 @@ Elegir FreeMoCap por procesamiento local y disponibilidad del código; comprobar
 
 Pruebas unitarias: ángulos conocidos, antiparalelos, cambio de ejes, respuesta del filtro, contrato JSON malformado/NaN, orden, sesiones, tiempo obsoleto, oclusión. Integración: UDP real localhost, aplicación y horneado en Blender, reapertura del blend, telemetría finita, cuatro articulaciones, dimensiones constantes. Inspección visual de reposo y flexión, material fotográfico empaquetado, revisión de pesos y topología. PDF renderizado y revisado. Registrar métricas medidas separadas de metas. Entrega no se declara íntegramente aprobada sin captura personal, demostración en vivo y trazabilidad Git del estudiante.
 
+
+## Ampliación técnica — 23-11-2026
+
+El usuario confirmó que todavía no tiene capturas personales y pidió completar lo técnico y preparar la grabación. Se añaden MP4 de cámara e índice temporal, informe de sesión y horneado offline JSONL con muestreo causal/retención durante oclusión. La marca `captured_timestamp_ms` es la lectura de imagen; `timestamp_ms` sigue siendo el envío. Ninguna mide por sí sola la latencia extremo a extremo. Se preserva la procedencia y se rechazan salidas existentes. El receptor restaura pose/acción/slot/NLA y evita arrancar con playback activo. Esta ampliación se documenta después de implementarla, sin atribuirle carácter de especificación previa.

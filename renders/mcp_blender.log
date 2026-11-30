@@ -228,3 +228,9 @@ VIAJERO_MCP_START_REQUESTED localhost:9876
 04:02.901  render           | Saved: '/home/leonidas/deveploment/blender_pruebas_robotica/renders/v2/prueba_codos_rodilla.png'
 04:17.786  render           | Saved: '/home/leonidas/deveploment/blender_pruebas_robotica/renders/v2/anatomia_continua.png'
 04:34.378  render           | Saved: '/home/leonidas/deveploment/blender_pruebas_robotica/renders/v2/anatomia_flexion.png'
+The Wayland connection broke. Did the Wayland compositor die?
+blender: ../external_epoxy/src/dispatch_common.c:872: epoxy_get_proc_address: Assertion `0 && "Couldn't find current GLX or EGL context.\n"' failed.
+00:04.601  blend            | Read blend: "/home/leonidas/deveploment/blender_pruebas_robotica/blender/mocap/robot_humanoide_mocap_ligero.blend"
+BlenderMCP addon registered
+VIAJERO_MCP_START_REQUESTED localhost:9876
+00:18.024  cycles           | WARNING HIPEW initialization failed: Error opening HIP dynamic library

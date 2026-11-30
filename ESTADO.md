@@ -1,3 +1,13 @@
+# Estado vigente — 23 de noviembre de 2026
+
+El avance actual incluye mocap A/B además del personaje. Entregas independientes en `entrega/mocap/Camino_A.zip` y `Camino_B.zip`. Guía de grabación: [docs/mocap/GRABACION.md](docs/mocap/GRABACION.md). Resultados y límites: [docs/mocap/ESTADO_ENTREGA.md](docs/mocap/ESTADO_ENTREGA.md).
+
+El usuario confirmó que todavía no existen capturas personales: están preparados el receptor, grabación de cámara/JSONL, horneado y retargeting. Faltan los dos videos personales y la fuente FreeMoCap real. Los ensayos incluidos son sintéticos. La entrega artística v2 permanece conservada.
+
+Los apartados siguientes son históricos; su alcance y hardware corresponden a cada revisión.
+
+---
+
 # Revisión actual — 22 de noviembre de 2026
 
 Nueva entrega artística en `blender/v2/viajero_esculpido.blend`. Se reconstruye

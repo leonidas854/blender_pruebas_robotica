@@ -41,7 +41,7 @@ def between(a, b):
 
 class OneEuro:
     def __init__(self, min_cutoff=1., beta=.03, d_cutoff=1.):
-        if min_cutoff <= 0 or beta < 0 or d_cutoff <= 0: raise ValueError('Parámetros de filtro inválidos')
+        if not all(math.isfinite(x) for x in (min_cutoff,beta,d_cutoff)) or min_cutoff <= 0 or beta < 0 or d_cutoff <= 0: raise ValueError('Parámetros de filtro inválidos')
         self.min_cutoff, self.beta, self.d_cutoff = min_cutoff, beta, d_cutoff
         self.t = self.raw = self.x = None
         self.dx = 0.

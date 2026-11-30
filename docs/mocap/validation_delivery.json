@@ -1,0 +1,14 @@
+{
+  "extracted_outside_repository": true,
+  "producer_and_12_tests_pass": true,
+  "blender": {
+    "Camino_A": {
+      "exit_code": 0,
+      "blender_check": true
+    },
+    "Camino_B": {
+      "exit_code": 0,
+      "blender_check": true
+    }
+  }
+}

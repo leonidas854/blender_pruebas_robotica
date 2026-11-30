@@ -1,0 +1,19 @@
+00:03.376  blend            | Read blend: "/home/leonidas/deveploment/blender_pruebas_robotica/blender/mocap/robot_humanoide_mocap_ligero.blend"
+00:04.340  image.write      | ERROR OpenImageIO write failed: Could not open file "/home/leonidas/.cache/thumbnails/large/blender_2_01f518e6e0ae340ec6516cc2febba052.png.png"
+00:04.347  blend            | Read blend: "/home/leonidas/deveploment/blender_pruebas_robotica/tmp/mocap/recording_regression/synthetic_replayed.blend"
+Info: Saved as "synthetic_replayed.blend"
+{
+  "source": "synthetic_recording_regression_NOT_PERSONAL",
+  "session_id": "d4117584-e74a-4874-9292-8b9f19c41564",
+  "recording_sha256": "45edb21daa2f78d4ddb0aad5346cfebec3de96d653084fd12ab272b05f385ee3",
+  "packets": 4,
+  "frames": 31,
+  "fps": 30,
+  "no_tracking_packets": 1,
+  "max_packet_gap_ms": 500,
+  "sampling": "Causal sample-and-hold; no inferred motion during occlusion",
+  "warning": "Source preserved as declared by producer; no independent certification of personal capture"
+}
+{"blender": "5.2.4 LTS", "source": "synthetic_recording_regression_NOT_PERSONAL", "frames": 31, "reopen_verified": true, "occlusion_pose_held": true, "finite_deformed_body": {"1": true, "16": true, "31": true}, "action": "A_CAPTURE_synthetic_recording_regression_NOT_PERSONAL", "errors": []}
+Blender 5.2.4 LTS (hash cd5dc428cce1 built 2026-11-10 01:31:47)
+pa_write() failed while trying to wake up the mainloop: Operation not permitted

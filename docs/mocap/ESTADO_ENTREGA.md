@@ -1,17 +1,27 @@
 # Estado honesto de la entrega
 
-Trabajo del 22 de noviembre de 2026. La entrega se separa en `entrega/mocap/Camino_A/` y `entrega/mocap/Camino_B/`. Los originales del personaje se conservaron. No se hicieron commits, staging ni cambios de autoría.
+Revisión del 23 de noviembre de 2026 sobre el avance del día anterior. La entrega se separa en `entrega/mocap/Camino_A/` y `entrega/mocap/Camino_B/`. Los originales del personaje se conservaron. No se hicieron commits, staging ni cambios de autoría.
 
 ## Implementado y probado
 
 - Especificación previa del módulo mocap, bitácora real y guía de estudio.
-- Núcleo matemático, filtro One Euro, contrato UDP, orden de frames, reinicio de sesión y timeout. Once pruebas unitarias/integración de localhost pasan.
+- Núcleo matemático, filtro One Euro, contrato UDP, orden de frames, reinicio de sesión y timeout. Doce pruebas unitarias/integración de localhost pasan.
 - Copia del avatar con una superficie anatómica cerrada de 227 722 vértices, 57 huesos, fotografía facial proyectada y empaquetada, y pesos normalizados.
 - Camino A: productor de cámara/video, receptor modal y retargeter. Prueba analítica de 180 frames: error máximo de dirección de aproximadamente 0,000064 grados; longitudes constantes dentro de 0,00000015 m.
 - Integración del método modal con UDP real, pose, STALE, PASS_THROUGH y liberación del socket/temporizador. El detalle del tipo de eventos está en `validation_modal_integration.json`; la prueba de ventana dedicada se registra aparte en `validation_modal_live.json`.
 - Camino B: BVH analítico exportado/importado, 52 huesos mapeados, calibración de postura y marco corporal, 180 frames horneados. Diez ángulos exportados; diferencia máxima A/B menor de 0,000001 rad fuera del frame de calibración.
 - Muestra JointState y puente opcional a ROS 2. No se ejecutó rclpy.
 - Informes PDF y guía de defensa, renderizados para revisión visual.
+
+## Cierre técnico del 23 de noviembre
+
+- MCP activo en Blender 5.2.4 LTS, Linux, RTX 4070 Laptop GPU. Avatar ligero completo probado con eventos TIMER reales: 55 paquetes aplicados, STALE y liberación del socket correctos. Esta prueba sintética no mide FPS ni latencia personal.
+- Receptor: bloqueo de inicio durante reproducción y restauración de pose, acción, slot y NLA al detener. Integración de 12 paquetes verificada.
+- Grabación opcional de cámara/video, índice temporal por frame, JSONL y métricas; protección contra sobrescritura y fuentes incompatibles. La ruta de video se comprobó con 45 fotogramas de una foto estática, explícitamente identificada.
+- Horneado JSONL a una copia Blender: prueba de 31 frames, pérdida de tracking retenida, procedencia preservada, reapertura y geometría deformada finita.
+- Camino B protege salidas, verifica calibración y oculta objetos importados para no duplicar la fuente en el render.
+- Ambos ensayos MP4 de 180 frames están disponibles. PDFs regenerables en Linux y Windows. Paquetes independientes con manifest SHA-256 y ZIP comprobado.
+- Guía práctica [GRABACION.md](GRABACION.md), lanzador Linux y versiones del entorno registradas. El usuario confirmó que aún no dispone de videos personales y pidió completar lo técnico y preparar la grabación.
 
 ## Lo que impide declarar cumplimiento total de la práctica
 

@@ -16,6 +16,8 @@ class MOCAP_OT_start(bpy.types.Operator):
     _generation=0
 
     def execute(self,context):
+        if getattr(context.screen,'is_animation_playing',False):
+            self.report({'ERROR'},'Detener reproducción antes de iniciar captura');return {'CANCELLED'}
         if MOCAP_OT_start._active:
             self.report({'WARNING'},'Ya existe un receptor');return {'CANCELLED'}
         rig=bpy.data.objects.get(context.scene.mocap_rig)
@@ -27,11 +29,16 @@ class MOCAP_OT_start(bpy.types.Operator):
         except (OSError,ValueError) as exc:
             self.report({'ERROR'},str(exc));return {'CANCELLED'}
         previous_action=rig.animation_data.action if rig.animation_data else None
+        previous_slot=rig.animation_data.action_slot if rig.animation_data else None
+        previous_pose={b.name:(b.rotation_mode,b.matrix_basis.copy()) for b in rig.pose.bones}
+        previous_nla=rig.animation_data.use_nla if rig.animation_data else True
         rig.animation_data_create();rig.animation_data.action=None
+        rig.animation_data.use_nla=False
         timer=context.window_manager.event_timer_add(1/30,window=context.window)
         MOCAP_OT_start._generation+=1;self._token=MOCAP_OT_start._generation
         MOCAP_OT_start._active=SimpleNamespace(receiver=receiver,retarget=retarget,timer=timer,
-            previous_action=previous_action,last_ms=0.,last_count=0,token=self._token,events=0,timer_events=0,last_tick=0.)
+            previous_action=previous_action,previous_slot=previous_slot,previous_pose=previous_pose,previous_nla=previous_nla,
+            last_ms=0.,last_count=0,token=self._token,events=0,timer_events=0,last_tick=0.)
         context.window_manager.modal_handler_add(self)
         context.scene.mocap_status='Esperando UDP'
         return {'RUNNING_MODAL'}
@@ -72,6 +79,11 @@ class MOCAP_OT_start(bpy.types.Operator):
         run.receiver.close();context.window_manager.event_timer_remove(run.timer)
         MOCAP_OT_start._active=None
         run.retarget.rig.animation_data.action=run.previous_action
+        if run.previous_slot:run.retarget.rig.animation_data.action_slot=run.previous_slot
+        run.retarget.rig.animation_data.use_nla=run.previous_nla
+        for bone in run.retarget.rig.pose.bones:
+            mode,matrix=run.previous_pose[bone.name];bone.rotation_mode=mode;bone.matrix_basis=matrix
+        context.view_layer.update() if hasattr(context,'view_layer') else None
         context.scene.mocap_status='Detenido; acción anterior restaurada'
 
 class MOCAP_OT_stop(bpy.types.Operator):

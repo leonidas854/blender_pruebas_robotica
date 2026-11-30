@@ -11,7 +11,7 @@ if root is None:
 runpy.run_path(str(root/'blender_consumer_modal.py'), run_name='__main__')
 """
 bpy.context.preferences.filepaths.save_version=0
-for name in ['robot_humanoide_mocap.blend','prueba_A_sintetica.blend','robot_humanoide_retargeting.blend']:
+for name in ['robot_humanoide_mocap.blend','robot_humanoide_mocap_ligero.blend','prueba_A_sintetica.blend','robot_humanoide_retargeting.blend']:
     path=ROOT/'blender/mocap'/name
     bpy.ops.wm.open_mainfile(filepath=str(path))
     text=bpy.data.texts.get('INICIAR_MOCAP.py')

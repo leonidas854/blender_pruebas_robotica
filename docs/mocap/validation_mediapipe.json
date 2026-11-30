@@ -1,16 +1,16 @@
 {
-  "mediapipe": "0.10.32",
-  "opencv": "4.11.0",
+  "mediapipe": "1.1.1",
+  "opencv": "5.0.0",
   "input": "existing personal photo; repeated static frames, NOT motion capture",
   "world_landmarks": 33,
   "frames": 3,
   "inference_ms": [
-    383.5455999978876,
-    80.2265999991505,
-    108.04050000297138
+    106.34151199997177,
+    55.33170199998949,
+    48.01182500000323
   ],
-  "left_shoulder_x": 0.18039298057556152,
-  "right_shoulder_x": -0.17032617330551147,
+  "left_shoulder_x": 0.1803297996520996,
+  "right_shoulder_x": -0.17043812572956085,
   "visible_landmarks": 33,
   "model_sha256": "5134a3aad27a58b93da0088d431f366da362b44e3ccfbe3462b3827a839011b1",
   "errors": []

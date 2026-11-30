@@ -1,6 +1,6 @@
 """Dos entregas independientes de ejecución. No opera sobre Git."""
 from pathlib import Path
-import shutil,json,hashlib
+import shutil,json,hashlib,zipfile
 ROOT=Path(__file__).resolve().parents[1];DEST=ROOT/'entrega/mocap'
 A=DEST/'Camino_A';B=DEST/'Camino_B'
 
@@ -12,11 +12,11 @@ def copy(src,dst):
 def common(folder):
     folder.mkdir(parents=True,exist_ok=True)
     copy('spec.md',folder/'spec.md');copy('docs/mocap/prompt_log.md',folder/'prompt_log.md')
-    for name in ['ESTADO_ENTREGA.md','GUIA_DEFENSA.md']:
+    for name in ['ESTADO_ENTREGA.md','GUIA_DEFENSA.md','GRABACION.md']:
         copy('docs/mocap/'+name,folder/name)
     copy('output/pdf/Guia_de_Defensa.pdf',folder/'Guia_de_Defensa.pdf')
     copy('mocap/__init__.py',folder/'mocap/__init__.py');copy('mocap/core.py',folder/'mocap/core.py')
-    for name in ['asset_qa.json','validation_blender.json','validation_B.json','validation_modal_integration.json','validation_modal_live.json','test_results.txt']:
+    for name in ['asset_qa.json','asset_qa_lite.json','validation_lite.json','validation_blender.json','validation_B.json','validation_modal_integration.json','validation_modal_live.json','validation_modal_lite.json','validation_capture_linux.json','validation_recording_blender.json','validation_videos_linux.json','validation_ros_json_linux.json','validation_B_linux.json','test_results.txt']:
         copy('docs/mocap/'+name,folder/'evidencias'/name)
     for name in ['avatar_material.png','rostro_fotografico.png','anatomia_reposo.png','anatomia_flexion.png','anatomia_wire.png']:
         copy('tmp/mocap/'+name,folder/'evidencias'/name)
@@ -24,14 +24,17 @@ def common(folder):
     copy('documentacion/5 practica-captura-movimiento-retargeting-ros2.pdf',folder/'documentacion/guia_practica.pdf')
 
 def main():
+    for name in ['validation_blender','validation_B','validation_modal_integration','validation_modal_lite','validation_recording_blender','validation_ros_json_linux','validation_B_linux']:
+        result=json.loads((ROOT/'docs/mocap'/f'{name}.json').read_text())
+        if result.get('errors'):raise ValueError(f'Validación fallida: {name}')
     common(A);common(B)
-    for name in ['mocap_producer.py','blender_consumer_modal.py','ros2_bridge.py','requirements-mocap.txt','run_mocap.ps1']:
+    for name in ['mocap_producer.py','blender_consumer_modal.py','ros2_bridge.py','bake_mocap_recording.py','extract_joint_angles.py','requirements-mocap.txt','run_mocap.ps1','run_mocap.sh']:
         copy(name,A/name)
-    for name in ['blender_adapter.py','synthetic.py','joint_limits.json']:
+    for name in ['blender_adapter.py','synthetic.py','joint_limits.json','recording.py']:
         copy('mocap/'+name,A/'mocap'/name)
     copy('models/pose_landmarker_full.task',A/'models/pose_landmarker_full.task')
     copy('tests/test_mocap.py',A/'tests/test_mocap.py')
-    for name in ['robot_humanoide_mocap.blend','prueba_A_sintetica.blend']:
+    for name in ['robot_humanoide_mocap.blend','robot_humanoide_mocap_ligero.blend','prueba_A_sintetica.blend']:
         copy('blender/mocap/'+name,A/name)
     for name in ['synthetic_landmarks.jsonl','ros2_joint_states_sample.json','joint_telemetry_A_synthetic.csv','joint_telemetry_A_synthetic.meta.json']:
         copy(DEST/name,A/'datos'/name)
@@ -51,6 +54,7 @@ def main():
     if capture.exists():copy(capture,A/'evidencias'/capture.name)
     frozen=ROOT/'docs/mocap/requirements-tested.txt'
     if frozen.exists():copy(frozen,A/'requirements-tested.txt')
+    copy('docs/mocap/requirements-tested-linux.txt',A/'requirements-tested-linux.txt')
     (A/'README.md').write_text('''# Camino A - ingeniería local
 
 Lee primero `Informe_Camino_A.pdf`, `ESTADO_ENTREGA.md` y `Guia_de_Defensa.pdf`.
@@ -68,7 +72,7 @@ python -m unittest discover -s tests -p test_mocap.py -v
 
 ## Capturar
 
-1. Abrir `robot_humanoide_mocap.blend`.
+1. Abrir `robot_humanoide_mocap_ligero.blend` para captura; la versión detallada también está incluida.
 2. En Scripting ejecutar el texto interno `INICIAR_MOCAP.py`.
 3. Vista 3D > N > Mocap > Iniciar UDP; puerto 5005.
 4. Ejecutar:
@@ -136,6 +140,16 @@ Los archivos sueltos de esta carpeta son resultados reproducibles de los scripts
             if not p.is_file() or p.name=='manifest.json':continue
             entries.append(dict(path=str(p.relative_to(folder)).replace('\\','/'),bytes=p.stat().st_size,sha256=hashlib.sha256(p.read_bytes()).hexdigest()))
         (folder/'manifest.json').write_text(json.dumps(entries,indent=2),encoding='utf8')
-        print(folder.name,len(entries),'files',sum(e['bytes'] for e in entries),'bytes')
+        archive=DEST/(folder.name+'.zip')
+        with zipfile.ZipFile(archive,'w',compression=zipfile.ZIP_DEFLATED,compresslevel=4) as zipped:
+            for item in entries:
+                zipped.write(folder/item['path'],folder.name+'/'+item['path'])
+            zipped.write(folder/'manifest.json',folder.name+'/manifest.json')
+        with zipfile.ZipFile(archive) as zipped:
+            if zipped.testzip():raise ValueError('ZIP corrupto: '+str(archive))
+            for item in entries:
+                if hashlib.sha256(zipped.read(folder.name+'/'+item['path'])).hexdigest()!=item['sha256']:
+                    raise ValueError('Hash incorrecto: '+item['path'])
+        print(folder.name,len(entries),'files',sum(e['bytes'] for e in entries),'bytes; ZIP CRC/SHA256 OK')
 
 if __name__=='__main__':main()

@@ -1,0 +1,5 @@
+00:06.241  blend            | Read blend: "/home/leonidas/deveploment/blender_pruebas_robotica/blender/mocap/robot_humanoide_mocap_ligero.blend"
+{"events": "SIMULATED_TIMER", "UDP": "real_localhost", "sent": 12, "applied": 12, "pose_changed": true, "stale_detected": true, "socket_released": true, "timer_removed": true, "pass_through": true, "previous_action_and_pose_restored": true, "errors": [], "visual_GUI_test": "See separate validation_modal_live.json; personal visual demonstration still pending"}
+Blender 5.2.4 LTS (hash cd5dc428cce1 built 2026-11-10 01:31:47)
+
+Blender quit

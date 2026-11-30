@@ -5,7 +5,10 @@ import random
 import socket
 import time
 import unittest
+import tempfile
+from pathlib import Path
 from mocap.core import *
+from mocap.recording import load_recording,sample_frames
 from mocap.synthetic import pose
 
 class MathTests(unittest.TestCase):
@@ -38,6 +41,27 @@ class MathTests(unittest.TestCase):
         self.assertGreater(fast(1,1/30),slow(1,1/30))
         self.assertEqual(fast(5,2),5)
         with self.assertRaises(ValueError):fast(6,2)
+        for value in (float('nan'),float('inf')):
+            with self.assertRaises(ValueError):OneEuro(beta=value)
+
+class RecordingTests(unittest.TestCase):
+    def test_recording_preserves_gaps_and_occlusion(self):
+        builder=PacketBuilder('synthetic_recording_test')
+        packets=[builder.build(pose(0),t=0,timestamp_ms=1000),
+                 builder.build([],t=.1,timestamp_ms=1100),
+                 builder.build(pose(1),t=1,timestamp_ms=2000)]
+        with tempfile.TemporaryDirectory() as folder:
+            path=Path(folder)/'capture.jsonl'
+            path.write_bytes(b'\n'.join(encode(p) for p in packets))
+            loaded=load_recording(path)
+            frames=list(sample_frames(loaded,30))
+            self.assertEqual(len(frames),31)
+            self.assertFalse(frames[20][1]['tracking'])
+            self.assertEqual(frames[-1][1]['frame_id'],2)
+            for field,value in [('session_id','other'),('frame_id',0),('timestamp_ms',999)]:
+                broken=copy.deepcopy(packets);broken[-1][field]=value
+                path.write_bytes(b'\n'.join(encode(p) for p in broken))
+                with self.assertRaises(ValueError):load_recording(path)
 
 class ProtocolTests(unittest.TestCase):
     def setUp(self):self.p=PacketBuilder('synthetic_fixture').build(pose(0))

@@ -9,3 +9,11 @@
 - Restricciones aplicadas: socket no bloqueante, coordenadas world, cuaterniones, separación productor/Blender, fixtures sintéticos etiquetados, sin commits ni evidencia personal inventada.
 
 Este archivo es un resumen de la sesión, no un historial de prompts inventado ni una declaración de que el estudiante implementó solo el código. El estudiante debe conservar/exportar la conversación real y documentar sus pruebas y correcciones posteriores.
+
+## 23 de noviembre de 2026
+
+- Solicitud: «hay mas cosas que se hizo, quiero que termines [...] las tareas [...] completo». Se revisaron los commits nuevos `1a407c0` y `c49bc79`.
+- Aclaración: «Todavía no; completa lo técnico y prepara la grabación», respecto de videos personales y FreeMoCap.
+- Se inició MCP con el avatar ligero, se corrigió restauración del receptor, se añadieron grabación MP4/índice/métricas y horneado JSONL, y se probaron oclusión y reapertura. Se completó el ensayo B, portabilidad de informes y empaquetado.
+- Pruebas actuales: Linux, Blender 5.2.4 LTS, GPU RTX 4070 Laptop. Se conservaron las escenas originales y no se activó la cámara personal. La prueba MediaPipe reutilizó una fotografía estática.
+- No se crearon commits, fuentes industriales ni evidencias personales ficticias. Las advertencias de topología/parecido anteriores continúan documentadas; esta revisión cierra herramientas de captura y entrega técnica.

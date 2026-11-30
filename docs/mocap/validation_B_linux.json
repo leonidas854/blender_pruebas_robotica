@@ -1,0 +1,9 @@
+{
+  "source": "synthetic_fixture_NOT_FreeMoCap",
+  "blender": "5.2.4 LTS",
+  "frames": 180,
+  "mapped_bones": 52,
+  "angles": 10,
+  "max_difference_rad_excluding_calibration": 9.98633290505424e-07,
+  "errors": []
+}
