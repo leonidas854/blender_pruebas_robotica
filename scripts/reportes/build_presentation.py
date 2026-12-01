@@ -153,6 +153,7 @@ def main():
     m1 = json.loads((ROOT / 'docs/mocap/camino1_persona_01_metrics.json').read_text())
     m2 = json.loads((ROOT / 'docs/mocap/camino1_persona_02_metrics.json').read_text())
     modal = json.loads((ROOT / 'docs/mocap/validation_modal_lite.json').read_text())
+    modal_full = json.loads((ROOT / 'docs/mocap/validation_modal_live.json').read_text())
     qm = json.loads((ROOT / 'docs/mocap/validation_camino2_rokoko.json').read_text())
 
     prs = Presentation()
@@ -180,7 +181,7 @@ def main():
     s = _new_slide(prs)
     _add_header(s, 'Minuto 1 (0:00 – 1:00) · Avatar Humanoide y Anatomía Cerrada', 'Malla Cerrada, Identidad Fotográfica y Mapa Articular (57 Huesos)', CYAN, 2)
     _add_picture_fit(s, RENDERS_DIR / 'avatar_reposo.png', 0.55, 1.25, 2.25, 4.1)
-    _add_picture_fit(s, RENDERS_DIR / 'anatomia_wire.png', 2.9, 1.25, 2.25, 4.1)
+    _add_picture_fit(s, RENDERS_DIR / 'rostro_fotografico.png', 2.9, 1.25, 2.25, 4.1)
     _add_picture_fit(s, RENDERS_DIR / 'anatomia_wire.png', 5.25, 1.25, 2.4, 2.3)
     _add_card(s, 5.25, 3.65, 2.4, 1.72, 'Control QA Topología', [
         '• 227 722 v / 227 724 f',
@@ -205,11 +206,11 @@ def main():
     s = _new_slide(prs)
     _add_header(s, 'Minuto 2 (1:00 – 2:00) · Camino 1 en Vivo', 'Pipeline Desacoplado: MediaPipe → One Euro → UDP Local', CYAN, 3)
     _add_picture_fit(s, CHARTS_DIR / 'visual_evidence_strip.png', 0.55, 1.2, 7.55, 3.55)
-    _add_card(s, 8.25, 1.2, 4.55, 1.7, 'Mediciones históricas (sin cara/manos)', [
+    _add_card(s, 8.25, 1.2, 4.55, 1.7, 'Mediciones verificadas', [
         f"• captura_persona_01.mp4: {m1['tracked']}/{m1['frames']} f ({m1['mean_producer_ms']:.2f} ms/f)",
         f"• captura_persona_02.mp4: {m2['tracked']}/{m2['frames']} f ({m2['mean_producer_ms']:.2f} ms/f)",
-        f"• Modal vivo RTX 3070: {modal['applied']}/{modal['sent']} pkts, máx {modal['max_tick_ms']:.3f} ms",
-    ], GREEN, WHITE, 12, 10.5)
+        f"• Modal lite {modal['applied']}/{modal['sent']} ({modal['max_tick_ms']:.3f} ms) · full {modal_full['applied']}/{modal_full['sent']} ({modal_full['max_tick_ms']:.3f} ms)",
+    ], GREEN, WHITE, 12, 10.2)
     _add_card(s, 8.25, 3.05, 4.55, 1.7, 'Por qué Proceso Externo + UDP', [
         '• Blender no instala dependencias pesadas ni bloquea su UI durante inferencia MediaPipe.',
         '• Socket UDP localhost setblocking(False) en puertos 5005 (Blender) y 5006 (ROS 2).',
@@ -218,7 +219,7 @@ def main():
         ['1. Captura OpenCV', '2. MediaPipe Tasks', '3. Filtro One Euro (core.py)', '4. JSON UDP v1 (<=60 KB)', '5. Blender Modal TIMER'],
         ['Lectura cámara/MP4 sin espejo a 30 fps; salida --annotate-video opcional.',
          '33 pose_world_landmarks en metros relativos a cadera (x,y,z,vis).',
-         'fc = min_cutoff(1 Hz) + beta(0.03)*|dx/dt|; reset >0.5 s; vis>=0.6.',
+         'Vigente: min_cutoff=1.5 Hz, beta=1.0 (histórico 1.0/0.03); reset >0.5 s; vis>=0.6.',
          'Valida esquema, finite y cuaterniones unitarios antes de enviar.',
          'Drena <=32 pkts o <=4 ms por tick a 30 Hz; retorna PASS_THROUGH.'],
     ], [0.2] * 5, NAVY, 9.5)
@@ -240,10 +241,10 @@ def main():
         '• Tras 500 ms sin datagramas válidos, el operador entra en estado STALE manteniendo pose estable y liberando puerto/timer al detener (ESC / Stop).',
     ], ORANGE, WHITE, 12, 10.5)
     _add_card(s, 6.75, 4.6, 6.05, 2.3, 'Puente ROS 2 (src/camino_1/ros2_bridge.py)', [
-        '• Escucha puerto UDP 5006 y genera sensor_msgs/msg/JointState (JSONL local o publicación real rclpy si ROS 2 está instalado).',
-        '• Resultado real videos 1 y 2: 254/254 y 229/229 estados capturados (0% pérdida).',
+        '• Escucha puerto UDP 5006 y genera sensor_msgs/msg/JointState (8 ejes en viajero_brazos.urdf: pitch, roll, twist y codo bilateral).',
+        '• Históricos: 254/254 y 229/229 (0% pérdida) + ROS 2 Humble real verificado (182 msgs).',
         '• Seguridad: límites articulares son didácticos al no existir URDF hardware.',
-    ], GREEN, WHITE, 12, 10.5)
+    ], GREEN, WHITE, 12, 10.2)
 
     # Slide 5: Min 4 - Camino 2 Rokoko
     s = _new_slide(prs)
@@ -322,10 +323,10 @@ def main():
         ['Recomendación', 'Teleoperación tiempo real y demos en vivo', 'Datasets robóticos limpios con manos', 'Estudio multicámara sin nube'],
     ], [0.18, 0.28, 0.28, 0.26], NAVY, 10)
     _add_card(s, 0.55, 4.6, 5.95, 2.3, 'Pruebas reproducibles y sus informes', [
-        '• make test: 38 pruebas unitarias en Python (matemática, One Euro, UDP loopback, oclusión).',
-        '• make test-blender: modal headless (12/12), replay con oclusión y T-Pose Rokoko (3/3).',
-        '• make validate-v1 / validate-v2 / test_modal_live (187/187 RTX 3070) aprobados.',
-    ], GREEN, WHITE, 12, 10.5)
+        '• make test: 38 pruebas unitarias en Python (matemática, One Euro, UDP loopback, oclusión, contacto, manos/rostro, URDF).',
+        '• make test-blender: 8 scripts headless en Blender (modal, grabación, retargeting Rokoko, contacto, dedos, expresivo).',
+        '• make validate-v1 / validate-v2 / test_modal_live (lite y escena completa) aprobados.',
+    ], GREEN, WHITE, 12, 10.2)
     _add_card(s, 6.75, 4.6, 6.03, 2.3, 'Entregables Organizados y Auditables', [
         '• Estructura limpia en carpetas: blender/, src/{mocap,camino_1,camino_2}, capturas/, entregables/.',
         '• Manifiesto SHA-256 verificado mediante make verify-entregables.',

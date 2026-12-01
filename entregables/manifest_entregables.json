@@ -1,6 +1,6 @@
 {
   "spec_source": "docs/consigna/entregables.pdf",
-  "files_count": 112,
+  "files_count": 115,
   "checklist": [
     {
       "categoria": "Generales",
@@ -21,7 +21,7 @@
       "entregable": "video_demostrativo_mocap.mp4",
       "presente": true,
       "ruta": "entregables/generales/video_demostrativo_mocap.mp4",
-      "nota": "Presente: 23.1 s; pendiente cumplir los 60–120 s exigidos."
+      "nota": "Pendiente: dura 23.1 s; se exigen 60–120 s (webcam + terminal + Blender en vivo)."
     },
     {
       "categoria": "Generales",
@@ -35,7 +35,7 @@
       "entregable": "README.md & Git Log",
       "presente": true,
       "ruta": "README.md",
-      "nota": "Listo"
+      "nota": "Pendiente: mínimo 4–6 commits por integrante (cruzsharaid@gmail.com: 2/4 commits)."
     },
     {
       "categoria": "Camino 1",
@@ -77,7 +77,7 @@
       "entregable": "informe_comparativo_industrial.pdf",
       "presente": true,
       "ruta": "entregables/camino_2/informe_comparativo_industrial.pdf",
-      "nota": "Listo"
+      "nota": "Listo (3 págs)"
     },
     {
       "categoria": "Camino 2",
@@ -104,8 +104,8 @@
   "files": [
     {
       "path": "generales/Guia_de_Defensa.pdf",
-      "bytes": 6578,
-      "sha256": "7bb0fba5f8f8af94922aa8d09bb9820ba88ba33552415d12d527f3e3bd3a729f"
+      "bytes": 6616,
+      "sha256": "2bfbe5ac0c0e09e0175030bc59038e0300a188fbbf74a5c01e94de2a455c19d8"
     },
     {
       "path": "generales/MEJORAS.md",
@@ -113,9 +113,9 @@
       "sha256": "9e410b253c494a8ae563bbd9eb8848f1e060478a231ff7840f1d67e722096a36"
     },
     {
-      "path": "generales/README_PROYECTO.md",
-      "bytes": 8227,
-      "sha256": "8f3e32c54b68d438038a808ea5e70cac3db1361aeb2b52db5d07462f6424cfff"
+      "path": "generales/README.md",
+      "bytes": 9165,
+      "sha256": "b00cce4d9c5cbb7a628efa9fd0c8fc09a8631e5b0bbd685f99443f2badffdcde"
     },
     {
       "path": "generales/avatar_humanoide.blend",
@@ -129,13 +129,18 @@
     },
     {
       "path": "generales/avatar_mocap_expresivo.blend",
-      "bytes": 38984929,
-      "sha256": "d0051aa67577fc07c19a33080c89f20a76fe903626e245680185c702d9744b70"
+      "bytes": 38985544,
+      "sha256": "a86b7e7d41323e7e3171dbeeefa7b0593668f6ef7178484b6f26beb62c66de23"
     },
     {
       "path": "generales/estructura_defensa_oral.pdf",
       "bytes": 281303,
       "sha256": "26dee49ed55fce8149e7b41ececf4f0375a1dccaf7a4cf44f7276f7bd8bb9294"
+    },
+    {
+      "path": "generales/foto_personal_frente.jpeg",
+      "bytes": 737708,
+      "sha256": "6b325b7fa4daace35d04204d934ccfcf52916d403d64214770aba711d494207f"
     },
     {
       "path": "generales/foto_personal_perfil.jpeg",
@@ -144,18 +149,23 @@
     },
     {
       "path": "generales/foto_personal_referencia.png",
-      "bytes": 6645798,
-      "sha256": "05415c4d2d4b544593c7d87a984ef17bfc2cb028cfe2d8137b16e19b969dc72b"
+      "bytes": 4937641,
+      "sha256": "b44617eea756c977ef9e5622c0a7f4638d5e1161e8fa6640cdff3358743675ac"
+    },
+    {
+      "path": "generales/git_log.txt",
+      "bytes": 139411,
+      "sha256": "ec896526cb26450bf5213c7708206935acbc0a550f652229f5484ffeff59e4cb"
     },
     {
       "path": "generales/presentacion_defensa.pdf",
-      "bytes": 1038640,
-      "sha256": "3860159d90d68dcbf162769b528ea6c1e0f5229c8fdd0ccf97b4e85cc44a6fb6"
+      "bytes": 1059779,
+      "sha256": "1b8621630d6df6f799b715b1d7cb40936d502237902fee8bd2e80ba4eab5a587"
     },
     {
       "path": "generales/presentacion_defensa.pptx",
-      "bytes": 3936515,
-      "sha256": "80ff15602319b75f867276991e0c43fd84da91c1b975639a0bc2e90e28612efe"
+      "bytes": 4486333,
+      "sha256": "4e14c188130da89f89e5ae6ef1ed5ae1acb22e20b5d9f4aef850c00953c7acf1"
     },
     {
       "path": "generales/referencia_entregables.pdf",
@@ -184,8 +194,8 @@
     },
     {
       "path": "camino_1/Informe_Camino_A.pdf",
-      "bytes": 1852950,
-      "sha256": "5318d36181b900ab7f382dc1af990f667180c2495894a96ae8af150cd95cd401"
+      "bytes": 2388274,
+      "sha256": "18fe08e0f55c3bbaed135698b43f384f340a20804fc85a0c863b4f9b8fdee570"
     },
     {
       "path": "camino_1/avatar_mocap_persona_01.blend",
@@ -339,8 +349,13 @@
     },
     {
       "path": "camino_1/prompt_history_ai.md",
-      "bytes": 4847,
-      "sha256": "90a81a8dfbf543f3d982c4c5545f3ae631a97392ee1c4e035cc7786f3033c93b"
+      "bytes": 10173,
+      "sha256": "3c6f78659af87b055d3014a77d10bbad298b16084b8eb9d3086e752bfabb5fd1"
+    },
+    {
+      "path": "camino_1/requirements.txt",
+      "bytes": 52,
+      "sha256": "ebd669cf60550dfd1cb843b6f7d6d022c3fe2bd65ac05ea5ed7fb6f0b64159c7"
     },
     {
       "path": "camino_1/ros2_bridge.py",
@@ -349,13 +364,13 @@
     },
     {
       "path": "camino_1/spec.md",
-      "bytes": 10771,
-      "sha256": "4dfacd6adbf8237a8707c9a62a544c0a48ab4925f3208e811892ae557e537a0b"
+      "bytes": 10956,
+      "sha256": "f238e6a9d6a507a89dbc9ba41406af1f13cde231ed66c8c0da086075767575fb"
     },
     {
       "path": "camino_1/teleop_joint_state_payload.json",
-      "bytes": 495,
-      "sha256": "488299c7e7fb4f3b08764271dd65b0b606a8460308e34b30ea86e9989d7cee79"
+      "bytes": 600,
+      "sha256": "032f60c4d1baeb204654c88fad122fbb25a0bbbd914bd9c9f86c391a572dae63"
     },
     {
       "path": "camino_1/visualizacion/README.md",
@@ -414,8 +429,8 @@
     },
     {
       "path": "camino_1/visualizacion/docs/mocap/validation_contact_blender.json",
-      "bytes": 482,
-      "sha256": "fdfa390a55e117039ad434a38fb78ca97ecaecb334c805d22745761b73bbf091"
+      "bytes": 481,
+      "sha256": "c15a2295f178e94bfc651dd6832c2d4c64852b9a8a13f09ebf38a3e5eee80e01"
     },
     {
       "path": "camino_1/visualizacion/docs/mocap/validation_contact_replay.json",
@@ -569,8 +584,8 @@
     },
     {
       "path": "camino_2/informe_comparativo_industrial.pdf",
-      "bytes": 1812188,
-      "sha256": "26234a7f6ac9b477185662254052ea430517d911aec1a9c678c11b87030323c7"
+      "bytes": 1952171,
+      "sha256": "af8e8e39c9c751e6664a2581f25f9e764c62f2bbdeb7917f209bdc3230cd5de7"
     },
     {
       "path": "camino_2/joint_telemetry_ros.csv",
@@ -624,13 +639,13 @@
     },
     {
       "path": "camino_2/retargeting_humanoide.blend",
-      "bytes": 66741075,
-      "sha256": "a2b34fd9fa2210e1233437c5b4b90db4a0458d6259e2bf6984d6e99be4301e2e"
+      "bytes": 66740875,
+      "sha256": "4e7cd6205739d05e16e1cd629e078c18956d8ad23bba9c97b5e41dc8abaa464e"
     },
     {
       "path": "camino_2/retargeting_humanoide_02.blend",
-      "bytes": 66014462,
-      "sha256": "03a007a727cf0ff7bb0680c7673d173fa3d493627fa62e06d150e00f38658e65"
+      "bytes": 66014261,
+      "sha256": "56513e76ba1e82aa4a47e2ac156205d891c33db027816878fd01a61c58130fd9"
     },
     {
       "path": "historico_viajero/v1/Informe_Tecnico_Proyecto_Blender_Robotica_y_Viajero.docx",

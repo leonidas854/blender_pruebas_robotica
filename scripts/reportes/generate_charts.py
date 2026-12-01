@@ -175,11 +175,71 @@ def build_visual_evidence_strip():
     return out
 
 
+def build_camino2_flow_diagram():
+    """Genera diagrama comparativo de flujo: Camino 1 local vs Camino 2 nube Freemium / FreeMoCap."""
+    from matplotlib.patches import FancyBboxPatch
+
+    fig, ax = plt.subplots(figsize=(10.5, 3.35), dpi=180)
+    fig.patch.set_facecolor('#FFFFFF')
+    ax.set_xlim(0, 100)
+    ax.set_ylim(0, 34)
+    ax.axis('off')
+
+    def box(x, y, w, h, title, sub, edge, fill):
+        patch = FancyBboxPatch(
+            (x, y), w, h, boxstyle='round,pad=0.35,rounding_size=0.9',
+            linewidth=1.3, edgecolor=edge, facecolor=fill,
+        )
+        ax.add_patch(patch)
+        ax.text(x + w / 2, y + h * 0.65, title, ha='center', va='center',
+                fontsize=8.2, fontweight='bold', color='#0F172A')
+        ax.text(x + w / 2, y + h * 0.28, sub, ha='center', va='center',
+                fontsize=7.0, color='#334155')
+
+    def arrow(x1, y1, x2, y2, color='#475569'):
+        ax.annotate('', xy=(x2, y2), xytext=(x1, y1),
+                    arrowprops=dict(arrowstyle='->', color=color, lw=1.4))
+
+    # Row 1: Camino 1 (Local Tiempo Real)
+    ax.text(1.0, 31.2, 'CAMINO 1 · Procesamiento Local Tiempo Real (100% Offline, $0)',
+            fontsize=8.8, fontweight='bold', color='#0284C7')
+    box(1.5, 22.0, 17.5, 7.2, '1. OpenCV + Webcam', 'Lectura 30 FPS\nsin espejo', '#0284C7', '#F0F9FF')
+    box(22.0, 22.0, 21.0, 7.2, '2. MediaPipe Tasks', '33 world landmarks (m)\n+ manos/rostro opcional', '#0284C7', '#F0F9FF')
+    box(46.0, 22.0, 18.0, 7.2, '3. Filtro One Euro', 'fc_min=1.5 Hz, beta=1.0\nretención vis < 0.6', '#0284C7', '#F0F9FF')
+    box(67.0, 22.0, 15.0, 7.2, '4. UDP No Bloq.', 'JSON :5005 / :5006\n<=60 KB, sin retry', '#0284C7', '#F0F9FF')
+    box(85.0, 22.0, 13.5, 7.2, '5. Blender + ROS2', 'Modal TIMER 30Hz\nJointState 8 ejes', '#059669', '#ECFDF5')
+    for x1, x2 in [(19.3, 21.7), (43.3, 45.7), (64.3, 66.7), (82.3, 84.7)]:
+        arrow(x1, 25.6, x2, 25.6, '#0284C7')
+
+    # Row 2: Camino 2 (Nube Freemium / Rokoko FBX)
+    ax.text(1.0, 18.0, 'CAMINO 2 · Flujo Industrial Freemium en Nube (Rokoko / QuickMagic) + Respaldo Local (FreeMoCap)',
+            fontsize=8.8, fontweight='bold', color='#EA580C')
+    box(1.5, 8.8, 17.5, 7.2, '1. Video Monocular', 'Subida a nube\n(o >=2 cams FreeMoCap)', '#EA580C', '#FFF7ED')
+    box(22.0, 8.8, 21.0, 7.2, '2. Red Profunda Nube', 'CNN espacial + temporal /\nTransformer (prof./oclusión)', '#EA580C', '#FFF7ED')
+    box(46.0, 8.8, 18.0, 7.2, '3. Exportación FBX', 'Rokoko FBX (51 huesos)\nincluye 30 de dedos', '#EA580C', '#FFF7ED')
+    box(67.0, 8.8, 15.0, 7.2, '4. Calibración T<->A', 'retarget_industrial.py\nchild.head-bone.head', '#EA580C', '#FFF7ED')
+    box(85.0, 8.8, 13.5, 7.2, '5. Telemetría CSV', 'extract_joint_angles\nROS2 trajectory', '#7C3AED', '#F5F3FF')
+    for x1, x2 in [(19.3, 21.7), (43.3, 45.7), (64.3, 66.7), (82.3, 84.7)]:
+        arrow(x1, 12.4, x2, 12.4, '#EA580C')
+
+    # Bottom note
+    ax.text(1.5, 3.5,
+            'Nota: en Camino 2, FreeMoCap ofrece alternativa local gratuita multicámara compatible con BVH/FBX sin dependencia de nube ni créditos.',
+            fontsize=7.6, color='#475569', style='italic')
+
+    plt.tight_layout(pad=0.3)
+    out = CHARTS_DIR / 'camino2_flow_diagram.png'
+    fig.savefig(out, dpi=180)
+    plt.close(fig)
+    return out
+
+
 def main():
     p1 = build_telemetry_comparison()
     p2 = build_camino1_metrics_chart()
     p3 = build_visual_evidence_strip()
-    print('Charts generated:', p1, p2, p3)
+    p4 = build_camino2_flow_diagram()
+    print('Charts generated:', p1, p2, p3, p4)
 
 
 if __name__ == '__main__':

@@ -45,7 +45,7 @@ OUT_CSV     ?= capturas/datos/joint_telemetry_personal.csv
         blender-mocap blender-mocap-full blender-retarget blender-v2 blender-v1 \
         mocap-synthetic mocap-webcam mocap-video mocap-bake mocap-ros-bridge \
         retarget-fbx retarget-bvh extract-telemetry \
-        validate-v1 validate-v1-exports validate-v2 reports presentation demo-video package-entregables verify-entregables clean
+        validate-v1 validate-v1-exports validate-v2 reports presentation demo-video package-entregables verify-entregables zip-entregables clean
 
 help: ## Mostrar esta ayuda con todos los comandos disponibles
 	@echo "================================================================================"
@@ -187,6 +187,9 @@ package-entregables: ## Construir y actualizar carpeta entregables/ según docs/
 
 verify-entregables: ## Verificar integridad SHA-256 y checklist de entregables obligatorios
 	$(PYTHON) scripts/reportes/package_entregables.py --verify
+
+zip-entregables: ## Empaquetar entregables/ en entregables_entrega_ing.zip y verificar integridad
+	$(PYTHON) scripts/reportes/package_entregables.py --zip entregables_entrega_ing.zip
 
 clean: ## Limpiar temporales (tmp/, __pycache__, *.pyc, *.blend1) sin tocar blender/ ni entregables/
 	rm -rf tmp

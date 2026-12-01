@@ -3,11 +3,13 @@
 import argparse
 import hashlib
 import json
+import os
+import re
 import shutil
 import subprocess
-import os
+import zipfile
 from pathlib import Path
-from PIL import Image
+from PIL import Image, ImageDraw, ImageFont
 
 ROOT = Path(__file__).resolve().parents[2]
 DEST = ROOT / "entregables"
@@ -33,17 +35,103 @@ def copy(src_rel: str, dst_rel: str) -> Path:
     return dst
 
 
-def delivery_note(path):
-    if not path.is_file():
+def _compose_front_profile_reference(front_rel: str, profile_rel: str, dst_rel: str) -> Path:
+    """Combina frente y perfil originales lado a lado en foto_personal_referencia.png."""
+    front_path = ROOT / front_rel
+    profile_path = ROOT / profile_rel
+    for p in (front_path, profile_path):
+        if not p.is_file():
+            raise FileNotFoundError(f"Falta fotografía de referencia: {p}")
+    im_f = Image.open(front_path).convert("RGB")
+    im_p = Image.open(profile_path).convert("RGB")
+    target_h = 2000
+    w_f = int(round(im_f.width * (target_h / im_f.height)))
+    w_p = int(round(im_p.width * (target_h / im_p.height)))
+    im_f = im_f.resize((w_f, target_h), Image.Resampling.LANCZOS)
+    im_p = im_p.resize((w_p, target_h), Image.Resampling.LANCZOS)
+    header = 76
+    gap = 24
+    canvas = Image.new("RGB", (w_f + w_p + gap * 3, target_h + header + gap), (15, 23, 42))
+    draw = ImageDraw.Draw(canvas)
+    try:
+        font = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", 34)
+    except OSError:
+        font = ImageFont.load_default()
+    draw.text((gap, 20), "Frente (T-Pose)", fill=(241, 245, 249), font=font)
+    draw.text((gap * 2 + w_f, 20), "Perfil Lateral", fill=(241, 245, 249), font=font)
+    canvas.paste(im_f, (gap, header))
+    canvas.paste(im_p, (gap * 2 + w_f, header))
+    dst = DEST / dst_rel
+    dst.parent.mkdir(parents=True, exist_ok=True)
+    canvas.save(dst, format="PNG", optimize=True)
+    return dst
+
+
+def _export_git_log(dst_rel: str) -> Path:
+    """Exporta resumen por integrante y trazabilidad de commits para revisión sin .git."""
+    dst = DEST / dst_rel
+    dst.parent.mkdir(parents=True, exist_ok=True)
+    if not (ROOT / ".git").exists():
+        dst.write_text("Repositorio .git no presente al empaquetar.\n", encoding="utf-8")
+        return dst
+    sections = []
+    cmds = [
+        ("Autores y conteo de commits (git shortlog -sne --all)", ["git", "-C", str(ROOT), "shortlog", "-sne", "--all"]),
+        ("Ramas activas (git branch -a)", ["git", "-C", str(ROOT), "branch", "-a"]),
+        ("Historial resumido (git log --graph --oneline -n 60)", ["git", "-C", str(ROOT), "log", "--graph", "--oneline", "-n", "60"]),
+        ("Detalle reciente con archivos (git log --stat -n 20)", ["git", "-C", str(ROOT), "log", "--stat", "-n", "20"]),
+    ]
+    for title, cmd in cmds:
+        res = subprocess.run(cmd, capture_output=True, text=True, check=True)
+        sections.append(f"=== {title} ===\n{res.stdout.strip()}\n")
+    dst.write_text("\n".join(sections), encoding="utf-8")
+    return dst
+
+
+def _git_author_check() -> str:
+    if not (ROOT / ".git").exists():
+        return "Presente README; repositorio .git no disponible para auditar commits."
+    res = subprocess.run(["git", "-C", str(ROOT), "shortlog", "-sne", "--all"], capture_output=True, text=True, check=True)
+    by_email = {}
+    for line in res.stdout.splitlines():
+        m = re.match(r"^\s*(\d+)\s+(.+?)\s+<([^>]+)>\s*$", line)
+        if m:
+            cnt, name, email = int(m.group(1)), m.group(2), m.group(3).lower()
+            key = "integrante_1" if ("tsosachugar" in email or "leonidas854" in email) else email
+            by_email[key] = by_email.get(key, 0) + cnt
+    low = {k: v for k, v in by_email.items() if v < 4}
+    if len(by_email) < 2:
+        return f"Pendiente: se requiere historial de ambos integrantes (detectado: {by_email})."
+    if low:
+        details = ", ".join(f"{k}: {v}/4 commits" for k, v in sorted(low.items()))
+        return f"Pendiente: mínimo 4–6 commits por integrante ({details})."
+    return "Listo"
+
+
+def delivery_note(path, extra_path=None):
+    if not path.is_file() or (extra_path is not None and not extra_path.is_file()):
         return "Pendiente"
     if path.name == "video_demostrativo_mocap.mp4":
         try:
             result = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "json", str(path)], capture_output=True, text=True, check=True)
             seconds = float(json.loads(result.stdout)["format"]["duration"])
             if not 60 <= seconds <= 120:
-                return f"Presente: {seconds:.1f} s; pendiente cumplir los 60–120 s exigidos."
+                return f"Pendiente: dura {seconds:.1f} s; se exigen 60–120 s (webcam + terminal + Blender en vivo)."
         except (OSError, ValueError, KeyError, subprocess.CalledProcessError):
             return "Presente; duración pendiente de verificar (se exigen 60–120 s)."
+    if path.name == "README.md":
+        return _git_author_check()
+    if path.name == "informe_comparativo_industrial.pdf":
+        try:
+            res = subprocess.run(["pdfinfo", str(path)], capture_output=True, text=True, check=True)
+            m = re.search(r"Pages:\s+(\d+)", res.stdout)
+            if m:
+                pages = int(m.group(1))
+                if not 2 <= pages <= 3:
+                    return f"Revisar extensión: {pages} págs (se exigen 2–3 págs)."
+                return f"Listo ({pages} págs)"
+        except (OSError, ValueError, subprocess.CalledProcessError):
+            pass
     return "Listo"
 
 
@@ -68,7 +156,12 @@ def build():
     copy("docs/v3/MEJORAS.md", "generales/MEJORAS.md")
 
     # Referencias personales autorizadas para revisión del ingeniero.
-    copy("privado_local/entregas_anteriores/generales/foto_personal_referencia.png", "generales/foto_personal_referencia.png")
+    _compose_front_profile_reference(
+        "referencias/fotografias_originales/foto_01_cuerpo_tpose.jpeg",
+        "referencias/fotografias_originales/foto_03_lateral_perfil.jpeg",
+        "generales/foto_personal_referencia.png",
+    )
+    copy("referencias/fotografias_originales/foto_01_cuerpo_tpose.jpeg", "generales/foto_personal_frente.jpeg")
     copy("referencias/fotografias_originales/foto_03_lateral_perfil.jpeg", "generales/foto_personal_perfil.jpeg")
     copy("privado_local/entregas_anteriores/generales/video_demostrativo_mocap.mp4", "generales/video_demostrativo_mocap.mp4")
     for source in sorted((ROOT / "privado_local/entregas_anteriores/historico_viajero").rglob("*")):
@@ -80,7 +173,12 @@ def build():
     copy("docs/consigna/estructura_defensa_oral.pdf", "generales/estructura_defensa_oral.pdf")
     copy("docs/consigna/rubrica_evaluacion_mocap_retargeting.pdf", "generales/rubrica_evaluacion_mocap_retargeting.pdf")
     copy("config/requirements-mocap.txt", "generales/requirements.txt")
-    copy("README.md", "generales/README_PROYECTO.md")
+    copy("config/requirements-mocap.txt", "camino_1/requirements.txt")
+    copy("README.md", "generales/README.md")
+    stale_readme = gen / "README_PROYECTO.md"
+    if stale_readme.exists():
+        stale_readme.unlink()
+    _export_git_log("generales/git_log.txt")
 
     # 2. Camino 1 (Ingeniería Pura + SDD)
     copy("docs/especificacion/spec.md", "camino_1/spec.md")
@@ -167,20 +265,20 @@ def build():
 
     # 4. Checklist y Manifiesto SHA-256
     checklist = [
-        ("Generales", "avatar_humanoide.blend", gen / "avatar_humanoide.blend", True),
-        ("Generales", "foto_personal_referencia.png (frente y perfil)", gen / "foto_personal_referencia.png", True),
-        ("Generales", "video_demostrativo_mocap.mp4", gen / "video_demostrativo_mocap.mp4", True),
-        ("Generales", "presentacion_defensa.pdf/.pptx", gen / "presentacion_defensa.pdf", True),
-        ("Generales", "README.md & Git Log", ROOT / "README.md", True),
-        ("Camino 1", "spec.md", c1 / "spec.md", True),
-        ("Camino 1", "prompt_history_ai.md", c1 / "prompt_history_ai.md", True),
-        ("Camino 1", "mocap_producer.py", c1 / "mocap_producer.py", True),
-        ("Camino 1", "blender_consumer_modal.py", c1 / "blender_consumer_modal.py", True),
-        ("Camino 1", "teleop_joint_state_payload.json", c1 / "teleop_joint_state_payload.json", True),
-        ("Camino 2", "informe_comparativo_industrial.pdf", c2 / "informe_comparativo_industrial.pdf", True),
-        ("Camino 2", "animacion_capturada.fbx/.bvh", c2 / "datos/animacion_capturada_rokoko_01.fbx", True),
-        ("Camino 2", "retargeting_humanoide.blend", c2 / "retargeting_humanoide.blend", True),
-        ("Camino 2", "extract_telemetry_ros.py & joint_telemetry_ros.csv", c2 / "joint_telemetry_ros.csv", True),
+        ("Generales", "avatar_humanoide.blend", gen / "avatar_humanoide.blend", None),
+        ("Generales", "foto_personal_referencia.png (frente y perfil)", gen / "foto_personal_referencia.png", None),
+        ("Generales", "video_demostrativo_mocap.mp4", gen / "video_demostrativo_mocap.mp4", None),
+        ("Generales", "presentacion_defensa.pdf/.pptx", gen / "presentacion_defensa.pdf", gen / "presentacion_defensa.pptx"),
+        ("Generales", "README.md & Git Log", ROOT / "README.md", gen / "git_log.txt"),
+        ("Camino 1", "spec.md", c1 / "spec.md", None),
+        ("Camino 1", "prompt_history_ai.md", c1 / "prompt_history_ai.md", None),
+        ("Camino 1", "mocap_producer.py", c1 / "mocap_producer.py", None),
+        ("Camino 1", "blender_consumer_modal.py", c1 / "blender_consumer_modal.py", None),
+        ("Camino 1", "teleop_joint_state_payload.json", c1 / "teleop_joint_state_payload.json", None),
+        ("Camino 2", "informe_comparativo_industrial.pdf", c2 / "informe_comparativo_industrial.pdf", None),
+        ("Camino 2", "animacion_capturada.fbx/.bvh", c2 / "datos/animacion_capturada_rokoko_01.fbx", None),
+        ("Camino 2", "retargeting_humanoide.blend", c2 / "retargeting_humanoide.blend", None),
+        ("Camino 2", "extract_telemetry_ros.py & joint_telemetry_ros.csv", c2 / "joint_telemetry_ros.csv", c2 / "extract_telemetry_ros.py"),
     ]
 
     entries = []
@@ -200,11 +298,11 @@ def build():
             {
                 "categoria": cat,
                 "entregable": name,
-                "presente": path.is_file(),
+                "presente": path.is_file() and (extra is None or extra.is_file()),
                 "ruta": str(path.relative_to(ROOT)).replace("\\", "/"),
-                "nota": delivery_note(path),
+                "nota": delivery_note(path, extra),
             }
-            for cat, name, path, _ in checklist
+            for cat, name, path, extra in checklist
         ],
         "files": entries,
     }
@@ -229,7 +327,7 @@ def build():
         "## Notas de Procedencia y Trazabilidad Real",
         "Referencias personales, maestro original, informes históricos y demostración oficial incluidos por autorización del usuario. Las grabaciones MP4 de pruebas siguen excluidas. El archivo privado_local/ se publica como antecedente; los informes vigentes están en camino_1/ y camino_2/.",
         "",
-        "- **Camino 1 (Local MediaPipe + One Euro + UDP + ROS 2):** Ejecutado sobre las capturas reales `capturas/videos/captura_persona_01.mp4` (`254/254` frames) y `captura_persona_02.mp4` (`229/229` frames), con puente UDP 5006 hacia `ros2_bridge.py` (`0%` pérdida), horneado en Blender y validación modal en ventana viva (`187/187` paquetes, máx. `1.305 ms`).",
+        "- **Camino 1 (Local MediaPipe + One Euro + UDP + ROS 2):** Ejecutado sobre las capturas reales `capturas/videos/captura_persona_01.mp4` (`254/254` frames) y `captura_persona_02.mp4` (`229/229` frames), con puente UDP 5006 hacia `ros2_bridge.py` (`0%` pérdida), horneado en Blender y validación modal en ventana viva (`validation_modal_lite.json`: `157/157`, `1.101 ms`; `validation_modal_live.json`: `50/50`, `2.613 ms`; captura previa `187/187`, `1.305 ms`).",
         "- **Camino 2 (Rokoko FBX; FreeMoCap no utilizado):** Ejecutado sobre `capturas/fbx/captura_rokoko_01.fbx` (`255` frames) y `02.fbx` (`137` frames) mediante mapa explícito `bone_map_rokoko.json` (`51` huesos) y calibración `--align-rest-directions` de T-Pose (Frame 1) a A-Pose (`RIG_Viajero`, error `0.0002°`), generando `retargeting_humanoide.blend` y `joint_telemetry_ros.csv`.",
     ])
     (DEST / "README_ENTREGABLES.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
@@ -250,15 +348,42 @@ def verify():
     print(f"VERIFICACION SHA-256 PASS ({data['files_count']} archivos)")
     for item in data["checklist"]:
         tag = "[PRESENTE] " if item["presente"] else "[PENDIENTE]"
-        print(f"  {tag} {item['categoria']:10s} | {item['entregable']:48s} -> {item['ruta']}")
+        print(f"  {tag} {item['categoria']:10s} | {item['entregable']:48s} -> {item['ruta']} ({item['nota']})")
+
+
+def create_zip(zip_path: Path):
+    manifest_path = DEST / "manifest_entregables.json"
+    data = json.loads(manifest_path.read_text(encoding="utf-8"))
+    zip_path = zip_path if zip_path.is_absolute() else (ROOT / zip_path)
+    zip_path.parent.mkdir(parents=True, exist_ok=True)
+    with zipfile.ZipFile(zip_path, "w", compression=zipfile.ZIP_DEFLATED, compresslevel=4) as zf:
+        for entry in data["files"]:
+            rel = entry["path"]
+            zf.write(DEST / rel, f"entregables/{rel}")
+        for top in ("README_ENTREGABLES.md", "manifest_entregables.json"):
+            zf.write(DEST / top, f"entregables/{top}")
+    with zipfile.ZipFile(zip_path) as zf:
+        bad = zf.testzip()
+        if bad:
+            raise ValueError(f"ZIP corrupto en entrada: {bad}")
+        for entry in data["files"]:
+            rel = entry["path"]
+            digest = hashlib.sha256(zf.read(f"entregables/{rel}")).hexdigest()
+            if digest != entry["sha256"]:
+                raise ValueError(f"SHA-256 inválido dentro del ZIP: {rel}")
+    size_mb = zip_path.stat().st_size / (1024 * 1024)
+    print(f"ZIP_OK: {zip_path} ({size_mb:.2f} MiB, {data['files_count'] + 2} entradas verificadas)")
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--verify", action="store_true", help="Verificar SHA-256 y mostrar checklist")
+    parser.add_argument("--zip", nargs="?", const="entregables_entrega_ing.zip", type=Path, help="Generar y verificar archivo ZIP completo")
     args = parser.parse_args()
     if args.verify:
         verify()
     else:
         build()
         verify()
+    if args.zip is not None:
+        create_zip(args.zip)

@@ -9,17 +9,21 @@
   "name": [
     "left_shoulder_pitch",
     "left_shoulder_roll",
+    "left_shoulder_twist",
     "left_elbow_flex",
     "right_shoulder_pitch",
     "right_shoulder_roll",
+    "right_shoulder_twist",
     "right_elbow_flex"
   ],
   "position": [
     0.1465124552330465,
     0.21048517036409561,
+    0.4513681802003611,
     0.2589721395848898,
     0.08346088061840279,
     -0.19163823261466625,
+    -0.17451864506938014,
     0.4738836302328418
   ],
   "velocity": [],

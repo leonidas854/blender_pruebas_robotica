@@ -17,6 +17,7 @@ __pycache__/
 
 # Temporales locales
 tmp/
+/entregables_entrega*.zip
 
 # Videos de captura y pruebas locales (conservarlos en disco, no subirlos).
 /capturas/videos/**/*.mp4

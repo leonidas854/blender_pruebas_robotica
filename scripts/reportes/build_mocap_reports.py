@@ -91,11 +91,12 @@ def _load_metrics():
     m1 = json.loads((ROOT / 'docs/mocap/camino1_persona_01_metrics.json').read_text())
     m2 = json.loads((ROOT / 'docs/mocap/camino1_persona_02_metrics.json').read_text())
     modal = json.loads((ROOT / 'docs/mocap/validation_modal_lite.json').read_text())
+    modal_full = json.loads((ROOT / 'docs/mocap/validation_modal_live.json').read_text())
     qm = json.loads((ROOT / 'docs/mocap/validation_camino2_rokoko.json').read_text())
-    return m1, m2, modal, qm
+    return m1, m2, modal, modal_full, qm
 
 
-def build_informe_camino_1(st, m1, m2, modal, qm):
+def build_informe_camino_1(st, m1, m2, modal, modal_full, qm):
     out = PDF_DIR / 'Informe_Camino_A.pdf'
     doc = SimpleDocTemplate(str(out), pagesize=letter, leftMargin=0.65 * inch, rightMargin=0.65 * inch, topMargin=0.58 * inch, bottomMargin=0.62 * inch)
     story = []
@@ -105,22 +106,23 @@ def build_informe_camino_1(st, m1, m2, modal, qm):
     story.append(Paragraph('Captura Corporal Local, Retargeting en Blender 5.2 LTS y Telemetría ROS 2', st['title']))
     story.append(Paragraph(
         'Documento técnico actualizado con mediciones reales sobre capturas en video de cuerpo entero '
-        '(<i>captura_persona_01.mp4</i> y <i>captura_persona_02.mp4</i>), validación modal en ventana viva con GPU NVIDIA RTX 3070, '
+        '(<i>captura_persona_01.mp4</i> y <i>captura_persona_02.mp4</i>), validación modal en ventana viva con GPU NVIDIA, '
         'y contraste frente al Camino 2 industrial con Rokoko FBX.', st['body']))
-    story.append(Paragraph('Las cifras siguientes corresponden a la captura histórica de cuerpo. El productor actual añade manos y rostro; sus mediciones se documentan en docs/v3/MEJORAS.md. No son FPS garantizados del visor.', st['small']))
+    story.append(Paragraph('Las cifras históricas de Video 01/02 corresponden a captura de cuerpo; el productor vigente añade manos, rostro y contacto torso-muñeca (mediciones en docs/v3/MEJORAS.md). No son FPS garantizados del visor.', st['small']))
     story.append(Spacer(1, 4))
     kpi_rows = [
         ['Componente', 'Fuente / Escenario Ejecutado', 'Resultado Medido'],
         ['Camino 1 (Video 01)', 'captura_persona_01.mp4 (478×850 @ 30 fps)', f"{m1['tracked']}/{m1['frames']} frames (100%), prod. {m1['mean_producer_ms']:.2f} ms"],
         ['Camino 1 (Video 02)', 'captura_persona_02.mp4 (478×850 @ 30 fps)', f"{m2['tracked']}/{m2['frames']} frames (100%), prod. {m2['mean_producer_ms']:.2f} ms"],
-        ['Blender Modal Live', 'avatar_mocap_ligero.blend (TIMER 30 Hz + RTX 3070)', f"{modal['applied']}/{modal['sent']} pkts, max tick {modal['max_tick_ms']:.3f} ms (<4 ms)"],
-        ['Puente ROS 2 UDP 5006', 'ros2_bridge.py (JointState JSONL REP-103)', '254/254 y 229/229 estados válidos recibidos (0% pérdida)'],
+        ['Blender Modal (Lite)', 'avatar_mocap_ligero.blend (TIMER 30 Hz)', f"{modal['applied']}/{modal['sent']} pkts, max tick {modal['max_tick_ms']:.3f} ms (<4 ms)"],
+        ['Blender Modal (Full)', 'avatar_mocap.blend (escena completa)', f"{modal_full['applied']}/{modal_full['sent']} pkts, max tick {modal_full['max_tick_ms']:.3f} ms (<4 ms)"],
+        ['Puente ROS 2 UDP 5006', 'ros2_bridge.py (JointState REP-103, 8 ejes)', '254/254 y 229/229 estados históricos; 182 msgs ROS 2 Humble reales'],
         ['Camino 2 Rokoko', 'captura_rokoko_01/02.fbx (255 + 137 f)', f"51 huesos, T-Pose err L={qm['tpose_frame1_err_deg']['L']}° R={qm['tpose_frame1_err_deg']['R']}°"],
     ]
     story.append(_table(kpi_rows, [1.55 * inch, 2.75 * inch, 2.9 * inch], st))
     story.append(Spacer(1, 8))
     story.append(Paragraph('Evidencia de topología y retargeting (capturas independientes)', st['h2']))
-    story.append(_img(CHARTS_DIR / 'visual_evidence_strip.png', 7.2 * inch, 3.35 * inch))
+    story.append(_img(CHARTS_DIR / 'visual_evidence_strip.png', 7.2 * inch, 3.25 * inch))
     story.append(Paragraph(
         'Izquierda a derecha: (1) Topología del avatar sin imágenes personales; '
         '(2) Avatar Viajero animado en Blender por Camino 1 en Frame 30; (3) Calibración Frame 1 T-Pose en Camino 2; '
@@ -129,23 +131,23 @@ def build_informe_camino_1(st, m1, m2, modal, qm):
 
     # Page 2: Avatar Topology, Weights & Identity
     story.append(Paragraph('01 / AVATAR HUMANOIDE CERRADO, IDENTIDAD Y PESOS', st['kicker']))
-    story.append(Paragraph('Anatomía Cerrada, Superficie del Avatar y Validación de Deformación', st['title']))
+    story.append(Paragraph('Anatomía Cerrada, Identidad Fotográfica y Validación de Deformación', st['title']))
     img_row = [[
         _img(RENDERS_DIR / 'avatar_reposo.png', 1.68 * inch, 2.35 * inch),
         _img(RENDERS_DIR / 'avatar_flexion.png', 1.68 * inch, 2.35 * inch),
-        _img(RENDERS_DIR / 'anatomia_wire.png', 1.68 * inch, 2.35 * inch),
+        _img(RENDERS_DIR / 'rostro_fotografico.png', 1.68 * inch, 2.35 * inch),
         _img(RENDERS_DIR / 'anatomia_wire.png', 1.68 * inch, 2.35 * inch),
     ]]
     gal = Table(img_row, colWidths=[1.8 * inch] * 4)
     gal.setStyle(TableStyle([('ALIGN', (0, 0), (-1, -1), 'CENTER'), ('VALIGN', (0, 0), (-1, -1), 'MIDDLE')]))
     story.append(gal)
-    story.append(Paragraph('Izquierda a derecha: reposo, flexión controlada, topología anatómica cerrada y topología del avatar sin fotografía personal.', st['small']))
+    story.append(Paragraph('Izquierda a derecha: reposo, flexión controlada, rostro con proyección fotográfica personal y topología anatómica cerrada.', st['small']))
     story.append(Spacer(1, 6))
     topo_rows = [
-        ['Verificación QA / Rigging', 'Resultado Verificado en Blender 5.2.4 LTS'],
+        ['Verificación QA / Rigging', 'Resultado Verificado en Blender 5.2 LTS'],
         ['Volumen Anatómico Cerrado (Mocap_Cuerpo_Cerrado)', '227 722 vértices · 227 724 caras · 1 componente conexa · 0 bordes abiertos'],
         ['Consistencia Topológica', '0 aristas no-manifold · 0 normales inconsistentes en superficie cerrada'],
-        ['Escena Completa con Vestuario', '1 097 092 triángulos base (avatar_mocap.blend) + copia ligera; los FPS dependen de la captura y de la escena'],
+        ['Escena Completa con Vestuario', '1 097 092 triángulos base (avatar_mocap.blend) + copia ligera + variante expresiva (231 440 tris)'],
         ['Esqueleto y Pesos (RIG_Viajero)', '57 huesos jerárquicos · sumas de pesos normalizadas verificadas sin NaN/inf'],
         ['Preservación de Longitudes Óseas', 'Escala constante (1,1,1); deriva máxima de longitud medida: 1.49e-07 m'],
     ]
@@ -154,8 +156,8 @@ def build_informe_camino_1(st, m1, m2, modal, qm):
     story.append(Paragraph('Restricciones Cumplidas en Escena', st['h2']))
     story.append(Paragraph(
         'Se preservan intactos los archivos históricos (<i>viajero_v1_final.blend</i> y <i>viajero_v2_esculpido.blend</i>). '
-        'Las animaciones mocap se hornean en copias dedicadas bajo <i>blender/activos/</i> manteniendo el vestuario completo '
-        '(chaqueta, chaleco, pañuelo, cinturón, bolso) y sin alterar el proyecto original.', st['body']))
+        'El maestro <i>avatar_humanoide.blend</i> conserva las referencias fotográficas empaquetadas, mientras las animaciones '
+        'mocap se hornean en copias dedicadas bajo <i>blender/activos/</i> manteniendo vestuario completo.', st['body']))
     story.append(PageBreak())
 
     # Page 3: Architecture & UDP Protocol
@@ -163,11 +165,11 @@ def build_informe_camino_1(st, m1, m2, modal, qm):
     story.append(Paragraph('Separación Productor Externo ↔ Blender Modal No Bloqueante', st['title']))
     arch_rows = [
         ['Etapa', 'Módulo', 'Responsabilidad Técnica'],
-        ['1. Captura e Inferencia', 'src/camino_1/mocap_producer.py', 'OpenCV lee webcam/MP4 sin espejo → RGB → MediaPipe PoseLandmarker Tasks (33 world landmarks en metros). Nuevo flag --annotate-video para superposición visual 2D sin alterar flujo raw.'],
-        ['2. Filtrado One Euro', 'src/mocap/core.py', 'Filtro One Euro adaptativo por coordenada (min_cutoff=1.0 Hz, beta=0.03, d_cutoff=1.0 Hz) + umbral de visibilidad >= 0.6 y reset tras huecos > 0.5 s.'],
+        ['1. Captura e Inferencia', 'src/camino_1/mocap_producer.py', 'OpenCV lee webcam/MP4 sin espejo → RGB → MediaPipe Pose/Hand/FaceLandmarker (33 world landmarks en metros). Soporta --annotate-video para superposición 2D sin alterar flujo raw.'],
+        ['2. Filtrado One Euro', 'src/mocap/core.py', 'Filtro One Euro adaptativo por coordenada (vigente: min_cutoff=1.5 Hz, beta=1.0; histórico: 1.0 Hz/0.03) + umbral visibilidad >= 0.6 y reset tras huecos > 0.5 s.'],
         ['3. Transporte UDP Local', '127.0.0.1:5005 / :5006', 'Datagrama JSON UTF-8 <= 60 KB (schema_version=1, UUID sesión, frame_id creciente, cuaterniones y telemetría). Validación estricta anti-NaN.'],
         ['4. Consumidor Blender', 'blender_consumer_modal.py', 'Socket UDP setblocking(False) drenado mediante wm.event_timer_add(1/30) con tope de 32 datagramas / 4 ms por tick. Retención en oclusión y estado STALE a 500 ms.'],
-        ['5. Horneado y ROS 2', 'bake_mocap_recording.py / ros2_bridge.py', 'Horneado causal sample-and-hold sobre keyframes constantes (preserva oclusiones) + puente ROS 2 sensor_msgs/JointState con límites didácticos.'],
+        ['5. Horneado y ROS 2', 'bake_mocap_recording.py / ros2_bridge.py', 'Horneado causal sample-and-hold sobre keyframes constantes + puente ROS 2 sensor_msgs/JointState de 8 articulaciones (con límites didácticos).'],
     ]
     story.append(_table(arch_rows, [1.45 * inch, 1.9 * inch, 3.85 * inch], st))
     story.append(Spacer(1, 8))
@@ -210,8 +212,9 @@ def build_informe_camino_1(st, m1, m2, modal, qm):
         'Q_local = inverse(base) * Q_deseada_armature   (ajustando signo q/-q por continuidad temporal)', st['code']))
     story.append(Spacer(1, 6))
     story.append(Paragraph(
-        '<b>4. Alcance y límites declarados:</b> Camino 1 no calcula torsión axial (<i>twist</i>) sobre segmentos de 2 landmarks ni emplea IK de contacto en pies. '
-        'Los límites en <i>ros2_bridge.py</i> son didácticos al no existir URDF de robot físico en este repositorio.', st['body']))
+        '<b>4. Giro axial (twist), contacto y límites declarados:</b> La extensión de contacto y ROS 2 añade el plano de flexión '
+        'hombro–codo–muñeca (<font face="Courier">left/right_shoulder_twist</font>) para completar 8 ejes en <font face="Courier">viajero_brazos.urdf</font> '
+        'y margen frontal sobre el torso vestido (modo SOFT). Los límites en <i>ros2_bridge.py</i> son didácticos al no existir robot físico.', st['body']))
     story.append(PageBreak())
 
     # Page 5: Real Signal & Verification Results
@@ -221,18 +224,18 @@ def build_informe_camino_1(st, m1, m2, modal, qm):
     story.append(Spacer(1, 6))
     test_rows = [
         ['Suite / Validación', 'Condición de Ejecución', 'Resultado Verificado'],
-        ['make test (12 unit tests)', 'tests/test_mocap.py (matemática, UDP real, oclusión, JSON)', '12/12 OK en 0.007 s'],
-        ['test_modal_headless.py', 'Blender 5.2.4 headless + datagramas UDP reales', '12/12 pkts, STALE=True, restauración limpia'],
-        ['test_modal_live.py', 'Blender GUI vivo en RTX 3070 + eventos TIMER reales', f"{modal['applied']}/{modal['sent']} pkts, max tick {modal['max_tick_ms']:.3f} ms, errors=[]"],
-        ['test_recording_blender.py', 'Grabación JSONL + oclusión + reapertura de escena', 'Reapertura verificada, pose retenida en oclusión'],
+        ['make test (38 unit tests)', 'tests/test_mocap*.py (matemática, UDP, contacto, manos/cara, URDF)', '38/38 OK'],
+        ['make test-blender (8 scripts)', 'Blender 5.2 headless (modal, grabación, Rokoko, contacto, dedos, cara)', 'Suites reproducibles por Makefile'],
+        ['test_modal_live.py (lite)', 'avatar_mocap_ligero.blend con TIMER real en vivo', f"{modal['applied']}/{modal['sent']} pkts, max tick {modal['max_tick_ms']:.3f} ms, errors=[]"],
+        ['test_modal_live.py (full)', 'avatar_mocap.blend escena completa con TIMER real', f"{modal_full['applied']}/{modal_full['sent']} pkts, max tick {modal_full['max_tick_ms']:.3f} ms, errors=[]"],
         ['captura_persona_01 / 02', 'Videos reales MP4 (254f y 229f) → UDP → Bake + CSV', '100% tracking, 0% pérdida UDP 5006, mallas finitas'],
         ['test_retarget_rokoko.py', 'avatar_retargeting.blend (Rokoko 255f)', f"T-Pose err {qm['tpose_frame1_err_deg']['L']}°/{qm['tpose_frame1_err_deg']['R']}°, drift {qm['max_bone_length_drift_m']:.2e} m"],
     ]
     story.append(_table(test_rows, [1.85 * inch, 2.55 * inch, 2.8 * inch], st))
     story.append(Spacer(1, 6))
     story.append(Paragraph(
-        'Nota técnica de medición: <i>mean_producer_ms</i> (17.75 ms y 18.41 ms) mide el ciclo completo de lectura OpenCV + inferencia MediaPipe PoseLandmarker + filtro One Euro + envío UDP, '
-        'muy por debajo del presupuesto de 33.3 ms (30 FPS). Blender procesó los ticks TIMER en &lt;= 1.305 ms sobre RTX 3070.', st['small']))
+        'Nota técnica de medición: <i>mean_producer_ms</i> (17.75 ms y 18.41 ms) mide el ciclo histórico de cuerpo completo (lectura OpenCV + MediaPipe Pose + One Euro + UDP) '
+        'por debajo de 33.3 ms (30 FPS). Con cuerpo + manos + cara sobre clip de 60 f se midieron 45.81 ms (GPU) / 46.47 ms (CPU) en docs/v3/MEJORAS.md.', st['small']))
     story.append(PageBreak())
 
     # Page 6: Requirements Checklist & References
@@ -240,12 +243,12 @@ def build_informe_camino_1(st, m1, m2, modal, qm):
     story.append(Paragraph('Cierre Técnico Integral y Fuentes Documentadas', st['title']))
     req_rows = [
         ['Requisito de la Práctica', 'Evidencia Entregable', 'Estado'],
-        ['Avatar cerrado, texturado y con pesos', 'avatar_mocap.blend + avatar_mocap_ligero.blend + QA JSON', 'LISTO'],
-        ['Camino 1 captura real + código + ROS 2', 'mocap_producer.py, blender_consumer_modal.py, ros2_bridge.py + 2 videos reales', 'LISTO'],
-        ['Camino 2 industrial + mapa + CSV + informe', 'retarget_industrial.py, bone_map_rokoko.json, 2 FBX reales + CSV + PDF', 'LISTO'],
-        ['Pruebas unitarias y headless Blender', 'make test (12/12) + make test-blender (3/3 suites)', 'LISTO'],
-        ['Video demostrativo + presentación 7 min', 'video_demostrativo_mocap.mp4 + presentacion_defensa.pptx/.pdf', 'LISTO'],
-        ['Historial Git progresivo y documentación', 'Commits por hito en main + spec.md + prompt_log.md + READMEs', 'LISTO'],
+        ['Avatar cerrado, texturado y con pesos', 'avatar_humanoide.blend + avatar_humanoide_ligero.blend + QA JSON', 'LISTO'],
+        ['Camino 1 captura real + código + ROS 2', 'mocap_producer.py, blender_consumer_modal.py, ros2_bridge.py + capturas reales', 'LISTO'],
+        ['Camino 2 industrial + mapa + CSV + informe', 'retarget_industrial.py, bone_map_rokoko.json, 2 FBX Rokoko + CSV + PDF', 'LISTO'],
+        ['Pruebas unitarias y headless Blender', 'make test (38/38) + make test-blender (8 scripts)', 'LISTO'],
+        ['Presentación 7 min + video demostrativo', 'presentacion_defensa.pptx/.pdf (lista) + video_demostrativo_mocap.mp4 (en grabación 60–120 s)', 'EN CIERRE'],
+        ['Historial Git progresivo y documentación', 'spec.md + prompt_history_ai.md + README.md + git_log.txt (commits 2.º integrante en curso)', 'EN CIERRE'],
     ]
     story.append(_table(req_rows, [2.1 * inch, 4.15 * inch, 0.95 * inch], st))
     story.append(Spacer(1, 8))
@@ -264,72 +267,94 @@ def build_informe_camino_1(st, m1, m2, modal, qm):
     return out
 
 
-def build_reporte_comparativo(st, qm):
-    """Rokoko es la procedencia comprobada; no inferir tecnología de captura."""
-    import hashlib
-    story = [Paragraph('CAMINO 2 · ROKOKO / FBX', st['kicker']),
-             Paragraph('Procedencia, retargeting y telemetría verificables', st['title'])]
-    story.append(Paragraph(
-        'Se utilizaron dos archivos FBX exportados de Rokoko. En ambos se verificaron '
-        'los metadatos <b>Title: Rokoko FBX Export</b> y <b>Author: Rokoko</b>. '
-        'La atribución anterior a QuickMagic era incorrecta y se corrigió. '
-        'Los archivos se renombran conservando sus bytes; no se regeneró ni inventó movimiento. '
-        'Estos metadatos no identifican si la captura previa usó video, traje o guantes.', st['body']))
-    rows = [['Fuente', 'Datos observados', 'Archivo entregado']]
-    for idx, frames in [(1,255),(2,137)]:
+def build_reporte_comparativo(st, m1, m2, modal, qm):
+    """Informe técnico comparativo (3 páginas) según entregables.pdf, guía práctica y rúbrica."""
+    story = [
+        Paragraph('CAMINO 2 · INFORME TÉCNICO COMPARATIVO (NUBE FREEMIUM VS. PROCESAMIENTO LOCAL)', st['kicker']),
+        Paragraph('Arquitectura Profunda en Nube, Latencia, Costos y Retargeting Rokoko FBX', st['title']),
+        Paragraph(
+            'Evaluación comparativa entre el <b>Camino 1 local en tiempo real</b> (MediaPipe Tasks + Filtro One Euro + UDP no bloqueante) '
+            'y el <b>Camino 2 industrial</b> mediante exportación <b>Rokoko FBX</b> (y contraste con alternativas freemium como QuickMagic '
+            'y locales multicámara como FreeMoCap). En los dos archivos FBX entregados se verificaron las cabeceras '
+            '<b>Title: Rokoko FBX Export</b> y <b>Author: Rokoko</b>, corrigiendo la atribución previa a QuickMagic sin alterar bytes.',
+            st['body'],
+        ),
+        Paragraph('1. Arquitectura de Visión Profunda en Nube vs. Inferencia Local Cuadro a Cuadro', st['h2']),
+        Paragraph(
+            '• <b>Redes profundas en la nube (Rokoko Video / QuickMagic):</b> El video monocular se procesa fuera del equipo local en servidores GPU. '
+            'En la literatura estándar de estimación 3D monocular, estos pipelines combinan extractores espaciales convolucionales (CNN 2D) con '
+            '<b>modelos temporales (Redes Convolucionales Temporales —TCN— o Transformers espaciotemporales)</b> que analizan ventanas de múltiples fotogramas '
+            'para resolver ambigüedades de profundidad (<i>depth lifting</i> 2D→3D) e interpolar trayectorias durante <b>oclusiones breves</b>, seguidos de cinemática inversa '
+            'sobre un esqueleto humano estándar. <i>Transparencia técnica:</i> las cabeceras FBX de Rokoko no divulgan la topología interna propietaria exacta de su red ni si la captura previa usó video, traje o guantes.<br/>'
+            '• <b>Procesamiento local en tiempo real (Camino 1):</b> <i>MediaPipe PoseLandmarker</i> ejecuta inferencia liviana en CPU/GPU local cuadro a cuadro '
+            'entregando 33 <i>pose_world_landmarks</i> (en metros centrados en caderas). Sin ventana futura para no añadir retardo, las oclusiones (<font face="Courier">visibility &lt; 0.60</font>) se gestionan mediante '
+            '<b>retención explícita de la última pose válida</b> y suavizado causal con <i>One Euro Filter</i>.',
+            st['body'],
+        ),
+        _img(CHARTS_DIR / 'camino2_flow_diagram.png', 7.2 * inch, 2.35 * inch),
+        Spacer(1, 4),
+        Paragraph('2. Procedencia Verificada de los Archivos FBX y Trazabilidad SHA-256', st['h2']),
+    ]
+    rows = [['Fuente FBX Original', 'Frames / FPS', 'Archivo Entregado y SHA-256 Verificado']]
+    for idx, frames in [(1, 255), (2, 137)]:
         path = ROOT / f'capturas/fbx/captura_rokoko_{idx:02d}.fbx'
-        rows.append([path.name, f'{frames} frames a 30 fps', f'animacion_capturada_rokoko_{idx:02d}.fbx'])
-    story.append(_table(rows,[2.2*inch,1.9*inch,3.1*inch],st))
-    for item in qm['sources']:
-        story.append(Paragraph(item['path']+'<br/>SHA-256: '+item['sha256'],st['small']))
-    story.append(Paragraph('Flujo reproducible',st['h2']))
-    story.append(Paragraph(
-        'Rokoko → FBX → importador de Blender → mapa explícito de 51 huesos → '
-        'calibración T-Pose/A-Pose → acción horneada → CSV de articulaciones. '
-        'El retargeter trabaja localmente; no sube fotografías ni videos. '
-        'Se entregan los FBX fuente, el mapa y las escenas con el movimiento aplicado.',st['body']))
-    story.append(Paragraph(
-        'make retarget-fbx FBX_SOURCE=capturas/fbx/captura_rokoko_01.fbx<br/>'
-        'Mapa: src/mocap/bone_map_rokoko.json<br/>'
-        'Opciones: --calibration-frame 1 --align-rest-directions',st['code']))
-    story.append(Paragraph('Calibración y límites',st['h2']))
-    story.append(Paragraph(
-        f"La primera captura comienza en T-Pose y el avatar en A-Pose. La calibración registrada "
-        f"presentó error angular de {qm['tpose_frame1_err_deg']['L']}° (izquierda) y "
-        f"{qm['tpose_frame1_err_deg']['R']}° (derecha). La deriva máxima de longitud ósea fue "
-        f"{qm['max_bone_length_drift_m']:.2e} m. Estas métricas verifican la transformación del rig; "
-        'no miden exactitud frente al movimiento humano real ni garantizan ausencia de penetraciones de ropa.',st['body']))
+        digest = next((s['sha256'] for s in qm['sources'] if path.name in s['path']), '')
+        rows.append([path.name, f'{frames} f @ 30 fps', f'animacion_capturada_rokoko_{idx:02d}.fbx<br/><font size="7">{digest}</font>'])
+    story.append(_table(rows, [1.85 * inch, 1.15 * inch, 4.2 * inch], st, accent_header=ORANGE))
     story.append(PageBreak())
-    story.append(Paragraph('02 / EVIDENCIA DEL RETARGETING',st['kicker']))
-    story.append(Paragraph('Poses del avatar y rangos articulares',st['title']))
-    images=[_img(RENDERS_DIR / f'camino2_qm1_f{f:03d}.png',1.7*inch,2.5*inch) for f in [1,10,40,120]]
-    story.append(Table([images],colWidths=[1.8*inch]*4))
-    story.append(Paragraph('Captura Rokoko 01: frames 1, 10, 40 y 120. Se conservan los nombres históricos de las imágenes de validación.',st['small']))
+
+    # Page 2: Latency, Costs, Freemium Limitations + T-Pose vs A-Pose Resolution & Evidence
+    story.append(Paragraph('02 / LATENCIA, COSTOS, CAPA FREEMIUM Y CALIBRACIÓN T-POSE ↔ A-POSE', st['kicker']),
+                 )
+    story.append(Paragraph('Comparativa Crítica de Operación, Costos y Resolución Cinemática', st['title']))
+    comp_rows = [
+        ['Criterio Técnico', 'Camino 1 (Local SDD)', 'Camino 2 (Nube Freemium)', 'FreeMoCap (Local Multicámara)'],
+        ['Latencia / Modo', f"Tiempo real local: {m1['mean_producer_ms']:.2f}–{m2['mean_producer_ms']:.2f} ms/f (cuerpo) + {modal['max_tick_ms']:.2f} ms modal Blender", 'Offline por lotes: subida MP4 + cola en servidor + descarga FBX/BVH (minutos); streaming live requiere plan pago', 'Offline local; exige calibración previa y triangulación multicámara'],
+        ['Costos y Capa Gratuita', '$0 (100% Open Source y local, sin cuentas ni suscripciones)', 'Capa Freemium con límites de minutos/créditos, marcas/resoluciones o plugins live de pago', '$0 software Open Source; requiere hardware (>=2 cámaras)'],
+        ['Privacidad y Red', 'Cero dependencia de red; videos no salen del equipo', 'Dependencia total de internet y subida de video a servidores externos', '100% local; sin subida a la nube'],
+        ['Oclusión y Dedos', 'Retención explícita si vis<0.6; añade 21 pts/mano y 15 exp. faciales locales (45.8 ms/f)', 'Suavizado temporal en nube; 51 huesos activos en FBX incl. 30 huesos de dedos (Finger1..5)', 'Alta robustez geométrica por triangulación multiángulo'],
+        ['Integración ROS 2', 'Directa en vivo por UDP :5006 -> JointState (8 ejes REP-103)', 'Extracción offline cuadro a cuadro vía extract_joint_angles.py -> CSV', 'Compatible con retarget_industrial.py vía BVH/FBX'],
+    ]
+    story.append(_table(comp_rows, [1.25 * inch, 2.05 * inch, 2.1 * inch, 1.8 * inch], st))
+    story.append(Spacer(1, 5))
+    story.append(Paragraph('Resolución Matemática T-Pose vs. A-Pose y Stubs Dummy del Importador FBX', st['h2']))
+    story.append(Paragraph(
+        f"Las capturas Rokoko inician en Frame 1 en <b>T-Pose horizontal</b> (<font face='Courier'>LeftArm=(+1,0,0)</font>), mientras "
+        f"<i>RIG_Viajero</i> fue modelado en <b>A-Pose</b> (brazos a ~53° hacia abajo). Además, el importador FBX de Blender deja colas dummy "
+        f"invertidas. Con <font face='Courier'>--align-rest-directions</font> en <i>retarget_industrial.py</i> se mide la dirección anatómica real "
+        f"(<font face='Courier'>child.head - bone.head</font>) tras alinear el marco corporal, rotando el reposo al arco mínimo antes de aplicar los deltas. "
+        f"Validación medida: error T-Pose Frame 1 = <b>{qm['tpose_frame1_err_deg']['L']}° (L) / {qm['tpose_frame1_err_deg']['R']}° (R)</b> y deriva de longitud ósea = <b>{qm['max_bone_length_drift_m']:.2e} m</b>.",
+        st['body'],
+    ))
+    images = [_img(RENDERS_DIR / f'camino2_qm1_f{f:03d}.png', 1.65 * inch, 1.95 * inch) for f in [1, 10, 40, 120]]
+    gal = Table([images], colWidths=[1.8 * inch] * 4)
+    gal.setStyle(TableStyle([('ALIGN', (0, 0), (-1, -1), 'CENTER')]))
+    story.append(gal)
+    story.append(Paragraph('Evidencia visual Rokoko 01 en RIG_Viajero: F1 (T-Pose calibrada), F10 (descenso A-Pose), F40 y F120.', st['small']))
+    story.append(PageBreak())
+
+    # Page 3: Telemetry & ROS 2 Reproducibility
+    story.append(Paragraph('03 / TELEMETRÍA ARTICULAR COMPARATIVA Y REPRODUCIBILIDAD ROS 2', st['kicker']))
+    story.append(_img(CHARTS_DIR / 'telemetry_comparison.png', 7.2 * inch, 4.95 * inch))
+    story.append(Spacer(1, 4))
     story.append(_table([
-        ['Medida','Camino 1 (grabación histórica)','Rokoko 01'],
-        ['Flexión codo izquierdo','13.89°–89.50°','0.00°–139.83°'],
-        ['Flexión codo derecho','25.16°–97.96°','0.00°–143.14°'],
-        ['Modo','Captura local en vivo / replay','FBX importado / reproducción'],
-        ['Dedos','Detector de manos añadido al productor actual','Canales de dedos incluidos en el FBX'],
-    ],[2.2*inch,2.5*inch,2.5*inch],st))
+        ['Medida Observada', 'Camino 1 (grabación histórica)', 'Camino 2 (Rokoko 01)'],
+        ['Flexión codo izquierdo / derecho', '13.89°–89.50°  /  25.16°–97.96°', '0.00°–139.83°  /  0.00°–143.14°'],
+        ['Elevación hombro / Rodilla der.', '7.4°–85.9°  /  19.4°–32.6°', '7.2°–90.0°  /  0.0°–17.6°'],
+        ['Comando reproducible / Salida', 'make mocap-video / ros2_bridge.py', 'make retarget-fbx + extract_joint_angles.py -> CSV (255 y 137 filas)'],
+    ], [2.1 * inch, 2.35 * inch, 2.75 * inch], st, accent_header=ORANGE))
+    story.append(Spacer(1, 4))
     story.append(Paragraph(
-        'Los rangos pertenecen a capturas distintas sin sincronización ni referencia externa de verdad. '
-        'No permiten concluir que un sistema sea más preciso. Las mediciones históricas de Camino 1 '
-        'preceden a la incorporación de manos y rostro; no representan el coste del productor actual. '
-        'FreeMoCap es una alternativa compatible con el importador, pero no se utilizó en estas dos capturas.',st['body']))
-    story.append(PageBreak())
-    story.append(Paragraph('03 / TELEMETRÍA Y REPRODUCIBILIDAD',st['kicker']))
-    story.append(_img(CHARTS_DIR/'telemetry_comparison.png',7.2*inch,6*inch))
-    story.append(Paragraph('Los tiempos de cada curva parten de su propia captura. La superposición sirve para comparar rangos, no sincronía ni error de seguimiento.',st['small']))
-    story.append(Paragraph(
-        'extract_joint_angles.py calcula ángulos geométricos de las articulaciones evaluadas y exporta '
-        'joint_telemetry_ros.csv (255 filas) y joint_telemetry_ros_02.csv (137 filas), en radianes. '
-        'La longitud y la orientación se validan en Blender. La salida es para simulación; '
-        'el seguimiento de cara, la física de cabello y el contacto suave pertenecen al avatar en vivo '
-        'y no se infieren de los FBX originales.',st['body']))
-    story.append(Paragraph('Referencias: las fotografías personales, el maestro original y los informes históricos se incluyen por autorización del usuario para revisión del ingeniero. Se publica la demostración oficial; los MP4 de pruebas quedan excluidos.',st['body']))
-    out=PDF_DIR/'reporte_herramienta.pdf'
-    SimpleDocTemplate(str(out),pagesize=letter,leftMargin=34,rightMargin=34,topMargin=32,bottomMargin=32).build(story,onFirstPage=_footer('Camino 2 · Rokoko FBX'),onLaterPages=_footer('Camino 2 · Rokoko FBX'))
+        '<b>Alcance y límites declarados:</b> Las curvas pertenecen a capturas independientes sin sincronización ni referencia externa de verdad; '
+        'sirven para comparar rangos dinámicos, no error absoluto de seguimiento. <i>extract_joint_angles.py</i> calcula ángulos geométricos en radianes '
+        'para alimentar <font face="Courier">joint_trajectory_controller</font> en ROS 2 (sin hardware físico ni URDF certificado en este repositorio). '
+        'Comando exacto: <font face="Courier">make retarget-fbx FBX_SOURCE=capturas/fbx/captura_rokoko_01.fbx MAP=src/mocap/bone_map_rokoko.json CAL_FRAME=1</font>.',
+        st['small'],
+    ))
+    out = PDF_DIR / 'reporte_herramienta.pdf'
+    SimpleDocTemplate(str(out), pagesize=letter, leftMargin=34, rightMargin=34, topMargin=30, bottomMargin=30).build(
+        story, onFirstPage=_footer('Camino 2 · Informe Comparativo Industrial'), onLaterPages=_footer('Camino 2 · Informe Comparativo Industrial')
+    )
     return out
 
 
@@ -347,9 +372,9 @@ def build_guia_defensa(st):
     sched_rows = [
         ['Minuto', 'Diapositiva / Escena en Pantalla', 'Puntos Obligatorios a Explicar'],
         ['Min 1 (0:00–1:00)', 'Avatar Viajero + Topología + Mapa 57 Huesos', 'Volumen cerrado (227 722 v), pesos normalizados y mapa explícito hueso→joint ROS 2.'],
-        ['Min 2 (1:00–2:00)', 'Camino 1 en Vivo (Video + Terminal + Blender)', 'MediaPipe 33 world landmarks → One Euro (fc = 1 + 0.03|d|) → UDP 5005/5006 no bloqueante.'],
-        ['Min 3 (2:00–3:00)', 'Camino 1 Telemetría y Oclusión / STALE', 'Base local (inverse(base)*Q), retención ante oclusión, estado STALE 500 ms y ROS 2 JointState.'],
-        ['Min 4 (3:00–4:00)', 'Camino 2 Retargeting Industrial (Rokoko)', 'Por qué Rokoko FBX (61 huesos, dedos) + soporte FreeMoCap en retarget_industrial.py.'],
+        ['Min 2 (1:00–2:00)', 'Camino 1 en Vivo (Video + Terminal + Blender)', 'MediaPipe 33 world landmarks → One Euro (fc = 1.5 + 1.0|d|; hist. 1 + 0.03|d|) → UDP 5005/5006 no bloqueante.'],
+        ['Min 3 (2:00–3:00)', 'Camino 1 Telemetría y Oclusión / STALE', 'Base local (inverse(base)*Q), retención ante oclusión, estado STALE 500 ms y ROS 2 JointState (8 ejes).'],
+        ['Min 4 (3:00–4:00)', 'Camino 2 Retargeting Industrial (Rokoko)', 'Por qué Rokoko FBX (51 huesos mapeados, dedos) + soporte FreeMoCap en retarget_industrial.py.'],
         ['Min 5 (4:00–5:00)', 'Resolución Matemática T-Pose ↔ A-Pose', 'Problema F1 T-Pose vs A-Pose y dummy stubs FBX; solución por vectores child.head-bone.head.'],
         ['Min 6 (5:00–6:00)', 'Resultados Comparativos Medidos (CSV)', 'Rango codo C1 (98°) vs C2 (143°), elevación hombro (90° F1), límites didácticos sin URDF.'],
         ['Min 7 (6:00–7:00)', 'Cierre Técnico y Criterio de Selección', 'Cuándo elegir Camino 1 (tiempo real local 18 ms) vs Camino 2 (precisión 3D offline + dedos).'],
@@ -371,7 +396,7 @@ def build_guia_defensa(st):
     story.append(Spacer(1, 8))
     story.append(Paragraph('Comandos de Demostración Rápida en Terminal', st['h2']))
     cmds = (
-        'make test && make test-blender              # Verifica núcleo Python (12) + Blender modal/bake/T-Pose (3)\n'
+        'make test && make test-blender              # Verifica núcleo Python (38) + Blender headless (8)\n'
         'make mocap-synthetic SECONDS=10            # Prueba stream UDP sintético hacia avatar abierto\n'
         'python3 src/camino_1/mocap_producer.py --video capturas/videos/captura_persona_01.mp4 --no-preview\n'
         'make verify-entregables                    # Audita checklist e integridad SHA-256 de entregables/'
@@ -386,9 +411,9 @@ def main():
     generate_charts.main()
     PDF_DIR.mkdir(parents=True, exist_ok=True)
     st = _styles()
-    m1, m2, modal, qm = _load_metrics()
-    p1 = build_informe_camino_1(st, m1, m2, modal, qm)
-    p2 = build_reporte_comparativo(st, qm)
+    m1, m2, modal, modal_full, qm = _load_metrics()
+    p1 = build_informe_camino_1(st, m1, m2, modal, modal_full, qm)
+    p2 = build_reporte_comparativo(st, m1, m2, modal, qm)
     p3 = build_guia_defensa(st)
     print('PDFs generated:', p1, p2, p3)
 

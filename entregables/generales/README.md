@@ -23,7 +23,25 @@ Proyecto integral de **Robótica y Visión Artificial** en **Blender 5.2.4 LTS +
 
 ---
 
-## Inicio Rápido con `Makefile`
+## Inicio Rápido (`pip` y `Makefile`)
+
+### Instalación directa con `pip`
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate          # En Windows: .\.venv\Scripts\activate
+pip install -r requirements.txt
+```
+
+Para ejecutar los scripts directamente desde el paquete de entrega (`entregables/camino_1/`):
+
+```bash
+cd entregables/camino_1
+pip install -r requirements.txt
+python3 mocap_producer.py --camera 0 --seconds 90
+```
+
+### Comandos automatizados con `Makefile`
 
 ```bash
 # 1. Ver todos los comandos disponibles
@@ -82,7 +100,8 @@ make reports              # Regenerar gráficos y PDFs técnicos en docs/mocap/p
 make presentation         # Regenerar entregables/generales/presentacion_defensa.pptx y .pdf
 make demo-video           # Regenerar entregables/generales/video_demostrativo_mocap.mp4
 make package-entregables  # Ensamblar carpeta entregables/ según docs/consigna/entregables.pdf
-make verify-entregables   # Verificar integridad SHA-256 y ver estado 14/14 [LISTO]
+make verify-entregables   # Verificar integridad SHA-256 y checklist de entregables obligatorios
+make zip-entregables      # Empaquetar entregables/ en entregables_entrega_ing.zip con verificación CRC/SHA-256
 make clean                # Eliminar temporales (tmp/, __pycache__, *.blend1)
 ```
 
@@ -90,12 +109,14 @@ make clean                # Eliminar temporales (tmp/, __pycache__, *.blend1)
 
 ## Estado de Entregables Obligatorios (`docs/consigna/entregables.pdf`)
 
-Ejecuta `make verify-entregables` o consulta [`entregables/README_ENTREGABLES.md`](entregables/README_ENTREGABLES.md) para ver el tablero completo (14/14 `[LISTO]`).
+Ejecuta `make verify-entregables` o consulta [`entregables/README_ENTREGABLES.md`](entregables/README_ENTREGABLES.md) para ver el estado verificado de los 14 ítems:
 
-- **Generales (`entregables/generales/`):** `avatar_humanoide.blend`, `avatar_humanoide_ligero.blend`, `presentacion_defensa.pptx/.pdf` (defensa de 7 min + Minuto 8), `Guia_de_Defensa.pdf` y `README.md`.
-- **Camino 1 (`entregables/camino_1/`):** `spec.md`, `prompt_history_ai.md`, `mocap_producer.py` (con `--annotate-video`), `blender_consumer_modal.py`, `bake_mocap_recording.py`, `ros2_bridge.py`, `teleop_joint_state_payload.json` (real), `Informe_Camino_A.pdf`, `avatar_mocap_persona_01/02.blend` y videos/JSONLs reales (`254/254` y `229/229` frames).
-- **Camino 2 (`entregables/camino_2/`):** `informe_comparativo_industrial.pdf` (con gráficas reales Camino 1 vs Rokoko), `animacion_capturada_rokoko_01/02.fbx`, `bone_map_rokoko.json`, `retarget_industrial.py` (calibración `--align-rest-directions` T-Pose ↔ A-Pose), `retargeting_humanoide.blend` (`255` f) + `02.blend` (`137` f), `extract_telemetry_ros.py` y `joint_telemetry_ros.csv`.
-- **Nota sobre grabación en vivo adicional:** `video_demostrativo_mocap.mp4` ya combina de forma verificable los dos videos reales, Blender y telemetría ROS 2; antes de la defensa presencial puede complementarse opcionalmente con una captura de webcam en vivo con `make mocap-webcam`.
+- **Generales (`entregables/generales/`):** `avatar_humanoide.blend`, `avatar_humanoide_ligero.blend`, `foto_personal_referencia.png` (compuesta frente + perfil junto a copias originales), `presentacion_defensa.pptx/.pdf` (defensa de 7 min + Minuto 8), `Guia_de_Defensa.pdf`, `requirements.txt`, `git_log.txt` y `README.md`.
+- **Camino 1 (`entregables/camino_1/`):** `spec.md`, `prompt_history_ai.md` (historial exportado de prompts e ingeniería de contexto), `mocap_producer.py` (con `--annotate-video`), `blender_consumer_modal.py`, `bake_mocap_recording.py`, `ros2_bridge.py`, `teleop_joint_state_payload.json` (8 articulaciones URDF), `Informe_Camino_A.pdf`, `avatar_mocap_persona_01/02.blend` y JSONLs reales (`254/254` y `229/229` frames).
+- **Camino 2 (`entregables/camino_2/`):** `informe_comparativo_industrial.pdf` (3 páginas: arquitectura nube Transformers/TCN vs local, latencia, costos/capa freemium, diagrama de flujo y gráficas reales), `animacion_capturada_rokoko_01/02.fbx`, `bone_map_rokoko.json`, `retarget_industrial.py` (calibración `--align-rest-directions` T-Pose ↔ A-Pose), `retargeting_humanoide.blend` (`255` f) + `02.blend` (`137` f), `extract_telemetry_ros.py` y `joint_telemetry_ros.csv`.
+- **Pendientes en cierre por el equipo:**
+  1. Reemplazar `video_demostrativo_mocap.mp4` (actualmente `23.1 s` offline) por una grabación HD de **60–120 s** en pantalla dividida mostrando webcam + terminal de ejecución + Blender en vivo (`make mocap-webcam`).
+  2. Completar **4–6 commits progresivos** del segundo integrante (`foonky`, actualmente `2`) en el repositorio Git.
 
 Las fotografías originales, las primeras entregas de `privado_local/` y la demostración oficial se incluyen por autorización del usuario para revisión del ingeniero. Las grabaciones de prueba siguen excluidas. El maestro `avatar_humanoide.blend` conserva las referencias personales; las variantes expresiva y de escultura continúan sin fotografías incrustadas. Los FBX de Camino 2 son exportaciones de **Rokoko** (Title y Author verificados), antes mal atribuidas a QuickMagic.
 
