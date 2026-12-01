@@ -1,0 +1,23 @@
+{
+  "contact_xz_error_m": {
+    "L": 1.3969838619232178e-07,
+    "R": 1.3587099481252495e-07
+  },
+  "wrist_positions_m": {
+    "L": [
+      0.028927594423294067,
+      -0.1740560680627823,
+      1.3684700727462769
+    ],
+    "R": [
+      -0.028927668929100037,
+      -0.23074597120285034,
+      1.3684699535369873
+    ]
+  },
+  "front_clearance_test_passed": true,
+  "max_first_step_deg": 19.09863472134489,
+  "bone_lengths_preserved": true,
+  "finite_mesh": true,
+  "errors": []
+}

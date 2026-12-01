@@ -1,0 +1,2179 @@
+=== Autores y conteo de commits (git shortlog -sne --all) ===
+95	leonardo <tsosachugar@gmail.com>
+    11	leonidas854 <tsosachugar@gmail.com>
+     2	foonky <cruzsharaid@gmail.com>
+     1	Thiago Sossa <144091994+leonidas854@users.noreply.github.com>
+
+=== Ramas activas (git branch -a) ===
+* main
+  remotes/origin/HEAD -> origin/main
+  remotes/origin/main
+  remotes/origin/revision-entrega-ingeniero
+  remotes/origin/transporte-entrega-ingeniero
+
+=== Historial resumido (git log --graph --oneline -n 60) ===
+* 79e1cfb docs(entregables): actualizar informe comparativo, historial de prompts, README y empaquetado ZIP
+* 836c5c5 Prepara entrega para revision con referencias originales y archivo historico
+* 0176e18 feat(holis):holas_v11
+* eccbfef feat(holis):holas_v10
+* 5deedcc feat(entregables): actualizar informes comparativos, presentación 7 min, video demo y paquete 14/14
+* 8c75d39 feat(camino2): completar retargeting QuickMagic FBX T-Pose/A-Pose y telemetría ROS2
+* bb86037 feat(camino1): completar captura MediaPipe + One Euro + UDP + Blender + ROS2 con videos reales
+* fa4f045 refactor: ordenar proyecto en carpetas, configurar Makefile y estructurar entregables
+* 4af43b0 feat(Mejoras):Primera fase del andestre 2.0
+* c49bc79 Feat: Segregación de camno 1 y b, desarrollo en blemder_consumer_modal.py
+* 1a407c0 feat: Creación blender_consumer_model.py
+* 65fc702 fix: conservar dedos y cerrar entrega escultorica v2
+* 4b4a7e1 feat(Mejoras): cambio en el demo :D _v3
+*   81bdecc Merge remote-tracking branch 'origin/main'
+|\  
+| * 10c2447 feat(holis):holas_v10
+* | 11cb262 feat(Mejoras): cambio en el demo :D _v2
+* | 72dcafc feat(Mejoras): cambio en el demo :D
+|/  
+* b174869 feature:nuevos_avances
+* 106d735 docs: organize uploaded reference diagrams with descriptive filenames
+* 4caff66 refactor: organize workspace structure, group PNGs, JSONs, blends, and modular scripts
+* 7bd5c87 feat: initial commit for blender robotics AI pipeline
+
+=== Detalle reciente con archivos (git log --stat -n 20) ===
+commit 79e1cfb2ba6d2e776995dff84ec635aeacc24b15
+Author: leonidas854 <tsosachugar@gmail.com>
+Date:   Tue Dec 1 11:19:05 2026 -0400
+
+    docs(entregables): actualizar informe comparativo, historial de prompts, README y empaquetado ZIP
+
+ .gitignore                                         |    1 +
+ Makefile                                           |    5 +-
+ README.md                                          |   35 +-
+ blender/activos/avatar_mocap_expresivo.blend       |  Bin 38985434 -> 38985848 bytes
+ blender/activos/avatar_retargeting.blend           |  Bin 66741075 -> 66740875 bytes
+ blender/activos/avatar_retargeting_02.blend        |  Bin 66014462 -> 66014261 bytes
+ capturas/datos/camino1_persona_01_jointstate.json  |    4 +
+ docs/especificacion/prompt_log.md                  |   96 +-
+ docs/especificacion/spec.md                        |    4 +-
+ docs/mocap/charts/camino2_flow_diagram.png         |  Bin 0 -> 158280 bytes
+ docs/mocap/pdf/Guia_de_Defensa.pdf                 |  Bin 6578 -> 6616 bytes
+ docs/mocap/pdf/Informe_Camino_A.pdf                |  Bin 1852950 -> 2388274 bytes
+ docs/mocap/pdf/reporte_herramienta.pdf             |  Bin 1812188 -> 1952171 bytes
+ docs/mocap/validation_camino2_rokoko.json          |    2 +-
+ docs/mocap/validation_contact_blender.json         |   10 +-
+ entregables/README_ENTREGABLES.md                  |    8 +-
+ entregables/camino_1/Informe_Camino_A.pdf          |  Bin 1852950 -> 2388274 bytes
+ entregables/camino_1/prompt_history_ai.md          |   96 +-
+ entregables/camino_1/requirements.txt              |    2 +
+ entregables/camino_1/spec.md                       |    4 +-
+ .../camino_1/teleop_joint_state_payload.json       |    4 +
+ .../docs/mocap/validation_contact_blender.json     |   10 +-
+ .../camino_2/informe_comparativo_industrial.pdf    |  Bin 1812188 -> 1952171 bytes
+ entregables/camino_2/retargeting_humanoide.blend   |  Bin 66741075 -> 66740875 bytes
+ .../camino_2/retargeting_humanoide_02.blend        |  Bin 66014462 -> 66014261 bytes
+ entregables/generales/Guia_de_Defensa.pdf          |  Bin 6578 -> 6616 bytes
+ .../generales/{README_PROYECTO.md => README.md}    |   35 +-
+ entregables/generales/avatar_mocap_expresivo.blend |  Bin 38984929 -> 38985544 bytes
+ entregables/generales/foto_personal_frente.jpeg    |  Bin 0 -> 737708 bytes
+ entregables/generales/foto_personal_referencia.png |  Bin 6645798 -> 4937641 bytes
+ entregables/generales/git_log.txt                  | 2156 ++++++++++++++++++++
+ entregables/generales/presentacion_defensa.pdf     |  Bin 1038640 -> 1059779 bytes
+ entregables/generales/presentacion_defensa.pptx    |  Bin 3936515 -> 4486333 bytes
+ entregables/manifest_entregables.json              |   81 +-
+ requirements.txt                                   |    2 +
+ scripts/reportes/build_mocap_reports.py            |  223 +-
+ scripts/reportes/build_presentation.py             |   25 +-
+ scripts/reportes/generate_charts.py                |   62 +-
+ scripts/reportes/package_entregables.py            |  177 +-
+ 39 files changed, 2789 insertions(+), 253 deletions(-)
+
+commit 836c5c5765452613a36003fffe88bca4af5e3c8c
+Author: Thiago Sossa <144091994+leonidas854@users.noreply.github.com>
+Date:   Mon Nov 30 17:32:04 2026 -0400
+
+    Prepara entrega para revision con referencias originales y archivo historico
+
+ .gitignore                                         |   10 +
+ Makefile                                           |   47 +-
+ README.md                                          |   16 +-
+ blender/activos/avatar_mocap_expresivo.blend       |  Bin 0 -> 38985434 bytes
+ blender/activos/avatar_mocap_expresivo.json        |   82 ++
+ blender/activos/avatar_mocap_fisica.blend          |  Bin 0 -> 42745784 bytes
+ blender/activos/avatar_mocap_fisica.physics.json   |   17 +
+ blender/activos/viajero_refinado_detalle.blend     |  Bin 0 -> 38975995 bytes
+ .../20261130_093443_728506695/jointstate.json      |   17 +
+ .../20261130_093443_728506695/landmarks.jsonl      |   59 +
+ .../datos/20261130_093443_728506695/metrics.json   |   16 +
+ .../20261130_093752_478353793/jointstate.json      |   13 +
+ .../20261130_093752_478353793/landmarks.jsonl      |   95 ++
+ .../datos/20261130_093752_478353793/metrics.json   |   16 +
+ .../20261130_093959_049916534/jointstate.json      |   13 +
+ .../20261130_093959_049916534/landmarks.jsonl      |  370 +++++
+ .../datos/20261130_093959_049916534/metrics.json   |   16 +
+ .../20261130_094305_998166402/jointstate.json      |   17 +
+ .../20261130_094305_998166402/landmarks.jsonl      |  156 +++
+ .../datos/20261130_094305_998166402/metrics.json   |   16 +
+ .../20261130_095853_036241557/jointstate.json      |   19 +
+ .../20261130_095853_036241557/landmarks.jsonl      |  812 +++++++++++
+ .../datos/20261130_095853_036241557/metrics.json   |   16 +
+ .../20261130_100854_238886848/jointstate.json      |   13 +
+ .../20261130_100854_238886848/landmarks.jsonl      |  730 ++++++++++
+ .../datos/20261130_100854_238886848/metrics.json   |   23 +
+ .../20261130_101650_099493471/jointstate.json      |   13 +
+ .../20261130_101650_099493471/landmarks.jsonl      |  760 ++++++++++
+ .../datos/20261130_101650_099493471/metrics.json   |   28 +
+ .../20261130_101826_824610341/jointstate.json      |   13 +
+ .../20261130_101826_824610341/landmarks.jsonl      |  767 +++++++++++
+ .../datos/20261130_101826_824610341/metrics.json   |   28 +
+ .../20261130_104531_882091801/jointstate.json      |   23 +
+ .../20261130_104531_882091801/landmarks.jsonl      |  453 ++++++
+ .../datos/20261130_104531_882091801/metrics.json   |   32 +
+ .../20261130_104732_449462734/jointstate.json      |   13 +
+ .../20261130_104732_449462734/landmarks.jsonl      |  432 ++++++
+ .../datos/20261130_104732_449462734/metrics.json   |   32 +
+ .../20261130_105040_614291422/jointstate.json      |   31 +
+ .../20261130_105040_614291422/landmarks.jsonl      |  434 ++++++
+ .../datos/20261130_105040_614291422/metrics.json   |   32 +
+ .../20261130_105220_847969691/jointstate.json      |   13 +
+ .../20261130_105220_847969691/landmarks.jsonl      |   40 +
+ .../datos/20261130_105220_847969691/metrics.json   |   33 +
+ .../20261130_105235_914946473/jointstate.json      |   13 +
+ .../20261130_105235_914946473/landmarks.jsonl      |  510 +++++++
+ .../datos/20261130_105235_914946473/metrics.json   |   33 +
+ .../20261130_105500_787376766/jointstate.json      |   23 +
+ .../20261130_105500_787376766/landmarks.jsonl      |  308 +++++
+ .../datos/20261130_105500_787376766/metrics.json   |   33 +
+ .../20261130_105832_516913667/jointstate.json      |   13 +
+ .../20261130_105832_516913667/landmarks.jsonl      |  842 +++++++++++
+ .../datos/20261130_105832_516913667/metrics.json   |   33 +
+ .../20261130_110250_320444339/jointstate.json      |   13 +
+ .../20261130_110250_320444339/landmarks.jsonl      |  697 ++++++++++
+ capturas/datos/joint_telemetry_ros.meta.json       |    2 +-
+ capturas/datos/joint_telemetry_ros_02.meta.json    |    2 +-
+ ...ura_quickmagic_01.fbx => captura_rokoko_01.fbx} |  Bin
+ ...ura_quickmagic_02.fbx => captura_rokoko_02.fbx} |  Bin
+ .../20261130_021643_233204673/camara.frames.jsonl  | 1027 --------------
+ .../20261130_022039_542957148/camara.frames.jsonl  |  888 ------------
+ capturas/videos/camara_personal.frames.jsonl       | 1229 -----------------
+ capturas/videos/camara_personal.mp4                |  Bin 9089296 -> 0 bytes
+ capturas/videos/captura_persona_01.mp4             |  Bin 1702848 -> 0 bytes
+ config/requirements-report.txt                     |    1 +
+ docs/mocap/FISICA_Y_MANOS.md                       |   51 +
+ docs/mocap/GUIA_USO.md                             |   14 +-
+ docs/mocap/charts/camino1_pipeline_metrics.png     |  Bin 121756 -> 121342 bytes
+ docs/mocap/charts/telemetry_comparison.png         |  Bin 389811 -> 391595 bytes
+ docs/mocap/charts/visual_evidence_strip.png        |  Bin 834377 -> 623283 bytes
+ docs/mocap/pdf/Guia_de_Defensa.pdf                 |  Bin 6586 -> 6578 bytes
+ docs/mocap/pdf/Informe_Camino_A.pdf                |  Bin 3618438 -> 1852950 bytes
+ docs/mocap/pdf/reporte_herramienta.pdf             |  Bin 2464872 -> 1812188 bytes
+ docs/mocap/validation_camino2_quickmagic.json      |   22 -
+ docs/mocap/validation_camino2_rokoko.json          |   36 +
+ docs/mocap/validation_contact_blender.json         |   12 +-
+ docs/mocap/validation_hands_physics.json           |  109 ++
+ docs/mocap/validation_live_review.json             |    2 +-
+ docs/mocap/validation_mediapipe.json               |    6 +-
+ docs/mocap/validation_recording_blender.json       |    2 +-
+ docs/mocap/validation_ros2_live.json               |   18 +-
+ docs/v1/validacion_exportaciones.json              |   20 +
+ docs/v1/validacion_viajero.json                    |    2 +-
+ docs/v2/validacion.json                            |    2 +-
+ docs/v3/MEJORAS.md                                 |   55 +
+ docs/v3/asset_qa.json                              | 1134 +++++++++++++++
+ docs/v3/cpu_steady.json                            |   37 +
+ docs/v3/gpu_steady.json                            |   37 +
+ docs/v3/performance_avatar.json                    |  700 ++++++++++
+ docs/v3/reference_manifest.json                    |   41 +
+ docs/v3/review/expression.png                      |  Bin 0 -> 610841 bytes
+ docs/v3/review/full.png                            |  Bin 0 -> 657166 bytes
+ docs/v3/review/neutral.png                         |  Bin 0 -> 605612 bytes
+ docs/v3/review/parts.png                           |  Bin 0 -> 1170483 bytes
+ docs/v3/review/profile.png                         |  Bin 0 -> 596117 bytes
+ docs/v3/review/wire.png                            |  Bin 0 -> 1048806 bytes
+ docs/v3/validation_expressive.log                  |    8 +
+ entregables/README_ENTREGABLES.md                  |   41 +-
+ entregables/camino_1/Informe_Camino_A.pdf          |  Bin 3618438 -> 1852950 bytes
+ entregables/camino_1/blender_consumer_modal.py     |   39 +-
+ entregables/camino_1/datos/camino1_blender_01.mp4  |  Bin 725646 -> 0 bytes
+ entregables/camino_1/datos/camino1_blender_02.mp4  |  Bin 627199 -> 0 bytes
+ .../camino_1/datos/camino1_landmarks_01.mp4        |  Bin 7774821 -> 0 bytes
+ .../camino_1/datos/camino1_landmarks_02.mp4        |  Bin 6951466 -> 0 bytes
+ entregables/camino_1/mocap/blender_adapter.py      |   85 +-
+ entregables/camino_1/mocap/capture.py              |   56 +
+ entregables/camino_1/mocap/core.py                 |   32 +-
+ entregables/camino_1/mocap/diagnostics.py          |   20 +
+ entregables/camino_1/mocap/face.py                 |   40 +
+ entregables/camino_1/mocap/face_retarget.py        |   39 +
+ entregables/camino_1/mocap/hand_retarget.py        |   72 +
+ entregables/camino_1/mocap/hands.py                |   83 ++
+ entregables/camino_1/mocap/inference.py            |   40 +
+ entregables/camino_1/mocap/live_physics.py         |  106 ++
+ entregables/camino_1/mocap/physics.py              |   71 +
+ entregables/camino_1/mocap_producer.py             |  117 +-
+ entregables/camino_1/models/face_landmarker.task   |  Bin 0 -> 3758596 bytes
+ entregables/camino_1/models/hand_landmarker.task   |  Bin 0 -> 7819105 bytes
+ entregables/camino_1/ros2_bridge.py                |   34 +-
+ .../camino_1/visualizacion/docs/mocap/GUIA_USO.md  |   14 +-
+ .../docs/mocap/validation_contact_blender.json     |   12 +-
+ .../docs/mocap/validation_live_review.json         |    2 +-
+ .../docs/mocap/validation_ros2_live.json           |   18 +-
+ .../visualizacion/scripts/mocap/start_live.py      |    5 +-
+ .../src/camino_1/blender_consumer_modal.py         |   39 +-
+ .../visualizacion/src/camino_1/ros2_bridge.py      |   34 +-
+ .../visualizacion/src/mocap/blender_adapter.py     |   85 +-
+ .../camino_1/visualizacion/src/mocap/capture.py    |   56 +
+ .../camino_1/visualizacion/src/mocap/core.py       |   32 +-
+ .../visualizacion/src/mocap/diagnostics.py         |   20 +
+ .../camino_1/visualizacion/src/mocap/face.py       |   40 +
+ .../visualizacion/src/mocap/face_retarget.py       |   39 +
+ .../visualizacion/src/mocap/hand_retarget.py       |   72 +
+ .../camino_1/visualizacion/src/mocap/hands.py      |   83 ++
+ .../camino_1/visualizacion/src/mocap/inference.py  |   40 +
+ .../visualizacion/src/mocap/live_physics.py        |  106 ++
+ .../camino_1/visualizacion/src/mocap/physics.py    |   71 +
+ ...ne_map_quickmagic.json => bone_map_rokoko.json} |    0
+ ...ic_01.fbx => animacion_capturada_rokoko_01.fbx} |  Bin
+ ...ic_02.fbx => animacion_capturada_rokoko_02.fbx} |  Bin
+ .../camino_2/datos/camino2_retargeting_01.mp4      |  Bin 679906 -> 0 bytes
+ .../camino_2/datos/camino2_retargeting_02.mp4      |  Bin 312804 -> 0 bytes
+ .../camino_2/informe_comparativo_industrial.pdf    |  Bin 2464872 -> 1812188 bytes
+ entregables/camino_2/joint_telemetry_ros.meta.json |    2 +-
+ .../camino_2/joint_telemetry_ros_02.meta.json      |    2 +-
+ entregables/camino_2/mocap/core.py                 |   32 +-
+ entregables/camino_2/mocap/face.py                 |   40 +
+ entregables/camino_2/mocap/hands.py                |   83 ++
+ entregables/camino_2/mocap/stability.py            |   38 +
+ entregables/generales/Guia_de_Defensa.pdf          |  Bin 6586 -> 6578 bytes
+ entregables/generales/MEJORAS.md                   |   55 +
+ entregables/generales/README_PROYECTO.md           |   16 +-
+ entregables/generales/avatar_mocap_expresivo.blend |  Bin 0 -> 38984929 bytes
+ entregables/generales/presentacion_defensa.pdf     |  Bin 1178629 -> 1038640 bytes
+ entregables/generales/presentacion_defensa.pptx    |  Bin 5567078 -> 3936515 bytes
+ .../generales/viajero_refinado_detalle.blend       |  Bin 0 -> 38975966 bytes
+ .../historico_viajero/mocap_previo/Camino_A.zip    |    3 -
+ .../historico_viajero/mocap_previo/Camino_B.zip    |    3 -
+ .../v2/Viajero_v2_Personaje_Rig_Renders.zip        |    3 -
+ entregables/manifest_entregables.json              |  302 ++--
+ media/renders/mocap/avatar_flexion.png             |  Bin 801302 -> 416750 bytes
+ media/renders/mocap/avatar_reposo.png              |  Bin 805878 -> 416750 bytes
+ media/renders/mocap/camino1_blender_01.mp4         |  Bin 725646 -> 0 bytes
+ media/renders/mocap/camino1_blender_02.mp4         |  Bin 627199 -> 0 bytes
+ media/renders/mocap/camino1_landmarks_01.mp4       |  Bin 7774821 -> 0 bytes
+ media/renders/mocap/camino1_landmarks_02.mp4       |  Bin 6951466 -> 0 bytes
+ media/renders/mocap/camino1_p1_f030.png            |  Bin 427081 -> 412560 bytes
+ media/renders/mocap/camino1_p1_f120.png            |  Bin 423821 -> 409755 bytes
+ media/renders/mocap/camino2_qm1_f001.png           |  Bin 532054 -> 408705 bytes
+ media/renders/mocap/camino2_qm1_f010.png           |  Bin 531101 -> 412261 bytes
+ media/renders/mocap/camino2_qm1_f040.png           |  Bin 534967 -> 412438 bytes
+ media/renders/mocap/camino2_qm1_f120.png           |  Bin 530887 -> 412675 bytes
+ media/renders/mocap/camino2_retargeting_01.mp4     |  Bin 679906 -> 0 bytes
+ media/renders/mocap/camino2_retargeting_02.mp4     |  Bin 312804 -> 0 bytes
+ media/renders/mocap/ensayo_sintetico_A.mp4         |  Bin 352398 -> 0 bytes
+ media/renders/mocap/ensayo_sintetico_B.mp4         |  Bin 343653 -> 0 bytes
+ models/hand_landmarker.task                        |  Bin 0 -> 7819105 bytes
+ privado_local/README.md                            |   13 +
+ .../avatar_expresivo_pre_refinamiento.blend        |  Bin 0 -> 42167619 bytes
+ .../camino_1/Informe_Camino_A.pdf                  |  Bin 0 -> 3618438 bytes
+ .../camino_1/avatar_mocap_persona_01.blend         |  Bin 0 -> 43000850 bytes
+ .../camino_1/avatar_mocap_persona_02.blend         |  Bin 0 -> 42971006 bytes
+ .../docs/mocap/charts/contact_after.png            |  Bin 0 -> 654329 bytes
+ .../docs/mocap/charts/contact_before.png           |  Bin 0 -> 656349 bytes
+ .../docs/mocap/charts/live_material.png            |  Bin 0 -> 294464 bytes
+ .../docs/mocap/charts/live_rendered.png            |  Bin 0 -> 296000 bytes
+ .../docs/mocap/charts/live_skeleton.png            |  Bin 0 -> 231928 bytes
+ .../docs/mocap/charts/rviz_preview.png             |  Bin 0 -> 48006 bytes
+ .../camino_2/informe_comparativo_industrial.pdf    |  Bin 0 -> 2464872 bytes
+ .../camino_2/retargeting_humanoide.blend           |  Bin 0 -> 66741075 bytes
+ .../camino_2/retargeting_humanoide_02.blend        |  Bin 0 -> 66014462 bytes
+ .../generales/Guia_de_Defensa.pdf                  |  Bin 0 -> 6586 bytes
+ .../generales/avatar_humanoide.blend               |  Bin 0 -> 63049425 bytes
+ .../generales/avatar_humanoide_ligero.blend        |  Bin 0 -> 42728192 bytes
+ .../generales/estructura_defensa_oral.pdf          |  Bin 0 -> 281303 bytes
+ .../generales/foto_personal_perfil.jpeg            |  Bin 0 -> 652300 bytes
+ .../generales/foto_personal_referencia.png         |  Bin 0 -> 6645798 bytes
+ .../generales/presentacion_defensa.pdf             |  Bin 0 -> 1178629 bytes
+ .../generales/presentacion_defensa.pptx            |  Bin 0 -> 5567078 bytes
+ .../generales/referencia_entregables.pdf           |  Bin 0 -> 261817 bytes
+ .../rubrica_evaluacion_mocap_retargeting.pdf       |  Bin 0 -> 330076 bytes
+ .../generales/video_demostrativo_mocap.mp4         |  Bin 0 -> 3599032 bytes
+ ...ecnico_Proyecto_Blender_Robotica_y_Viajero.docx |  Bin 0 -> 31576892 bytes
+ ...Tecnico_Proyecto_Blender_Robotica_y_Viajero.pdf |  Bin 0 -> 2781311 bytes
+ ...anual_Tecnico_Blender_Viajero_Thiago_Sossa.docx |  Bin 23339895 -> 26094290 bytes
+ ...Manual_Tecnico_Blender_Viajero_Thiago_Sossa.pdf |  Bin 0 -> 3596461 bytes
+ .../v1/Viajero_Entre_Epocas_Dossier.pdf            |  Bin 0 -> 28947904 bytes
+ .../v2/Viajero_v2_Informe_y_Evidencias.pdf         |  Bin 21629495 -> 27349469 bytes
+ scripts/mocap/build_reference_avatar.py            |   27 +
+ scripts/mocap/download_hand_model.py               |   30 +
+ scripts/mocap/finish_reference_avatar.py           |   94 ++
+ scripts/mocap/prepare_live_physics.py              |  184 +++
+ scripts/mocap/prepare_realtime_avatar.py           |  203 +++
+ scripts/mocap/prepare_sculpt_detail.py             |   17 +
+ scripts/mocap/reconstruct_reference_face.py        |  168 +++
+ scripts/mocap/reference_data/LICENSE.mediapipe     |  218 +++
+ scripts/mocap/reference_data/README.md             |    7 +
+ scripts/mocap/reference_data/concept_face.json     |    1 +
+ scripts/mocap/reference_data/qa_final_seating.json |   44 +
+ .../mocap/reference_data/qa_initial_layers.json    | 1455 ++++++++++++++++++++
+ scripts/mocap/refine_concept_avatar.py             |  155 +++
+ scripts/mocap/refine_live_layers.py                |  100 ++
+ scripts/mocap/render_private_safe_evidence.py      |   17 +
+ scripts/mocap/sanitize_delivery_blend.py           |   51 +
+ scripts/mocap/start_live.py                        |    5 +-
+ scripts/mocap/test_expressive_blender.py           |   61 +
+ scripts/mocap/test_finger_retarget_blender.py      |   49 +
+ ...arget_quickmagic.py => test_retarget_rokoko.py} |    8 +-
+ scripts/mocap/test_upper_body_blender.py           |  148 ++
+ scripts/mocap/validate_live_physics.py             |  102 ++
+ scripts/reportes/build_demo_video.py               |   16 +-
+ scripts/reportes/build_mocap_reports.py            |  181 +--
+ scripts/reportes/build_presentation.py             |   42 +-
+ scripts/reportes/generate_charts.py                |   24 +-
+ .../generate_complete_manual_thiago_sossa.py       |    2 +
+ scripts/reportes/generate_project_word_report.py   |    2 +
+ scripts/reportes/package_entregables.py            |   92 +-
+ scripts/reportes/render_mocap_pdfs.py              |    7 +-
+ scripts/ros2/test_pipeline.py                      |    5 +
+ scripts/sistema/install_blender_robotics.sh        |   39 +-
+ scripts/viajero_v1/validate_exports_viajero.py     |    5 +-
+ src/camino_1/blender_consumer_modal.py             |   39 +-
+ src/camino_1/mocap_producer.py                     |  117 +-
+ src/camino_1/ros2_bridge.py                        |   34 +-
+ src/mocap/blender_adapter.py                       |   85 +-
+ ...ne_map_quickmagic.json => bone_map_rokoko.json} |    0
+ src/mocap/capture.py                               |   56 +
+ src/mocap/core.py                                  |   32 +-
+ src/mocap/diagnostics.py                           |   20 +
+ src/mocap/face.py                                  |   40 +
+ src/mocap/face_retarget.py                         |   39 +
+ src/mocap/fbx_provenance.py                        |   15 +
+ src/mocap/hand_retarget.py                         |   72 +
+ src/mocap/hands.py                                 |   83 ++
+ src/mocap/inference.py                             |   40 +
+ src/mocap/live_physics.py                          |  106 ++
+ src/mocap/physics.py                               |   71 +
+ tests/test_mocap_contact.py                        |   35 +
+ tests/test_mocap_face.py                           |   40 +
+ tests/test_mocap_hands.py                          |   70 +
+ tests/test_mocap_live.py                           |  196 +++
+ 261 files changed, 17031 insertions(+), 3694 deletions(-)
+
+commit 0176e18f3086633f8b5208e3b1195cce9538c076
+Author: leonidas854 <tsosachugar@gmail.com>
+Date:   Mon Nov 30 07:59:06 2026 -0400
+
+    feat(holis):holas_v11
+
+ Makefile                                           |    9 +-
+ README.md                                          |    2 +-
+ capturas/videos/captura_persona_02.mp4             |  Bin 1534227 -> 0 bytes
+ capturas/videos/webcam_vivo_02.frames.jsonl        | 1174 --------------
+ capturas/videos/webcam_vivo_02.mp4                 |  Bin 12055214 -> 0 bytes
+ capturas/videos/webcam_vivo_03.frames.jsonl        | 1605 --------------------
+ capturas/videos/webcam_vivo_03.mp4                 |  Bin 16056609 -> 0 bytes
+ config/ros2/viajero_brazos.urdf                    |   33 +-
+ docs/especificacion/prompt_log.md                  |    7 +
+ docs/especificacion/spec.md                        |   10 +
+ docs/mocap/CONTACTO_Y_ESTABILIDAD.md               |   40 +
+ docs/mocap/GUIA_USO.md                             |   20 +-
+ docs/mocap/charts/contact_after.png                |  Bin 0 -> 654329 bytes
+ docs/mocap/charts/contact_before.png               |  Bin 0 -> 656349 bytes
+ docs/mocap/validation_contact_blender.json         |   23 +
+ docs/mocap/validation_contact_replay.json          |   15 +
+ docs/mocap/validation_contact_ros_mapping.json     |   11 +
+ docs/mocap/validation_modal_lite.json              |   10 +-
+ docs/mocap/validation_ros2_live.json               |   18 +-
+ entregables/camino_1/blender_consumer_modal.py     |   21 +-
+ entregables/camino_1/mocap/blender_adapter.py      |  160 +-
+ entregables/camino_1/mocap/core.py                 |   28 +-
+ entregables/camino_1/mocap/diagnostics.py          |   22 +
+ entregables/camino_1/mocap/joint_limits.json       |   38 +-
+ entregables/camino_1/mocap/stability.py            |   38 +
+ entregables/camino_1/mocap/synthetic.py            |   15 +
+ entregables/camino_1/mocap_producer.py             |   11 +-
+ entregables/camino_1/prompt_history_ai.md          |    7 +
+ entregables/camino_1/ros2_bridge.py                |   23 +-
+ entregables/camino_1/spec.md                       |   10 +
+ .../visualizacion/config/ros2/viajero_brazos.urdf  |   33 +-
+ .../docs/mocap/CONTACTO_Y_ESTABILIDAD.md           |   40 +
+ .../camino_1/visualizacion/docs/mocap/GUIA_USO.md  |   20 +-
+ .../docs/mocap/charts/contact_after.png            |  Bin 0 -> 654329 bytes
+ .../docs/mocap/charts/contact_before.png           |  Bin 0 -> 656349 bytes
+ .../docs/mocap/validation_contact_blender.json     |   23 +
+ .../docs/mocap/validation_contact_replay.json      |   15 +
+ .../docs/mocap/validation_contact_ros_mapping.json |   11 +
+ .../docs/mocap/validation_ros2_live.json           |   18 +-
+ .../visualizacion/scripts/ros2/check_topics.py     |    6 +-
+ .../src/camino_1/blender_consumer_modal.py         |   21 +-
+ .../visualizacion/src/camino_1/ros2_bridge.py      |   23 +-
+ .../visualizacion/src/mocap/blender_adapter.py     |  160 +-
+ .../camino_1/visualizacion/src/mocap/core.py       |   28 +-
+ .../visualizacion/src/mocap/diagnostics.py         |   22 +
+ .../visualizacion/src/mocap/joint_limits.json      |   38 +-
+ .../camino_1/visualizacion/src/mocap/stability.py  |   38 +
+ entregables/camino_2/mocap/core.py                 |   28 +-
+ entregables/generales/README_PROYECTO.md           |    2 +-
+ entregables/manifest_entregables.json              |  130 +-
+ scripts/mocap/review_contact_motion.py             |   37 +
+ scripts/mocap/test_contact_blender.py              |   44 +
+ scripts/mocap/test_modal_live.py                   |    5 +-
+ scripts/reportes/package_entregables.py            |    7 +-
+ scripts/ros2/check_topics.py                       |    6 +-
+ scripts/ros2/test_pipeline.py                      |    4 +-
+ src/camino_1/blender_consumer_modal.py             |   21 +-
+ src/camino_1/mocap_producer.py                     |   11 +-
+ src/camino_1/ros2_bridge.py                        |   23 +-
+ src/mocap/blender_adapter.py                       |  160 +-
+ src/mocap/core.py                                  |   28 +-
+ src/mocap/diagnostics.py                           |   22 +
+ src/mocap/joint_limits.json                        |   38 +-
+ src/mocap/stability.py                             |   38 +
+ src/mocap/synthetic.py                             |   15 +
+ tests/test_mocap.py                                |    2 +-
+ tests/test_mocap_contact.py                        |   23 +-
+ tests/test_mocap_live.py                           |    2 +-
+ 68 files changed, 1487 insertions(+), 3005 deletions(-)
+
+commit eccbfefd7cdffdcd29dfc90e182149d37e327143
+Author: leonidas854 <tsosachugar@gmail.com>
+Date:   Mon Nov 30 02:28:36 2026 -0400
+
+    feat(holis):holas_v10
+
+ Makefile                                           |   29 +-
+ README.md                                          |    7 +-
+ .../datos/20261130_021643_233204673/REVISION.md    |   28 +
+ .../20261130_021643_233204673/jointstate.json      |   13 +
+ .../20261130_021643_233204673/landmarks.jsonl      | 1027 +++++++++++++
+ .../datos/20261130_021643_233204673/metrics.json   |   16 +
+ .../datos/20261130_021643_233204673/revision.json  |  137 ++
+ .../20261130_022039_542957148/jointstate.json      |   13 +
+ .../20261130_022039_542957148/landmarks.jsonl      |  888 +++++++++++
+ .../datos/20261130_022039_542957148/metrics.json   |   16 +
+ capturas/datos/captura_personal.jsonl              | 1229 +++++++++++++++
+ capturas/datos/joint_states_bridge.jsonl           |  883 +++++++++++
+ capturas/datos/jointstate_personal.json            |   13 +
+ capturas/datos/js_vivo_02.json                     |   13 +
+ capturas/datos/js_vivo_03.json                     |   19 +
+ capturas/datos/rep_vivo_02.jsonv                   |   11 +
+ capturas/datos/rep_vivo_03.jsonv                   |   11 +
+ capturas/datos/sesion_personal.metrics.json        |   11 +
+ capturas/datos/webcam_vivo_02.jsonl                | 1174 ++++++++++++++
+ capturas/datos/webcam_vivo_03.jsonl                | 1605 ++++++++++++++++++++
+ .../20261130_021643_233204673/camara.frames.jsonl  | 1027 +++++++++++++
+ .../videos/20261130_021643_233204673/camara.mp4    |  Bin 0 -> 21629495 bytes
+ .../20261130_022039_542957148/camara.frames.jsonl  |  888 +++++++++++
+ .../videos/20261130_022039_542957148/camara.mp4    |  Bin 0 -> 23339895 bytes
+ capturas/videos/camara_personal.frames.jsonl       | 1229 +++++++++++++++
+ capturas/videos/camara_personal.mp4                |  Bin 0 -> 9089296 bytes
+ capturas/videos/webcam_vivo_02.frames.jsonl        | 1174 ++++++++++++++
+ capturas/videos/webcam_vivo_02.mp4                 |  Bin 0 -> 12055214 bytes
+ capturas/videos/webcam_vivo_03.frames.jsonl        | 1605 ++++++++++++++++++++
+ capturas/videos/webcam_vivo_03.mp4                 |  Bin 0 -> 16056609 bytes
+ config/ros2/viajero.rviz                           |   48 +
+ config/ros2/viajero_brazos.urdf                    |  177 +++
+ docs/mocap/GUIA_USO.md                             |  140 +-
+ docs/mocap/charts/live_material.png                |  Bin 0 -> 294464 bytes
+ docs/mocap/charts/live_rendered.png                |  Bin 0 -> 296000 bytes
+ docs/mocap/charts/live_skeleton.png                |  Bin 0 -> 231928 bytes
+ docs/mocap/charts/rviz_preview.png                 |  Bin 0 -> 48006 bytes
+ docs/mocap/validation_live_review.json             |   83 +
+ docs/mocap/validation_modal_lite.json              |   12 +-
+ docs/mocap/validation_ros2_live.json               |   26 +
+ entregables/camino_1/blender_consumer_modal.py     |  111 +-
+ entregables/camino_1/mocap/diagnostics.py          |   37 +
+ entregables/camino_1/mocap/joint_limits.json       |    2 +-
+ entregables/camino_1/mocap_producer.py             |   75 +-
+ entregables/camino_1/ros2_bridge.py                |   33 +-
+ entregables/camino_1/visualizacion/README.md       |   10 +
+ .../visualizacion/config/ros2/viajero.rviz         |   48 +
+ .../visualizacion/config/ros2/viajero_brazos.urdf  |  177 +++
+ .../camino_1/visualizacion/docs/mocap/GUIA_USO.md  |  104 ++
+ .../docs/mocap/charts/live_material.png            |  Bin 0 -> 294464 bytes
+ .../docs/mocap/charts/live_rendered.png            |  Bin 0 -> 296000 bytes
+ .../docs/mocap/charts/live_skeleton.png            |  Bin 0 -> 231928 bytes
+ .../docs/mocap/charts/rviz_preview.png             |  Bin 0 -> 48006 bytes
+ .../docs/mocap/validation_live_review.json         |   83 +
+ .../docs/mocap/validation_ros2_live.json           |   26 +
+ .../visualizacion/scripts/mocap/start_live.py      |   20 +
+ .../visualizacion/scripts/ros2/check_topics.py     |   54 +
+ .../visualizacion/scripts/ros2/view.launch.py      |   28 +
+ .../visualizacion/scripts/sistema/run_ros2.sh      |   17 +
+ .../src/camino_1/blender_consumer_modal.py         |  217 +++
+ .../visualizacion/src/camino_1/ros2_bridge.py      |   75 +
+ .../camino_1/visualizacion/src/mocap/__init__.py   |    1 +
+ .../visualizacion/src/mocap/blender_adapter.py     |   49 +
+ .../camino_1/visualizacion/src/mocap/core.py       |  224 +++
+ .../visualizacion/src/mocap/diagnostics.py         |   37 +
+ .../visualizacion/src/mocap/joint_limits.json      |   11 +
+ entregables/generales/README_PROYECTO.md           |    7 +-
+ entregables/manifest_entregables.json              |  132 +-
+ scripts/mocap/start_live.py                        |   20 +
+ scripts/mocap/test_live_view.py                    |   25 +
+ scripts/mocap/test_modal_headless.py               |    4 +
+ scripts/mocap/test_modal_live.py                   |   20 +-
+ scripts/reportes/package_entregables.py            |   28 +-
+ scripts/ros2/check_topics.py                       |   54 +
+ scripts/ros2/test_pipeline.py                      |   44 +
+ scripts/ros2/view.launch.py                        |   28 +
+ scripts/sistema/run_blender.sh                     |    2 +-
+ scripts/sistema/run_ros2.sh                        |   17 +
+ src/camino_1/blender_consumer_modal.py             |  111 +-
+ src/camino_1/mocap_producer.py                     |   75 +-
+ src/camino_1/ros2_bridge.py                        |   33 +-
+ src/mocap/diagnostics.py                           |   37 +
+ src/mocap/joint_limits.json                        |    2 +-
+ tests/test_mocap_contact.py                        |   63 +
+ tests/test_mocap_live.py                           |   92 ++
+ tests/test_mocap_urdf.py                           |   33 +
+ 86 files changed, 15635 insertions(+), 183 deletions(-)
+
+commit 5deedcc4f651022c11aa6bf11a6623985ab3cb2c
+Author: leonidas854 <tsosachugar@gmail.com>
+Date:   Mon Nov 30 01:30:06 2026 -0400
+
+    feat(entregables): actualizar informes comparativos, presentación 7 min, video demo y paquete 14/14
+
+ Makefile                                           |  10 +-
+ README.md                                          |  19 +-
+ docs/mocap/charts/camino1_pipeline_metrics.png     | Bin 0 -> 121756 bytes
+ docs/mocap/charts/telemetry_comparison.png         | Bin 0 -> 389811 bytes
+ docs/mocap/charts/visual_evidence_strip.png        | Bin 0 -> 834377 bytes
+ docs/mocap/pdf/Guia_de_Defensa.pdf                 | Bin 67317 -> 6586 bytes
+ docs/mocap/pdf/Informe_Camino_A.pdf                | Bin 1644409 -> 3618438 bytes
+ docs/mocap/pdf/reporte_herramienta.pdf             | Bin 88624 -> 2464872 bytes
+ entregables/README_ENTREGABLES.md                  |  14 +-
+ entregables/camino_1/Informe_Camino_A.pdf          | Bin 1644409 -> 3618438 bytes
+ entregables/camino_1/avatar_mocap_persona_01.blend | Bin 0 -> 43000850 bytes
+ entregables/camino_1/avatar_mocap_persona_02.blend | Bin 0 -> 42971006 bytes
+ entregables/camino_1/datos/camino1_blender_01.mp4  | Bin 0 -> 725646 bytes
+ entregables/camino_1/datos/camino1_blender_02.mp4  | Bin 0 -> 627199 bytes
+ .../camino_1/datos/camino1_landmarks_01.mp4        | Bin 0 -> 7774821 bytes
+ .../camino_1/datos/camino1_landmarks_02.mp4        | Bin 0 -> 6951466 bytes
+ .../camino_1/datos/camino1_persona_01.jsonl        | 254 ++++++++
+ .../camino_1/datos/camino1_persona_02.jsonl        | 229 ++++++++
+ .../datos/camino1_ros2_joint_states_01.jsonl       | 254 ++++++++
+ .../datos/camino1_ros2_joint_states_02.jsonl       | 229 ++++++++
+ entregables/camino_1/datos/ensayo_sintetico_A.mp4  | Bin 352398 -> 0 bytes
+ .../camino_1/datos/joint_telemetry_camino1.csv     | 254 ++++++++
+ .../camino_1/datos/joint_telemetry_camino1_02.csv  | 229 ++++++++
+ .../camino_1/datos/synthetic_landmarks.jsonl       | 180 ------
+ entregables/camino_1/mocap_producer.py             |  70 ++-
+ entregables/camino_1/prompt_history_ai.md          |   7 +
+ entregables/camino_1/spec.md                       |   8 +
+ .../camino_1/teleop_joint_state_payload.json       |  16 +-
+ entregables/camino_2/bone_map_quickmagic.json      |  53 ++
+ .../camino_2/datos/camino2_retargeting_01.mp4      | Bin 0 -> 679906 bytes
+ .../camino_2/datos/camino2_retargeting_02.mp4      | Bin 0 -> 312804 bytes
+ .../camino_2/informe_comparativo_industrial.pdf    | Bin 88624 -> 2464872 bytes
+ entregables/camino_2/joint_telemetry_ros.csv       | 437 ++++++++------
+ entregables/camino_2/joint_telemetry_ros.meta.json |  10 +-
+ entregables/camino_2/joint_telemetry_ros_02.csv    | 138 +++++
+ .../camino_2/joint_telemetry_ros_02.meta.json      |  10 +
+ entregables/camino_2/retarget_industrial.py        |  66 ++-
+ entregables/camino_2/retargeting_humanoide.blend   | Bin 63453679 -> 66741075 bytes
+ .../camino_2/retargeting_humanoide_02.blend        | Bin 0 -> 66014462 bytes
+ entregables/generales/Guia_de_Defensa.pdf          | Bin 67317 -> 6586 bytes
+ entregables/generales/README_PROYECTO.md           |  19 +-
+ entregables/generales/presentacion_defensa.pdf     | Bin 0 -> 1178629 bytes
+ entregables/generales/presentacion_defensa.pptx    | Bin 0 -> 5567078 bytes
+ entregables/generales/video_demostrativo_mocap.mp4 | Bin 0 -> 3599032 bytes
+ entregables/manifest_entregables.json              | 173 ++++--
+ scripts/reportes/build_demo_video.py               | 258 ++++++++
+ scripts/reportes/build_mocap_reports.py            | 647 ++++++++++++++-------
+ scripts/reportes/build_presentation.py             | 360 ++++++++++++
+ scripts/reportes/generate_charts.py                | 196 +++++++
+ scripts/reportes/package_entregables.py            |  43 +-
+ 50 files changed, 3498 insertions(+), 685 deletions(-)
+
+commit 8c75d399a6edfe5e1abf4714cb60e3d64c434ef8
+Author: leonidas854 <tsosachugar@gmail.com>
+Date:   Mon Nov 30 01:07:48 2026 -0400
+
+    feat(camino2): completar retargeting QuickMagic FBX T-Pose/A-Pose y telemetría ROS2
+
+ Makefile                                        |   7 +-
+ blender/activos/avatar_retargeting.blend        | Bin 63453679 -> 66741075 bytes
+ blender/activos/avatar_retargeting_02.blend     | Bin 0 -> 66014462 bytes
+ capturas/datos/joint_telemetry_ros.csv          | 437 ++++++++++++++----------
+ capturas/datos/joint_telemetry_ros.meta.json    |  10 +-
+ capturas/datos/joint_telemetry_ros_02.csv       | 138 ++++++++
+ capturas/datos/joint_telemetry_ros_02.meta.json |  10 +
+ docs/especificacion/prompt_log.md               |   1 +
+ docs/especificacion/spec.md                     |   4 +
+ docs/mocap/validation_camino2_quickmagic.json   |  22 ++
+ media/renders/mocap/camino2_qm1_f001.png        | Bin 0 -> 532054 bytes
+ media/renders/mocap/camino2_qm1_f010.png        | Bin 0 -> 531101 bytes
+ media/renders/mocap/camino2_qm1_f040.png        | Bin 0 -> 534967 bytes
+ media/renders/mocap/camino2_qm1_f120.png        | Bin 0 -> 530887 bytes
+ media/renders/mocap/camino2_qm2_f001.png        | Bin 0 -> 532057 bytes
+ media/renders/mocap/camino2_qm2_f040.png        | Bin 0 -> 536367 bytes
+ media/renders/mocap/camino2_retargeting_01.mp4  | Bin 0 -> 679906 bytes
+ media/renders/mocap/camino2_retargeting_02.mp4  | Bin 0 -> 312804 bytes
+ scripts/mocap/test_retarget_quickmagic.py       |  77 +++++
+ src/camino_2/retarget_industrial.py             |  66 +++-
+ src/mocap/bone_map_quickmagic.json              |  53 +++
+ 21 files changed, 626 insertions(+), 199 deletions(-)
+
+commit bb86037a9f167bf2970b426982ad95af4818873c
+Author: leonidas854 <tsosachugar@gmail.com>
+Date:   Mon Nov 30 01:02:38 2026 -0400
+
+    feat(camino1): completar captura MediaPipe + One Euro + UDP + Blender + ROS2 con videos reales
+
+ blender/activos/avatar_mocap_persona_01.blend      | Bin 0 -> 43000850 bytes
+ .../activos/avatar_mocap_persona_01.capture.json   |  12 +
+ blender/activos/avatar_mocap_persona_02.blend      | Bin 0 -> 42971006 bytes
+ .../activos/avatar_mocap_persona_02.capture.json   |  12 +
+ capturas/datos/camino1_persona_01.jsonl            | 254 +++++++++++++++++++++
+ capturas/datos/camino1_persona_01_jointstate.json  |  27 +++
+ capturas/datos/camino1_persona_02.jsonl            | 229 +++++++++++++++++++
+ capturas/datos/camino1_persona_02_jointstate.json  |  27 +++
+ capturas/datos/camino1_ros2_joint_states_01.jsonl  | 254 +++++++++++++++++++++
+ capturas/datos/camino1_ros2_joint_states_02.jsonl  | 229 +++++++++++++++++++
+ capturas/datos/joint_telemetry_camino1.csv         | 254 +++++++++++++++++++++
+ capturas/datos/joint_telemetry_camino1.meta.json   |  10 +
+ capturas/datos/joint_telemetry_camino1_02.csv      | 229 +++++++++++++++++++
+ .../datos/joint_telemetry_camino1_02.meta.json     |  10 +
+ docs/especificacion/prompt_log.md                  |   6 +
+ docs/especificacion/spec.md                        |   4 +
+ docs/mocap/camino1_persona_01_metrics.json         |  11 +
+ docs/mocap/camino1_persona_02_metrics.json         |  11 +
+ docs/mocap/validation_modal_lite.json              |  12 +-
+ media/renders/mocap/camino1_blender_01.mp4         | Bin 0 -> 725646 bytes
+ media/renders/mocap/camino1_blender_02.mp4         | Bin 0 -> 627199 bytes
+ media/renders/mocap/camino1_landmarks_01.mp4       | Bin 0 -> 7774821 bytes
+ media/renders/mocap/camino1_landmarks_02.mp4       | Bin 0 -> 6951466 bytes
+ media/renders/mocap/camino1_p1_f030.png            | Bin 0 -> 427081 bytes
+ media/renders/mocap/camino1_p1_f120.png            | Bin 0 -> 423821 bytes
+ media/renders/mocap/camino1_p2_f030.png            | Bin 0 -> 432208 bytes
+ media/renders/mocap/camino1_p2_f120.png            | Bin 0 -> 428001 bytes
+ scripts/mocap/render_mocap_video.py                | 133 +++++++++++
+ src/camino_1/mocap_producer.py                     |  70 +++++-
+ 29 files changed, 1785 insertions(+), 9 deletions(-)
+
+commit fa4f045b7a61050079d09affd52e2a1516642271
+Author: leonidas854 <tsosachugar@gmail.com>
+Date:   Mon Nov 30 00:54:54 2026 -0400
+
+    refactor: ordenar proyecto en carpetas, configurar Makefile y estructurar entregables
+
+ .agents/skills/blender-robotics/SKILL.md           |    30 +-
+ .agents/skills/viajero-materiales/SKILL.md         |    10 +-
+ .agents/skills/viajero-modelado/SKILL.md           |    26 +-
+ .agents/skills/viajero-rig/SKILL.md                |     4 +-
+ .gitattributes                                     |     4 +-
+ .gitignore                                         |     3 +
+ Makefile                                           |   149 +
+ README.md                                          |   103 +-
+ .../activos/avatar_mocap.blend                     |   Bin 63049407 -> 63049425 bytes
+ .../activos/avatar_mocap_ligero.blend              |   Bin 42729015 -> 42728192 bytes
+ .../avatar_retargeting.blend}                      |   Bin 63452410 -> 63453679 bytes
+ .../{mocap => activos}/prueba_A_sintetica.blend    |   Bin 63134470 -> 63133642 bytes
+ .../viajero_v1_final.blend}                        |   Bin
+ .../viajero_v2_esculpido.blend}                    |     0
+ blender/{ => etapas_v1}/01_referencias.blend       |   Bin
+ blender/{ => etapas_v1}/02_blockout.blend          |   Bin
+ blender/{ => etapas_v1}/03_cuerpo_base.blend       |   Bin
+ blender/{ => etapas_v1}/04_cabeza_rostro.blend     |   Bin
+ blender/{ => etapas_v1}/05_cabello.blend           |   Bin
+ blender/{ => etapas_v1}/06_ropa_base.blend         |   Bin
+ blender/{ => etapas_v1}/07_ropa_detallada.blend    |   Bin
+ blender/{ => etapas_v1}/08_accesorios.blend        |   Bin
+ blender/{ => etapas_v1}/09_materiales.blend        |   Bin
+ blender/{ => etapas_v1}/10_rigging.blend           |   Bin
+ blender/{v2 => etapas_v2}/antes_relajacion.blend   |     0
+ blender/{v2 => etapas_v2}/sesion_antes_de_v2.blend |   Bin
+ .../historico}/human/leonidas_human_180.blend      |   Bin
+ .../historico}/robot_archive/robot_character.blend |   Bin
+ .../robot_archive/robot_final_phase5.blend         |   Bin
+ .../robot_archive/robot_v1_blockout.blend          |   Bin
+ .../robot_archive/robot_v2_refined.blend           |   Bin
+ .../robot_archive/robot_v3_details.blend           |   Bin
+ .../materiales/viajero_materiales.blend            |   Bin
+ blender/mocap/robot_humanoide_mocap.blend          |   Bin 63049407 -> 0 bytes
+ .../20261020_065532/04_cabeza_rostro.blend         |   Bin 32488761 -> 0 bytes
+ blender/respaldo/20261020_065532/05_cabello.blend  |   Bin 32533421 -> 0 bytes
+ .../respaldo/20261020_065532/06_ropa_base.blend    |   Bin 32611659 -> 0 bytes
+ .../20261020_065532/07_ropa_detallada.blend        |   Bin 32846153 -> 0 bytes
+ .../respaldo/20261020_065532/08_accesorios.blend   |   Bin 32984960 -> 0 bytes
+ .../respaldo/20261020_065532/09_materiales.blend   |   Bin 38141369 -> 0 bytes
+ blender/respaldo/20261020_065532/10_rigging.blend  |   Bin 40222303 -> 0 bytes
+ .../respaldo/20261020_065532/personaje_final.blend |   Bin 40239848 -> 0 bytes
+ .../20261020_065740/04_cabeza_rostro.blend         |   Bin 32481251 -> 0 bytes
+ blender/respaldo/20261020_065740/05_cabello.blend  |   Bin 32535600 -> 0 bytes
+ .../respaldo/20261020_065740/06_ropa_base.blend    |   Bin 32616095 -> 0 bytes
+ .../20261020_065740/07_ropa_detallada.blend        |   Bin 32859022 -> 0 bytes
+ .../respaldo/20261020_065740/08_accesorios.blend   |   Bin 33022501 -> 0 bytes
+ .../respaldo/20261020_065740/09_materiales.blend   |   Bin 38402387 -> 0 bytes
+ blender/respaldo/20261020_065740/10_rigging.blend  |   Bin 40405279 -> 0 bytes
+ .../respaldo/20261020_065740/personaje_final.blend |   Bin 40344312 -> 0 bytes
+ .../20261020_070154/04_cabeza_rostro.blend         |   Bin 32488780 -> 0 bytes
+ blender/respaldo/20261020_070154/05_cabello.blend  |   Bin 32543038 -> 0 bytes
+ .../respaldo/20261020_070154/06_ropa_base.blend    |   Bin 32623704 -> 0 bytes
+ .../20261020_070154/07_ropa_detallada.blend        |   Bin 32855781 -> 0 bytes
+ .../respaldo/20261020_070154/08_accesorios.blend   |   Bin 33013384 -> 0 bytes
+ .../respaldo/20261020_070154/09_materiales.blend   |   Bin 38393848 -> 0 bytes
+ blender/respaldo/20261020_070154/10_rigging.blend  |   Bin 40383339 -> 0 bytes
+ .../respaldo/20261020_070154/personaje_final.blend |   Bin 40323425 -> 0 bytes
+ .../20261020_070647/04_cabeza_rostro.blend         |   Bin 32490235 -> 0 bytes
+ blender/respaldo/20261020_070647/05_cabello.blend  |   Bin 32543885 -> 0 bytes
+ .../respaldo/20261020_070647/06_ropa_base.blend    |   Bin 32621027 -> 0 bytes
+ .../20261020_070647/07_ropa_detallada.blend        |   Bin 32865628 -> 0 bytes
+ .../respaldo/20261020_070647/08_accesorios.blend   |   Bin 33032425 -> 0 bytes
+ .../respaldo/20261020_070647/09_materiales.blend   |   Bin 38411511 -> 0 bytes
+ blender/respaldo/20261020_070647/10_rigging.blend  |   Bin 40414468 -> 0 bytes
+ .../respaldo/20261020_070647/personaje_final.blend |   Bin 40374691 -> 0 bytes
+ capturas/README.md                                 |    12 +
+ .../bvh}/source_SYNTHETIC_NOT_FREEMOCAP.bvh        |     0
+ .../datos/joint_telemetry_A_synthetic.csv          |     0
+ .../datos/joint_telemetry_A_synthetic.meta.json    |     0
+ .../datos/joint_telemetry_ros.csv                  |     0
+ .../datos/joint_telemetry_ros.meta.json            |     0
+ .../datos/ros2_joint_states_sample.json            |     0
+ .../datos/synthetic_landmarks.jsonl                |     0
+ capturas/fbx/captura_quickmagic_01.fbx             |   Bin 0 -> 4044528 bytes
+ capturas/fbx/captura_quickmagic_02.fbx             |   Bin 0 -> 3498432 bytes
+ capturas/videos/captura_persona_01.mp4             |   Bin 0 -> 1702848 bytes
+ capturas/videos/captura_persona_02.mp4             |   Bin 0 -> 1534227 bytes
+ .../Camino_A => config}/requirements-mocap.txt     |     0
+ .../requirements-report.txt                        |     0
+ .../mocap => config}/requirements-tested-linux.txt |     0
+ ...ecnico_Proyecto_Blender_Robotica_y_Viajero.docx |   Bin 29523164 -> 0 bytes
+ ...Tecnico_Proyecto_Blender_Robotica_y_Viajero.pdf |   Bin 2588557 -> 0 bytes
+ ...anual_Tecnico_Blender_Viajero_Thiago_Sossa.docx |   Bin 26094290 -> 0 bytes
+ ...3_Captura_de_Movimiento_y_Gemelos_Digitales.pdf |   Bin
+ ...ractica_captura_movimiento_retargeting_ros2.pdf |   Bin
+ docs/consigna/entregables.pdf                      |   Bin 0 -> 261817 bytes
+ .../consigna/estructura_defensa_oral.pdf           |   Bin
+ .../consigna/infografia_comparativa_caminos.jpeg   |   Bin
+ .../rubrica_evaluacion_mocap_retargeting.pdf       |   Bin
+ ESTADO.md => docs/especificacion/ESTADO.md         |     0
+ .../especificacion/GUIA_BLENDER.md                 |     0
+ .../especificacion/PLAN_PROYECTO.md                |     0
+ docs/{mocap => especificacion}/prompt_log.md       |     0
+ .../mocap/Camino_A => docs/especificacion}/spec.md |     0
+ .../manuales}/8 EL ARTE DE CONTAR HISTORIAS.pdf    |   Bin
+ ....1 EL ARTE DE CONTAR HISTORIAS - PERSONAJES.pdf |   Bin
+ .../manuales/Documento_sin_titulo.pdf              |   Bin
+ .../mocap/pdf}/Guia_de_Defensa.pdf                 |   Bin 67299 -> 67317 bytes
+ .../mocap/pdf}/Informe_Camino_A.pdf                |   Bin 1644400 -> 1644409 bytes
+ {output => docs/mocap}/pdf/reporte_herramienta.pdf |   Bin 88624 -> 88624 bytes
+ docs/pdf_images_extracted/page_10_img_1_X41.png    |   Bin 1310785 -> 0 bytes
+ docs/pdf_images_extracted/page_10_img_2_X42.png    |   Bin 770972 -> 0 bytes
+ docs/pdf_images_extracted/page_1_img_1_X5.jpg      |   Bin 325748 -> 0 bytes
+ docs/pdf_images_extracted/page_1_img_2_X7.jpg      |   Bin 298346 -> 0 bytes
+ docs/pdf_images_extracted/page_2_img_1_X10.jpg     |   Bin 289308 -> 0 bytes
+ docs/pdf_images_extracted/page_2_img_2_X11.jpg     |   Bin 312015 -> 0 bytes
+ docs/pdf_images_extracted/page_2_img_3_X12.jpg     |   Bin 328409 -> 0 bytes
+ docs/pdf_images_extracted/page_3_img_1_X15.png     |   Bin 2477317 -> 0 bytes
+ docs/pdf_images_extracted/page_3_img_2_X16.png     |   Bin 2527042 -> 0 bytes
+ docs/pdf_images_extracted/page_4_img_1_X19.png     |   Bin 2494622 -> 0 bytes
+ docs/pdf_images_extracted/page_4_img_2_X20.png     |   Bin 2479066 -> 0 bytes
+ docs/pdf_images_extracted/page_5_img_1_X23.png     |   Bin 652391 -> 0 bytes
+ docs/pdf_images_extracted/page_5_img_2_X24.png     |   Bin 656392 -> 0 bytes
+ docs/pdf_images_extracted/page_6_img_1_X27.png     |   Bin 629291 -> 0 bytes
+ docs/pdf_images_extracted/page_6_img_2_X28.png     |   Bin 833575 -> 0 bytes
+ docs/pdf_images_extracted/page_7_img_1_X31.png     |   Bin 1065262 -> 0 bytes
+ docs/pdf_images_extracted/page_8_img_1_X34.png     |   Bin 556514 -> 0 bytes
+ docs/pdf_images_extracted/page_8_img_2_X35.png     |   Bin 1136322 -> 0 bytes
+ docs/pdf_images_extracted/page_9_img_1_X38.png     |   Bin 1358092 -> 0 bytes
+ docs/{ => v1}/README_pipeline_anterior.md          |     0
+ docs/{ => v1}/decisiones_anteriores.md             |     0
+ docs/{ => v1}/decisiones_diseno.md                 |     0
+ docs/{ => v1}/entrega_examen.md                    |     0
+ docs/{ => v1}/evidencia_escena.json                |     0
+ docs/{ => v1}/materiales.md                        |     0
+ docs/{ => v1}/pendientes.md                        |     0
+ docs/{ => v1}/proporciones.md                      |     0
+ docs/{ => v1}/proporciones_anteriores.md           |     0
+ docs/{ => v1}/rigging.md                           |     0
+ docs/{ => v1}/topologia.md                         |     0
+ docs/{ => v1}/validacion_viajero.json              |     2 +-
+ docs/v2/validacion.json                            |     2 +-
+ ...Manual_Tecnico_Blender_Viajero_Thiago_Sossa.pdf |   Bin 3596461 -> 0 bytes
+ entrega/mocap/Camino_A/ESTADO_ENTREGA.md           |    50 -
+ entrega/mocap/Camino_A/GRABACION.md                |    62 -
+ entrega/mocap/Camino_A/GUIA_DEFENSA.md             |    90 -
+ entrega/mocap/Camino_A/GUIA_USO_REPOSITORIO.md     |   112 -
+ entrega/mocap/Camino_A/README.md                   |    37 -
+ .../mocap/Camino_A/documentacion/guia_practica.pdf |   Bin 261283 -> 0 bytes
+ entrega/mocap/Camino_A/evidencias/asset_qa.json    | 10386 -------------------
+ .../mocap/Camino_A/evidencias/asset_qa_lite.json   | 10386 -------------------
+ entrega/mocap/Camino_A/evidencias/test_results.txt |    17 -
+ .../mocap/Camino_A/evidencias/validation_B.json    |    18 -
+ .../Camino_A/evidencias/validation_B_linux.json    |     9 -
+ .../Camino_A/evidencias/validation_blender.json    |    36 -
+ .../evidencias/validation_capture_linux.json       |    10 -
+ .../mocap/Camino_A/evidencias/validation_lite.json |    14 -
+ .../Camino_A/evidencias/validation_mediapipe.json  |    17 -
+ .../evidencias/validation_modal_integration.json   |    14 -
+ .../Camino_A/evidencias/validation_modal_lite.json |    12 -
+ .../Camino_A/evidencias/validation_modal_live.json |    12 -
+ .../evidencias/validation_recording_blender.json   |    14 -
+ .../evidencias/validation_ros_json_linux.json      |     8 -
+ .../evidencias/validation_videos_linux.json        |    15 -
+ entrega/mocap/Camino_A/manifest.json               |   282 -
+ entrega/mocap/Camino_A/prueba_A_sintetica.blend    |   Bin 63134470 -> 0 bytes
+ .../mocap/Camino_A/requirements-tested-linux.txt   |     4 -
+ entrega/mocap/Camino_A/run_mocap.ps1               |    11 -
+ entrega/mocap/Camino_A/run_mocap.sh                |    10 -
+ entrega/mocap/Camino_A/tests/test_mocap.py         |   104 -
+ entrega/mocap/Camino_B/ESTADO_ENTREGA.md           |    50 -
+ entrega/mocap/Camino_B/GRABACION.md                |    62 -
+ entrega/mocap/Camino_B/GUIA_DEFENSA.md             |    90 -
+ entrega/mocap/Camino_B/README.md                   |    31 -
+ .../mocap/Camino_B/documentacion/guia_practica.pdf |   Bin 261283 -> 0 bytes
+ .../rubrica-evaluacion-mocap-retargeting.pdf       |   Bin 330076 -> 0 bytes
+ .../mocap/Camino_B/evidencias/anatomia_flexion.png |   Bin 724365 -> 0 bytes
+ .../mocap/Camino_B/evidencias/anatomia_reposo.png  |   Bin 731620 -> 0 bytes
+ .../mocap/Camino_B/evidencias/anatomia_wire.png    |   Bin 723347 -> 0 bytes
+ entrega/mocap/Camino_B/evidencias/asset_qa.json    | 10386 -------------------
+ .../mocap/Camino_B/evidencias/asset_qa_lite.json   | 10386 -------------------
+ .../mocap/Camino_B/evidencias/avatar_material.png  |   Bin 534176 -> 0 bytes
+ .../Camino_B/evidencias/rostro_fotografico.png     |   Bin 549500 -> 0 bytes
+ entrega/mocap/Camino_B/evidencias/test_results.txt |    17 -
+ .../mocap/Camino_B/evidencias/validation_B.json    |    18 -
+ .../Camino_B/evidencias/validation_B_linux.json    |     9 -
+ .../Camino_B/evidencias/validation_blender.json    |    36 -
+ .../evidencias/validation_capture_linux.json       |    10 -
+ .../mocap/Camino_B/evidencias/validation_lite.json |    14 -
+ .../evidencias/validation_modal_integration.json   |    14 -
+ .../Camino_B/evidencias/validation_modal_lite.json |    12 -
+ .../Camino_B/evidencias/validation_modal_live.json |    12 -
+ .../evidencias/validation_recording_blender.json   |    14 -
+ .../evidencias/validation_ros_json_linux.json      |     8 -
+ .../evidencias/validation_videos_linux.json        |    15 -
+ entrega/mocap/Camino_B/extract_joint_angles.py     |    47 -
+ entrega/mocap/Camino_B/manifest.json               |   202 -
+ entrega/mocap/Camino_B/prompt_log.md               |    19 -
+ entrega/mocap/LEEME.md                             |     8 -
+ entrega/mocap/checksums.json                       |    10 -
+ entrega/mocap/ensayo_sintetico_B.mp4               |   Bin 343653 -> 0 bytes
+ entrega/mocap/joint_telemetry_A_synthetic.csv      |   181 -
+ .../mocap/joint_telemetry_A_synthetic.meta.json    |    10 -
+ entregables/README_ENTREGABLES.md                  |    29 +
+ .../camino_1}/Informe_Camino_A.pdf                 |   Bin 1644400 -> 1644409 bytes
+ .../camino_1/bake_mocap_recording.py               |     6 +-
+ .../camino_1/blender_consumer_modal.py             |     6 +-
+ .../camino_1/datos}/ensayo_sintetico_A.mp4         |   Bin
+ .../camino_1/datos}/synthetic_landmarks.jsonl      |     0
+ .../camino_1}/mocap/__init__.py                    |     0
+ .../camino_1}/mocap/blender_adapter.py             |     0
+ .../camino_1}/mocap/core.py                        |     0
+ .../camino_1}/mocap/joint_limits.json              |     0
+ .../camino_1}/mocap/recording.py                   |     0
+ .../camino_1}/mocap/synthetic.py                   |     0
+ .../camino_1/mocap_producer.py                     |    10 +-
+ .../camino_1}/models/pose_landmarker_full.task     |   Bin
+ .../camino_1/prompt_history_ai.md                  |     0
+ .../camino_1/ros2_bridge.py                        |     7 +-
+ .../Camino_B => entregables/camino_1}/spec.md      |     0
+ .../camino_1/teleop_joint_state_payload.json       |     0
+ .../camino_2}/bone_map_viajero.json                |     0
+ .../datos/animacion_capturada_quickmagic_01.fbx    |   Bin 0 -> 4044528 bytes
+ .../datos/animacion_capturada_quickmagic_02.fbx    |   Bin 0 -> 3498432 bytes
+ .../datos/animacion_capturada_sintetica.bvh        |     0
+ .../camino_2/extract_telemetry_ros.py              |     6 +-
+ .../camino_2/informe_comparativo_industrial.pdf    |   Bin 88624 -> 88624 bytes
+ .../camino_2}/joint_telemetry_ros.csv              |     0
+ .../camino_2}/joint_telemetry_ros.meta.json        |     0
+ .../camino_2}/mocap/__init__.py                    |     0
+ .../camino_2}/mocap/core.py                        |     0
+ .../camino_2}/retarget_industrial.py               |     0
+ .../camino_2/retargeting_humanoide.blend           |   Bin 63452410 -> 63453679 bytes
+ .../generales}/Guia_de_Defensa.pdf                 |   Bin 67299 -> 67317 bytes
+ entregables/generales/README_PROYECTO.md           |    92 +
+ .../generales/avatar_humanoide.blend               |   Bin 63049407 -> 63049425 bytes
+ .../generales/avatar_humanoide_ligero.blend        |   Bin 42729015 -> 42728192 bytes
+ entregables/generales/estructura_defensa_oral.pdf  |   Bin 0 -> 281303 bytes
+ .../generales/foto_personal_perfil.jpeg            |   Bin
+ entregables/generales/foto_personal_referencia.png |   Bin 0 -> 6645798 bytes
+ entregables/generales/referencia_entregables.pdf   |   Bin 0 -> 261817 bytes
+ .../generales/requirements.txt                     |     0
+ .../rubrica_evaluacion_mocap_retargeting.pdf       |   Bin
+ .../historico_viajero/mocap_previo}/Camino_A.zip   |     0
+ .../historico_viajero/mocap_previo}/Camino_B.zip   |     0
+ ...ecnico_Proyecto_Blender_Robotica_y_Viajero.docx |   Bin
+ ...Tecnico_Proyecto_Blender_Robotica_y_Viajero.pdf |   Bin
+ ...anual_Tecnico_Blender_Viajero_Thiago_Sossa.docx |   Bin
+ ...Manual_Tecnico_Blender_Viajero_Thiago_Sossa.pdf |   Bin
+ .../v1}/Viajero_Entre_Epocas_Dossier.pdf           |   Bin
+ .../v2/Viajero_v2_Informe_y_Evidencias.pdf         |   Bin
+ .../v2/Viajero_v2_Personaje_Rig_Renders.zip        |     0
+ entregables/manifest_entregables.json              |   311 +
+ .../0c7162c8-2cff-4c69-91c1-64a81f3f18c9.jpeg      |   Bin 737708 -> 0 bytes
+ .../ac84a960-be29-435c-8514-d8435e038049.jpeg      |   Bin 631173 -> 0 bytes
+ .../da4a43d5-a529-4633-8312-5c2711cbba88.jpeg      |   Bin 694808 -> 0 bytes
+ .../f192c9f4-4f48-4dc9-bdc5-2c219fd851ef.jpeg      |   Bin 727677 -> 0 bytes
+ {exports => media/exports}/fbx/viajero.fbx         |   Bin
+ {exports => media/exports}/glb/viajero.glb         |   Bin
+ .../historico_robotica}/meshes/face_mesh.obj       |     0
+ .../metrics/body_metrics_real.json                 |     0
+ .../metrics/character_profile.json                 |     0
+ .../renders/biometrics/body_analysis_debug.png     |   Bin
+ .../renders/biometrics/landmark_preview.jpg        |   Bin
+ .../renders/biometrics/photo.jpg                   |   Bin
+ .../renders/human/human_model_34view.png           |   Bin
+ .../renders/human/human_model_comparison.png       |   Bin
+ .../renders/human/human_model_front.png            |   Bin
+ .../robot_archive/phase4_capture1_blockout.png     |   Bin
+ .../robot_archive/phase4_capture2_refined.png      |   Bin
+ .../robot_archive/phase4_capture3_details.png      |   Bin
+ .../robot_archive/phase5_lighting_positions.png    |   Bin
+ .../robot_archive/phase5_lighting_scheme.png       |   Bin
+ .../renders/robot_archive/phase5_render_34view.png |   Bin
+ .../renders/robot_archive/phase5_render_final.png  |   Bin
+ .../renders/robot_archive/phase5_render_front.png  |   Bin
+ .../renders/robot_archive/render_preview.png       |   Bin
+ .../renders}/Screenshot_20-Oct_08-19-55_17769.png  |   Bin
+ .../renders}/Screenshot_20-Oct_08-19-58_7823.png   |   Bin
+ {renders => media/renders}/accesorios/abrigo.png   |   Bin
+ {renders => media/renders}/accesorios/bolso.png    |   Bin
+ {renders => media/renders}/accesorios/botas.png    |   Bin
+ .../renders}/accesorios/cinturones.png             |   Bin
+ {renders => media/renders}/accesorios/talisman.png |   Bin
+ .../renders}/cuerpo_base/blockout_34view.png       |   Bin
+ .../renders}/cuerpo_base/blockout_back.png         |   Bin
+ .../renders}/cuerpo_base/blockout_front.png        |   Bin
+ .../renders}/cuerpo_base/blockout_side.png         |   Bin
+ .../renders}/cuerpo_base/cuerpo_base_34view.png    |   Bin
+ .../renders}/cuerpo_base/cuerpo_base_back.png      |   Bin
+ .../renders}/cuerpo_base/cuerpo_base_front.png     |   Bin
+ .../renders}/cuerpo_base/cuerpo_base_side.png      |   Bin
+ {renders => media/renders}/final/preview.png       |   Bin
+ .../renders}/final/viajero_1920x1080.png           |   Bin
+ .../renders}/final/viajero_presentacion.png        |   Bin
+ {renders => media/renders}/mcp_blender.log         |     0
+ .../renders/mocap}/anatomia_flexion.png            |   Bin
+ .../renders/mocap}/anatomia_reposo.png             |   Bin
+ .../renders/mocap}/anatomia_wire.png               |   Bin
+ {tmp => media/renders}/mocap/avatar_flexion.png    |   Bin
+ {tmp => media/renders}/mocap/avatar_ligero.png     |   Bin
+ .../renders/mocap}/avatar_material.png             |   Bin
+ {tmp => media/renders}/mocap/avatar_reposo.png     |   Bin
+ .../renders}/mocap/ensayo_sintetico_A.mp4          |   Bin
+ .../renders/mocap}/ensayo_sintetico_B.mp4          |   Bin
+ .../renders/mocap}/rostro_fotografico.png          |   Bin
+ {renders => media/renders}/poses/01_A_pose.png     |   Bin
+ {renders => media/renders}/poses/02_T_pose.png     |   Bin
+ .../renders}/poses/03_Brazos_elevados.png          |   Bin
+ .../renders}/poses/04_Brazos_delante.png           |   Bin
+ .../renders}/poses/05_Codos_flexionados.png        |   Bin
+ .../renders}/poses/06_Paso_caminata.png            |   Bin
+ .../renders}/poses/07_Sentado_prueba.png           |   Bin
+ .../renders}/poses/08_Agachado_prueba.png          |   Bin
+ {renders => media/renders}/poses/09_Giro_torso.png |   Bin
+ .../renders}/poses/10_Giro_cabeza.png              |   Bin
+ {renders => media/renders}/poses/11_Sorpresa.png   |   Bin
+ {renders => media/renders}/poses/12_Reflexion.png  |   Bin
+ .../renders}/poses/13_Presentacion.png             |   Bin
+ {renders => media/renders}/rostro/cabello.png      |   Bin
+ {renders => media/renders}/rostro/preview.png      |   Bin
+ .../renders}/rostro/rostro_frente.png              |   Bin
+ .../renders}/rostro/rostro_perfil.png              |   Bin
+ {renders => media/renders}/turnaround/espalda.png  |   Bin
+ {renders => media/renders}/turnaround/frente.png   |   Bin
+ .../renders}/turnaround/perfil_derecho.png         |   Bin
+ .../renders}/turnaround/perfil_izquierdo.png       |   Bin
+ .../renders}/turnaround/tres_cuartos.png           |   Bin
+ .../renders}/v2/anatomia_continua.png              |   Bin
+ {renders => media/renders}/v2/anatomia_flexion.png |   Bin
+ .../renders}/v2/blend_anatomy_mcp.json             |     0
+ {renders => media/renders}/v2/build_mcp.json       |     0
+ {renders => media/renders}/v2/build_mcp_02.json    |     0
+ {renders => media/renders}/v2/espalda.png          |   Bin
+ {renders => media/renders}/v2/final_manos_mcp.json |     0
+ {renders => media/renders}/v2/final_mcp.json       |     0
+ .../renders}/v2/final_revisado_mcp.json            |     0
+ {renders => media/renders}/v2/frente.png           |   Bin
+ {renders => media/renders}/v2/hands_mcp.json       |     0
+ .../renders}/v2/iteracion_01_cuerpo.png            |   Bin
+ .../renders}/v2/iteracion_01_rostro.png            |   Bin
+ .../renders}/v2/iteracion_02_cuerpo.png            |   Bin
+ .../renders}/v2/iteracion_02_rostro.png            |   Bin
+ .../renders}/v2/iteracion_03_cuerpo.png            |   Bin
+ .../renders}/v2/iteracion_03_rostro.png            |   Bin
+ {renders => media/renders}/v2/layers_mcp.json      |     0
+ {renders => media/renders}/v2/perfil.png           |   Bin
+ {renders => media/renders}/v2/presentacion.png     |   Bin
+ .../renders}/v2/prueba_codos_rodilla.png           |   Bin
+ {renders => media/renders}/v2/refine_mcp.json      |     0
+ {renders => media/renders}/v2/relax_mcp.json       |     0
+ {renders => media/renders}/v2/relax_mcp_02.json    |     0
+ .../renders}/v2/revision_04_espalda.png            |   Bin
+ .../renders}/v2/revision_04_flexion.png            |   Bin
+ .../renders}/v2/revision_04_perfil.png             |   Bin
+ .../renders}/v2/revision_05_anatomia.png           |   Bin
+ .../renders}/v2/revision_06_anatomia.png           |   Bin
+ .../renders}/v2/revision_06_vestido.png            |   Bin
+ .../renders}/v2/revision_07_anatomia.png           |   Bin
+ .../renders}/v2/revision_07_vestido.png            |   Bin
+ {renders => media/renders}/v2/revision_espalda.png |   Bin
+ {renders => media/renders}/v2/revision_flexion.png |   Bin
+ {renders => media/renders}/v2/revision_frente.png  |   Bin
+ {renders => media/renders}/v2/revision_mcp.json    |     0
+ {renders => media/renders}/v2/revision_perfil.png  |   Bin
+ .../renders}/v2/revision_rostro_perfil.png         |   Bin
+ {renders => media/renders}/v2/rostro_frente.png    |   Bin
+ {renders => media/renders}/v2/rostro_perfil.png    |   Bin
+ {renders => media/renders}/v2/tres_cuartos.png     |   Bin
+ output/pdf/Guia_de_Defensa.pdf                     |   Bin 67299 -> 0 bytes
+ references/01_concepto_viajero_entre_epocas.png    |   Bin 2608712 -> 0 bytes
+ references/02_cuerpo_base_referencia.png           |   Bin 2299888 -> 0 bytes
+ references/03_ropa_e_indumentaria.png              |   Bin 2623366 -> 0 bytes
+ .../0a1ee125-0e64-493b-ad99-ef10e8d48664.png       |   Bin 2623140 -> 0 bytes
+ .../1522e202-7478-4519-b36c-373d40ab9942.png       |   Bin 2693599 -> 0 bytes
+ .../2544d06e-daaf-4839-b415-eacb551190ca.png       |   Bin 2647928 -> 0 bytes
+ .../401bf35b-6dce-4e4c-9ba2-211ffec913e2.png       |   Bin 2673596 -> 0 bytes
+ .../59c91308-3ee5-4b1f-9625-d2793f14dc97.png       |   Bin 2646355 -> 0 bytes
+ .../5aa4beba-f7f0-4605-b307-40754694e3fa.png       |   Bin 2706547 -> 0 bytes
+ .../ccd73134-8184-4cfa-ab7a-432f2db8610e.png       |   Bin 2711486 -> 0 bytes
+ .../e8d24b0a-f38f-42ce-9170-2f666212fbb7.png       |   Bin 2618977 -> 0 bytes
+ references/rubrica_fases_examen.jpeg               |   Bin 222091 -> 0 bytes
+ run_mocap.ps1                                      |    11 -
+ run_mocap.sh                                       |    10 -
+ .../archive_robotics/build_robot_character.py      |     0
+ .../archive_robotics/capture_photo.py              |     0
+ .../archive_robotics/face_mesh_extractor.py        |     0
+ .../archive_robotics/phase4_block_out.py           |     0
+ .../archive_robotics/phase4_details_robotic.py     |     0
+ .../archive_robotics/phase4_refine_head_torso.py   |     0
+ .../archive_robotics/phase5_final_render.py        |     0
+ .../archive_robotics/phase5_materials_lighting.py  |     0
+ .../archive_robotics/render_final_fix.py           |     0
+ .../archive_robotics/robotics_anatomy/__init__.py  |     0
+ .../archive_robotics/robotics_anatomy/arms.py      |     0
+ .../archive_robotics/robotics_anatomy/head_neck.py |     0
+ .../archive_robotics/robotics_anatomy/legs.py      |     0
+ .../archive_robotics/robotics_anatomy/materials.py |     0
+ .../archive_robotics/robotics_anatomy/metrics.py   |     0
+ .../archive_robotics/robotics_anatomy/pelvis.py    |     0
+ .../robotics_anatomy/primitives.py                 |     0
+ .../archive_robotics/robotics_anatomy/studio.py    |     0
+ .../archive_robotics/robotics_anatomy/torso.py     |     0
+ .../archive_robotics/test_blender_mcp.py           |     0
+ .../{ => archivo_robotica}/build_human_model.py    |     8 +-
+ scripts/{ => archivo_robotica}/create_base_mesh.py |     8 +-
+ .../{ => archivo_robotica}/create_body_blockout.py |     6 +-
+ .../{ => archivo_robotica}/extract_body_metrics.py |     6 +-
+ .../human_modeling/__init__.py                     |     0
+ .../human_modeling/face_head.py                    |     4 +-
+ .../human_modeling/hands_feet.py                   |     0
+ .../human_modeling/mesh_builder.py                 |     0
+ .../human_modeling/metrics.py                      |     6 +-
+ .../human_modeling/musculature.py                  |     0
+ .../human_modeling/skeleton_core.py                |     0
+ .../human_modeling/studio_render.py                |     0
+ scripts/{ => mocap}/build_mocap_asset.py           |    15 +-
+ scripts/{ => mocap}/optimize_mocap_live.py         |     9 +-
+ .../{ => mocap}/prepare_mocap_delivery_blends.py   |    12 +-
+ scripts/{ => mocap}/review_mocap_asset.py          |    11 +-
+ scripts/{ => mocap}/test_modal_headless.py         |     2 +-
+ scripts/{ => mocap}/test_modal_live.py             |     2 +-
+ scripts/{ => mocap}/test_recording_blender.py      |     5 +-
+ scripts/{ => mocap}/verify_mediapipe.py            |     5 +-
+ scripts/{ => mocap}/verify_mocap_blender.py        |    16 +-
+ scripts/render_mocap_pdfs.py                       |    17 -
+ scripts/{ => reportes}/build_mocap_reports.py      |    16 +-
+ .../{ => reportes}/build_thiago_sossa_report.py    |     6 +-
+ .../generate_complete_manual_thiago_sossa.py       |     6 +-
+ scripts/{ => reportes}/generate_full_document.py   |     6 +-
+ .../{ => reportes}/generate_project_word_report.py |     6 +-
+ .../{ => reportes}/generate_thiago_sossa_manual.py |     6 +-
+ scripts/reportes/package_entregables.py            |   182 +
+ scripts/{ => reportes}/package_mocap_paths.py      |    53 +-
+ scripts/{ => reportes}/package_viajero.py          |    58 +-
+ scripts/{ => reportes}/package_viajero_v2.py       |    40 +-
+ scripts/reportes/render_mocap_pdfs.py              |    42 +
+ scripts/{ => reportes}/render_mocap_preview.py     |     5 +-
+ characterize.sh => scripts/sistema/characterize.sh |    18 +-
+ .../sistema/install_blender_robotics.sh            |     4 +-
+ run_blender.sh => scripts/sistema/run_blender.sh   |     0
+ scripts/sistema/run_mocap.ps1                      |    12 +
+ scripts/sistema/run_mocap.sh                       |    10 +
+ scripts/{ => viajero_v1}/build_viajero.py          |    36 +-
+ scripts/{ => viajero_v1}/render_viajero.py         |    26 +-
+ scripts/{ => viajero_v1}/setup_references.py       |     4 +-
+ .../{ => viajero_v1}/validate_exports_viajero.py   |     6 +-
+ scripts/{ => viajero_v1}/validate_viajero.py       |     8 +-
+ scripts/{ => viajero_v1}/viajero_lib.py            |     0
+ .../{ => viajero_v2}/blend_viajero_v2_anatomy.py   |     4 +-
+ scripts/{ => viajero_v2}/blender_mcp_client.py     |     0
+ scripts/{ => viajero_v2}/build_viajero_v2.py       |     8 +-
+ scripts/{ => viajero_v2}/fix_viajero_v2_layers.py  |     4 +-
+ scripts/{ => viajero_v2}/refine_viajero_v2.py      |     6 +-
+ .../{ => viajero_v2}/relax_viajero_v2_anatomy.py   |     4 +-
+ scripts/{ => viajero_v2}/render_viajero_v2.py      |     8 +-
+ .../{ => viajero_v2}/restore_viajero_v2_hands.py   |     6 +-
+ scripts/{ => viajero_v2}/start_blender_mcp.py      |     0
+ scripts/{ => viajero_v2}/validate_viajero_v2.py    |     4 +-
+ scripts/viajero_v2/{ => viajero_v2}/anatomy.py     |     0
+ scripts/viajero_v2/{ => viajero_v2}/common.py      |     0
+ scripts/viajero_v2/{ => viajero_v2}/hair.py        |     0
+ scripts/viajero_v2/{ => viajero_v2}/scene.py       |     2 +-
+ scripts/viajero_v2/{ => viajero_v2}/wardrobe.py    |     0
+ spec.md                                            |    55 -
+ .../camino_1}/bake_mocap_recording.py              |     6 +-
+ .../camino_1}/blender_consumer_modal.py            |     6 +-
+ .../Camino_A => src/camino_1}/mocap_producer.py    |    10 +-
+ .../mocap/Camino_A => src/camino_1}/ros2_bridge.py |     7 +-
+ .../camino_2/extract_joint_angles.py               |     6 +-
+ .../camino_2/retarget_industrial.py                |     0
+ {mocap => src/mocap}/__init__.py                   |     0
+ {mocap => src/mocap}/blender_adapter.py            |     0
+ {mocap => src/mocap}/bone_map_viajero.json         |     0
+ {mocap => src/mocap}/core.py                       |     0
+ {mocap => src/mocap}/joint_limits.json             |     0
+ {mocap => src/mocap}/recording.py                  |     0
+ {mocap => src/mocap}/synthetic.py                  |     0
+ tests/test_full_stylized_character.py              |     2 +-
+ tests/test_fused_character.py                      |     2 +-
+ tests/test_mocap.py                                |     5 +
+ tests/test_organic_body.py                         |     2 +-
+ tests/test_skin_mesh.py                            |     2 +-
+ tests/test_solid_render.py                         |     4 +-
+ tmp/mocap/anatomia_flexion.png                     |   Bin 724365 -> 0 bytes
+ tmp/mocap/anatomia_reposo.png                      |   Bin 731620 -> 0 bytes
+ tmp/mocap/anatomia_wire.png                        |   Bin 723347 -> 0 bytes
+ tmp/mocap/avatar_material.png                      |   Bin 534176 -> 0 bytes
+ tmp/mocap/build.log                                |   Bin 1420 -> 0 bytes
+ tmp/mocap/extract_B.log                            |   Bin 1446 -> 0 bytes
+ tmp/mocap/extract_linux_regression.log             |    13 -
+ tmp/mocap/foto_estatica_PRUEBA_API.mp4             |   Bin 444607 -> 0 bytes
+ tmp/mocap/mediapipe_test.log                       |   Bin 3282 -> 0 bytes
+ tmp/mocap/modal_full_stderr.log                    |     0
+ tmp/mocap/modal_full_stdout.log                    |     4 -
+ tmp/mocap/modal_integration.log                    |   Bin 1040 -> 0 bytes
+ tmp/mocap/modal_integration_linux.log              |     5 -
+ tmp/mocap/modal_lite_linux.log                     |     4 -
+ tmp/mocap/modal_live_stderr.log                    |     0
+ tmp/mocap/modal_live_stdout.log                    |     4 -
+ tmp/mocap/optimize.log                             |   Bin 1524 -> 0 bytes
+ tmp/mocap/package_check_root.txt                   |     1 -
+ tmp/mocap/package_linux.log                        |     2 -
+ tmp/mocap/photo_validation_landmarks.json          |   266 -
+ tmp/mocap/portable.log                             |   Bin 1574 -> 0 bytes
+ tmp/mocap/preview.log                              |   Bin 19928 -> 0 bytes
+ tmp/mocap/preview_A_frame45.png                    |   Bin 255016 -> 0 bytes
+ tmp/mocap/preview_B_linux.log                      |   185 -
+ tmp/mocap/recording_regression.log                 |    19 -
+ tmp/mocap/recording_regression/synthetic.jsonl     |     4 -
+ .../recording_regression/synthetic_replayed.blend  |   Bin 42748465 -> 0 bytes
+ .../synthetic_replayed.capture.json                |    12 -
+ tmp/mocap/retarget_B.log                           |   Bin 1282 -> 0 bytes
+ tmp/mocap/retarget_linux_regression.blend          |   Bin 43139576 -> 0 bytes
+ tmp/mocap/retarget_linux_regression.csv            |   181 -
+ tmp/mocap/retarget_linux_regression.log            |    11 -
+ tmp/mocap/retarget_linux_regression.meta.json      |    10 -
+ tmp/mocap/review.log                               |   Bin 2540 -> 0 bytes
+ tmp/mocap/revision_A_linux.jpg                     |   Bin 54988 -> 0 bytes
+ tmp/mocap/revision_B_linux.jpg                     |   Bin 54000 -> 0 bytes
+ tmp/mocap/ros_bridge_linux.jsonl                   |    60 -
+ tmp/mocap/rostro_fotografico.png                   |   Bin 549500 -> 0 bytes
+ tmp/mocap/validation_camera_linux.frames.jsonl     |    45 -
+ tmp/mocap/validation_camera_linux.mp4              |   Bin 442404 -> 0 bytes
+ tmp/mocap/validation_capture_linux.jsonl           |    45 -
+ tmp/mocap/validation_jointstate_linux.json         |    27 -
+ tmp/mocap/verify_blender.log                       |   Bin 2974 -> 0 bytes
+ tmp/pdfs/Guia_de_Defensa_1.png                     |   Bin 95114 -> 0 bytes
+ tmp/pdfs/Guia_de_Defensa_2.png                     |   Bin 92732 -> 0 bytes
+ tmp/pdfs/Guia_de_Defensa_3.png                     |   Bin 88290 -> 0 bytes
+ tmp/pdfs/Guia_de_Defensa_4.png                     |   Bin 83451 -> 0 bytes
+ tmp/pdfs/Guia_de_Defensa_sheet_0.png               |   Bin 326584 -> 0 bytes
+ tmp/pdfs/Guia_de_Defensa_sheet_1.png               |   Bin 288607 -> 0 bytes
+ tmp/pdfs/Informe_Camino_A_1.png                    |   Bin 180135 -> 0 bytes
+ tmp/pdfs/Informe_Camino_A_2.png                    |   Bin 138467 -> 0 bytes
+ tmp/pdfs/Informe_Camino_A_3.png                    |   Bin 83351 -> 0 bytes
+ tmp/pdfs/Informe_Camino_A_4.png                    |   Bin 96082 -> 0 bytes
+ tmp/pdfs/Informe_Camino_A_5.png                    |   Bin 107975 -> 0 bytes
+ tmp/pdfs/Informe_Camino_A_6.png                    |   Bin 86742 -> 0 bytes
+ tmp/pdfs/Informe_Camino_A_sheet_0.png              |   Bin 390580 -> 0 bytes
+ tmp/pdfs/Informe_Camino_A_sheet_1.png              |   Bin 308263 -> 0 bytes
+ tmp/pdfs/Informe_Camino_A_sheet_2.png              |   Bin 302560 -> 0 bytes
+ tmp/pdfs/linux/Guia_de_Defensa-1.png               |   Bin 95448 -> 0 bytes
+ tmp/pdfs/linux/Guia_de_Defensa-2.png               |   Bin 86433 -> 0 bytes
+ tmp/pdfs/linux/Guia_de_Defensa-3.png               |   Bin 89804 -> 0 bytes
+ tmp/pdfs/linux/Guia_de_Defensa-4.png               |   Bin 85194 -> 0 bytes
+ tmp/pdfs/linux/Guia_de_Defensa_contact.png         |   Bin 382558 -> 0 bytes
+ tmp/pdfs/linux/Informe_A_final_p5.png              |   Bin 128841 -> 0 bytes
+ tmp/pdfs/linux/Informe_Camino_A-1.png              |   Bin 149830 -> 0 bytes
+ tmp/pdfs/linux/Informe_Camino_A-2.png              |   Bin 97743 -> 0 bytes
+ tmp/pdfs/linux/Informe_Camino_A-3.png              |   Bin 81805 -> 0 bytes
+ tmp/pdfs/linux/Informe_Camino_A-4.png              |   Bin 86534 -> 0 bytes
+ tmp/pdfs/linux/Informe_Camino_A-5.png              |   Bin 91848 -> 0 bytes
+ tmp/pdfs/linux/Informe_Camino_A-6.png              |   Bin 86551 -> 0 bytes
+ tmp/pdfs/linux/Informe_Camino_A_contact.png        |   Bin 660625 -> 0 bytes
+ tmp/pdfs/linux/reporte_herramienta-1.png           |   Bin 102197 -> 0 bytes
+ tmp/pdfs/linux/reporte_herramienta-2.png           |   Bin 93745 -> 0 bytes
+ tmp/pdfs/linux/reporte_herramienta-3.png           |   Bin 84529 -> 0 bytes
+ tmp/pdfs/linux/reporte_herramienta_contact.png     |   Bin 326023 -> 0 bytes
+ tmp/pdfs/reporte_herramienta_1.png                 |   Bin 106767 -> 0 bytes
+ tmp/pdfs/reporte_herramienta_2.png                 |   Bin 101135 -> 0 bytes
+ tmp/pdfs/reporte_herramienta_3.png                 |   Bin 95003 -> 0 bytes
+ tmp/pdfs/reporte_herramienta_sheet_0.png           |   Bin 370292 -> 0 bytes
+ tmp/pdfs/reporte_herramienta_sheet_1.png           |   Bin 167628 -> 0 bytes
+ .../rubrica-evaluacion-mocap-retargeting_1.png     |   Bin 150921 -> 0 bytes
+ .../rubrica-evaluacion-mocap-retargeting_2.png     |   Bin 131079 -> 0 bytes
+ ...ubrica-evaluacion-mocap-retargeting_sheet_0.png |   Bin 403999 -> 0 bytes
+ 558 files changed, 1262 insertions(+), 44695 deletions(-)
+
+commit 4af43b0b87a1ce163bd85647c660dd006ced530f
+Author: leonardo <tsosachugar@gmail.com>
+Date:   Mon Nov 30 00:12:33 2026 -0400
+
+    feat(Mejoras):Primera fase del andestre 2.0
+
+ ESTADO.md                                          |    10 +
+ GUIA_BLENDER.md                                    |     2 +-
+ README.md                                          |     8 +-
+ bake_mocap_recording.py                            |    59 +
+ blender_consumer_modal.py                          |    14 +-
+ docs/mocap/ESTADO_ENTREGA.md                       |    14 +-
+ docs/mocap/GRABACION.md                            |    62 +
+ docs/mocap/GUIA_USO.md                             |     8 +-
+ docs/mocap/prompt_log.md                           |     8 +
+ docs/mocap/requirements-tested-linux.txt           |     4 +
+ docs/mocap/test_results.txt                        |   Bin 2820 -> 1168 bytes
+ docs/mocap/validation_B_linux.json                 |     9 +
+ docs/mocap/validation_capture_linux.json           |    10 +
+ docs/mocap/validation_delivery.json                |    14 +
+ docs/mocap/validation_mediapipe.json               |    14 +-
+ docs/mocap/validation_modal_integration.json       |     3 +-
+ docs/mocap/validation_modal_lite.json              |    12 +
+ docs/mocap/validation_recording_blender.json       |    14 +
+ docs/mocap/validation_ros_json_linux.json          |     8 +
+ docs/mocap/validation_videos_linux.json            |    15 +
+ docs/pendientes.md                                 |     6 +
+ documentacion/estructura-defensa-oral.pdf          |   Bin 0 -> 281303 bytes
+ entrega/mocap/Camino_A.zip                         |     3 +
+ entrega/mocap/Camino_A/ESTADO_ENTREGA.md           |    50 +
+ entrega/mocap/Camino_A/GRABACION.md                |    62 +
+ entrega/mocap/Camino_A/GUIA_DEFENSA.md             |    90 +
+ entrega/mocap/Camino_A/GUIA_USO_REPOSITORIO.md     |   112 +
+ entrega/mocap/Camino_A/Guia_de_Defensa.pdf         |   Bin 0 -> 67299 bytes
+ entrega/mocap/Camino_A/Informe_Camino_A.pdf        |   Bin 0 -> 1644400 bytes
+ entrega/mocap/Camino_A/README.md                   |    37 +
+ entrega/mocap/Camino_A/bake_mocap_recording.py     |    59 +
+ entrega/mocap/Camino_A/blender_consumer_modal.py   |   118 +
+ .../Camino_A/datos/joint_telemetry_A_synthetic.csv |   181 +
+ .../datos/joint_telemetry_A_synthetic.meta.json    |    10 +
+ .../Camino_A/datos/ros2_joint_states_sample.json   |    27 +
+ .../mocap/Camino_A/datos/synthetic_landmarks.jsonl |   180 +
+ .../mocap/Camino_A/documentacion/guia_practica.pdf |   Bin 0 -> 261283 bytes
+ .../rubrica-evaluacion-mocap-retargeting.pdf       |   Bin 0 -> 330076 bytes
+ entrega/mocap/Camino_A/ensayo_sintetico_A.mp4      |   Bin 0 -> 352398 bytes
+ .../mocap/Camino_A/evidencias/anatomia_flexion.png |   Bin 0 -> 724365 bytes
+ .../mocap/Camino_A/evidencias/anatomia_reposo.png  |   Bin 0 -> 731620 bytes
+ .../mocap/Camino_A/evidencias/anatomia_wire.png    |   Bin 0 -> 723347 bytes
+ entrega/mocap/Camino_A/evidencias/asset_qa.json    | 10386 +++++++++++++++++++
+ .../mocap/Camino_A/evidencias/asset_qa_lite.json   | 10386 +++++++++++++++++++
+ .../mocap/Camino_A/evidencias/avatar_material.png  |   Bin 0 -> 534176 bytes
+ .../Camino_A/evidencias/rostro_fotografico.png     |   Bin 0 -> 549500 bytes
+ entrega/mocap/Camino_A/evidencias/test_results.txt |    17 +
+ .../mocap/Camino_A/evidencias/validation_B.json    |    18 +
+ .../Camino_A/evidencias/validation_B_linux.json    |     9 +
+ .../Camino_A/evidencias/validation_blender.json    |    36 +
+ .../evidencias/validation_capture_linux.json       |    10 +
+ .../mocap/Camino_A/evidencias/validation_lite.json |    14 +
+ .../Camino_A/evidencias/validation_mediapipe.json  |    17 +
+ .../evidencias/validation_modal_integration.json   |    14 +
+ .../Camino_A/evidencias/validation_modal_lite.json |    12 +
+ .../Camino_A/evidencias/validation_modal_live.json |    12 +
+ .../evidencias/validation_recording_blender.json   |    14 +
+ .../evidencias/validation_ros_json_linux.json      |     8 +
+ .../evidencias/validation_videos_linux.json        |    15 +
+ entrega/mocap/Camino_A/extract_joint_angles.py     |    47 +
+ entrega/mocap/Camino_A/manifest.json               |   282 +
+ entrega/mocap/Camino_A/mocap/__init__.py           |     1 +
+ entrega/mocap/Camino_A/mocap/blender_adapter.py    |    49 +
+ entrega/mocap/Camino_A/mocap/core.py               |   224 +
+ entrega/mocap/Camino_A/mocap/joint_limits.json     |    11 +
+ entrega/mocap/Camino_A/mocap/recording.py          |    35 +
+ entrega/mocap/Camino_A/mocap/synthetic.py          |    21 +
+ entrega/mocap/Camino_A/mocap_producer.py           |   121 +
+ .../Camino_A/models/pose_landmarker_full.task      |   Bin 0 -> 9398198 bytes
+ entrega/mocap/Camino_A/prompt_log.md               |    19 +
+ entrega/mocap/Camino_A/prueba_A_sintetica.blend    |   Bin 0 -> 63134470 bytes
+ entrega/mocap/Camino_A/requirements-mocap.txt      |     2 +
+ .../mocap/Camino_A/requirements-tested-linux.txt   |     4 +
+ entrega/mocap/Camino_A/robot_humanoide_mocap.blend |   Bin 0 -> 63049407 bytes
+ .../Camino_A/robot_humanoide_mocap_ligero.blend    |   Bin 0 -> 42729015 bytes
+ entrega/mocap/Camino_A/ros2_bridge.py              |    47 +
+ entrega/mocap/Camino_A/run_mocap.ps1               |    11 +
+ entrega/mocap/Camino_A/run_mocap.sh                |    10 +
+ entrega/mocap/Camino_A/spec.md                     |    55 +
+ entrega/mocap/Camino_A/tests/test_mocap.py         |   104 +
+ entrega/mocap/Camino_B.zip                         |     3 +
+ entrega/mocap/Camino_B/ESTADO_ENTREGA.md           |    50 +
+ entrega/mocap/Camino_B/GRABACION.md                |    62 +
+ entrega/mocap/Camino_B/GUIA_DEFENSA.md             |    90 +
+ entrega/mocap/Camino_B/Guia_de_Defensa.pdf         |   Bin 0 -> 67299 bytes
+ entrega/mocap/Camino_B/README.md                   |    31 +
+ entrega/mocap/Camino_B/bone_map_viajero.json       |    54 +
+ .../mocap/Camino_B/datos/joint_telemetry_ros.csv   |   181 +
+ .../Camino_B/datos/joint_telemetry_ros.meta.json   |    10 +
+ .../datos/source_SYNTHETIC_NOT_FREEMOCAP.bvh       |   537 +
+ .../mocap/Camino_B/documentacion/guia_practica.pdf |   Bin 0 -> 261283 bytes
+ .../rubrica-evaluacion-mocap-retargeting.pdf       |   Bin 0 -> 330076 bytes
+ entrega/mocap/Camino_B/ensayo_sintetico_B.mp4      |   Bin 0 -> 343653 bytes
+ .../mocap/Camino_B/evidencias/anatomia_flexion.png |   Bin 0 -> 724365 bytes
+ .../mocap/Camino_B/evidencias/anatomia_reposo.png  |   Bin 0 -> 731620 bytes
+ .../mocap/Camino_B/evidencias/anatomia_wire.png    |   Bin 0 -> 723347 bytes
+ entrega/mocap/Camino_B/evidencias/asset_qa.json    | 10386 +++++++++++++++++++
+ .../mocap/Camino_B/evidencias/asset_qa_lite.json   | 10386 +++++++++++++++++++
+ .../mocap/Camino_B/evidencias/avatar_material.png  |   Bin 0 -> 534176 bytes
+ .../Camino_B/evidencias/rostro_fotografico.png     |   Bin 0 -> 549500 bytes
+ entrega/mocap/Camino_B/evidencias/test_results.txt |    17 +
+ .../mocap/Camino_B/evidencias/validation_B.json    |    18 +
+ .../Camino_B/evidencias/validation_B_linux.json    |     9 +
+ .../Camino_B/evidencias/validation_blender.json    |    36 +
+ .../evidencias/validation_capture_linux.json       |    10 +
+ .../mocap/Camino_B/evidencias/validation_lite.json |    14 +
+ .../evidencias/validation_modal_integration.json   |    14 +
+ .../Camino_B/evidencias/validation_modal_lite.json |    12 +
+ .../Camino_B/evidencias/validation_modal_live.json |    12 +
+ .../evidencias/validation_recording_blender.json   |    14 +
+ .../evidencias/validation_ros_json_linux.json      |     8 +
+ .../evidencias/validation_videos_linux.json        |    15 +
+ entrega/mocap/Camino_B/extract_joint_angles.py     |    47 +
+ entrega/mocap/Camino_B/manifest.json               |   202 +
+ entrega/mocap/Camino_B/mocap/__init__.py           |     1 +
+ entrega/mocap/Camino_B/mocap/core.py               |   224 +
+ entrega/mocap/Camino_B/prompt_log.md               |    19 +
+ entrega/mocap/Camino_B/reporte_herramienta.pdf     |   Bin 0 -> 88624 bytes
+ entrega/mocap/Camino_B/retarget_industrial.py      |   105 +
+ entrega/mocap/Camino_B/robot_humanoide_base.blend  |   Bin 0 -> 63049407 bytes
+ .../Camino_B/robot_humanoide_retargeting.blend     |   Bin 0 -> 63452410 bytes
+ entrega/mocap/Camino_B/spec.md                     |    55 +
+ entrega/mocap/LEEME.md                             |     8 +
+ entrega/mocap/checksums.json                       |    10 +
+ entrega/mocap/ensayo_sintetico_B.mp4               |   Bin 0 -> 343653 bytes
+ mocap/core.py                                      |     2 +-
+ mocap/recording.py                                 |    35 +
+ mocap_producer.py                                  |    47 +-
+ output/pdf/Guia_de_Defensa.pdf                     |   Bin 110698 -> 67299 bytes
+ output/pdf/Informe_Camino_A.pdf                    |   Bin 1680295 -> 1644400 bytes
+ output/pdf/reporte_herramienta.pdf                 |   Bin 135549 -> 88624 bytes
+ renders/mcp_blender.log                            |     6 +
+ retarget_industrial.py                             |    12 +-
+ run_mocap.sh                                       |    10 +
+ scripts/build_mocap_reports.py                     |    15 +-
+ scripts/package_mocap_paths.py                     |    30 +-
+ scripts/prepare_mocap_delivery_blends.py           |     2 +-
+ scripts/test_modal_headless.py                     |     7 +-
+ scripts/test_recording_blender.py                  |    45 +
+ spec.md                                            |     8 +-
+ tests/test_mocap.py                                |    24 +
+ tmp/mocap/extract_linux_regression.log             |    13 +
+ tmp/mocap/foto_estatica_PRUEBA_API.mp4             |   Bin 444482 -> 444607 bytes
+ tmp/mocap/modal_integration_linux.log              |     5 +
+ tmp/mocap/modal_lite_linux.log                     |     4 +
+ tmp/mocap/package_check_root.txt                   |     1 +
+ tmp/mocap/package_linux.log                        |     2 +
+ tmp/mocap/photo_validation_landmarks.json          |   296 +-
+ tmp/mocap/preview_A_frame45.png                    |   Bin 255015 -> 255016 bytes
+ tmp/mocap/preview_B_linux.log                      |   185 +
+ tmp/mocap/recording_regression.log                 |    19 +
+ tmp/mocap/recording_regression/synthetic.jsonl     |     4 +
+ .../recording_regression/synthetic_replayed.blend  |   Bin 0 -> 42748465 bytes
+ .../synthetic_replayed.capture.json                |    12 +
+ tmp/mocap/retarget_linux_regression.blend          |   Bin 0 -> 43139576 bytes
+ tmp/mocap/retarget_linux_regression.csv            |   181 +
+ tmp/mocap/retarget_linux_regression.log            |    11 +
+ tmp/mocap/retarget_linux_regression.meta.json      |    10 +
+ tmp/mocap/revision_A_linux.jpg                     |   Bin 0 -> 54988 bytes
+ tmp/mocap/revision_B_linux.jpg                     |   Bin 0 -> 54000 bytes
+ tmp/mocap/ros_bridge_linux.jsonl                   |    60 +
+ tmp/mocap/validation_camera_linux.frames.jsonl     |    45 +
+ tmp/mocap/validation_camera_linux.mp4              |   Bin 0 -> 442404 bytes
+ tmp/mocap/validation_capture_linux.jsonl           |    45 +
+ tmp/mocap/validation_jointstate_linux.json         |    27 +
+ tmp/pdfs/linux/Guia_de_Defensa-1.png               |   Bin 0 -> 95448 bytes
+ tmp/pdfs/linux/Guia_de_Defensa-2.png               |   Bin 0 -> 86433 bytes
+ tmp/pdfs/linux/Guia_de_Defensa-3.png               |   Bin 0 -> 89804 bytes
+ tmp/pdfs/linux/Guia_de_Defensa-4.png               |   Bin 0 -> 85194 bytes
+ tmp/pdfs/linux/Guia_de_Defensa_contact.png         |   Bin 0 -> 382558 bytes
+ tmp/pdfs/linux/Informe_A_final_p5.png              |   Bin 0 -> 128841 bytes
+ tmp/pdfs/linux/Informe_Camino_A-1.png              |   Bin 0 -> 149830 bytes
+ tmp/pdfs/linux/Informe_Camino_A-2.png              |   Bin 0 -> 97743 bytes
+ tmp/pdfs/linux/Informe_Camino_A-3.png              |   Bin 0 -> 81805 bytes
+ tmp/pdfs/linux/Informe_Camino_A-4.png              |   Bin 0 -> 86534 bytes
+ tmp/pdfs/linux/Informe_Camino_A-5.png              |   Bin 0 -> 91848 bytes
+ tmp/pdfs/linux/Informe_Camino_A-6.png              |   Bin 0 -> 86551 bytes
+ tmp/pdfs/linux/Informe_Camino_A_contact.png        |   Bin 0 -> 660625 bytes
+ tmp/pdfs/linux/reporte_herramienta-1.png           |   Bin 0 -> 102197 bytes
+ tmp/pdfs/linux/reporte_herramienta-2.png           |   Bin 0 -> 93745 bytes
+ tmp/pdfs/linux/reporte_herramienta-3.png           |   Bin 0 -> 84529 bytes
+ tmp/pdfs/linux/reporte_herramienta_contact.png     |   Bin 0 -> 326023 bytes
+ 182 files changed, 46843 insertions(+), 194 deletions(-)
+
+commit c49bc79d8335399a8e7060310c4df2614f6dabd7
+Author: foonky <cruzsharaid@gmail.com>
+Date:   Sun Nov 22 23:39:41 2026 -0400
+
+    Feat: Segregación de camno 1 y b, desarrollo en blemder_consumer_modal.py
+
+ blender/mocap/prueba_A_sintetica.blend             |   Bin 63134883 -> 63134470 bytes
+ blender/mocap/robot_humanoide_mocap.blend          |   Bin 63049748 -> 63049407 bytes
+ blender/mocap/robot_humanoide_mocap_ligero.blend   |   Bin 0 -> 42729015 bytes
+ blender/mocap/robot_humanoide_retargeting.blend    |   Bin 63458480 -> 63452410 bytes
+ blender_consumer_modal.py                          |    11 +-
+ docs/mocap/ESTADO_ENTREGA.md                       |    40 +
+ docs/mocap/asset_qa_lite.json                      | 10386 +++++++++++++++++++
+ docs/mocap/test_results.txt                        |   Bin 0 -> 2820 bytes
+ docs/mocap/validation_B.json                       |    18 +
+ docs/mocap/validation_lite.json                    |    14 +
+ docs/mocap/validation_mediapipe.json               |    17 +
+ docs/mocap/validation_modal_integration.json       |    13 +
+ docs/mocap/validation_modal_live.json              |    17 +-
+ entrega/mocap/ensayo_sintetico_A.mp4               |   Bin 0 -> 352398 bytes
+ entrega/mocap/joint_telemetry_ros.csv              |   360 +-
+ output/pdf/Guia_de_Defensa.pdf                     |   Bin 0 -> 110698 bytes
+ output/pdf/Informe_Camino_A.pdf                    |   Bin 0 -> 1680295 bytes
+ output/pdf/reporte_herramienta.pdf                 |   Bin 0 -> 135549 bytes
+ requirements-mocap.txt                             |     4 +-
+ retarget_industrial.py                             |    23 +-
+ scripts/build_mocap_reports.py                     |   214 +
+ scripts/optimize_mocap_live.py                     |    44 +
+ scripts/package_mocap_paths.py                     |   141 +
+ scripts/prepare_mocap_delivery_blends.py           |    21 +
+ scripts/render_mocap_pdfs.py                       |    17 +
+ scripts/render_mocap_preview.py                    |    20 +
+ scripts/test_modal_headless.py                     |    50 +
+ scripts/test_modal_live.py                         |    27 +-
+ scripts/verify_mediapipe.py                        |    40 +
+ tmp/mocap/avatar_ligero.png                        |   Bin 0 -> 763839 bytes
+ tmp/mocap/extract_B.log                            |   Bin 1446 -> 1446 bytes
+ tmp/mocap/foto_estatica_PRUEBA_API.mp4             |   Bin 0 -> 444482 bytes
+ tmp/mocap/mediapipe_test.log                       |   Bin 0 -> 3282 bytes
+ tmp/mocap/modal_full_stderr.log                    |     0
+ tmp/mocap/modal_full_stdout.log                    |     4 +
+ tmp/mocap/modal_integration.log                    |   Bin 0 -> 1040 bytes
+ tmp/mocap/modal_live_stderr.log                    |     0
+ tmp/mocap/modal_live_stdout.log                    |     4 +
+ tmp/mocap/optimize.log                             |   Bin 0 -> 1524 bytes
+ tmp/mocap/photo_validation_landmarks.json          |   266 +
+ tmp/mocap/portable.log                             |   Bin 0 -> 1574 bytes
+ tmp/mocap/preview.log                              |   Bin 0 -> 19928 bytes
+ tmp/mocap/preview_A_frame45.png                    |   Bin 0 -> 255015 bytes
+ tmp/mocap/retarget_B.log                           |   Bin 1282 -> 1282 bytes
+ tmp/pdfs/Guia_de_Defensa_1.png                     |   Bin 0 -> 95114 bytes
+ tmp/pdfs/Guia_de_Defensa_2.png                     |   Bin 0 -> 92732 bytes
+ tmp/pdfs/Guia_de_Defensa_3.png                     |   Bin 0 -> 88290 bytes
+ tmp/pdfs/Guia_de_Defensa_4.png                     |   Bin 0 -> 83451 bytes
+ tmp/pdfs/Guia_de_Defensa_sheet_0.png               |   Bin 0 -> 326584 bytes
+ tmp/pdfs/Guia_de_Defensa_sheet_1.png               |   Bin 0 -> 288607 bytes
+ tmp/pdfs/Informe_Camino_A_1.png                    |   Bin 0 -> 180135 bytes
+ tmp/pdfs/Informe_Camino_A_2.png                    |   Bin 0 -> 138467 bytes
+ tmp/pdfs/Informe_Camino_A_3.png                    |   Bin 0 -> 83351 bytes
+ tmp/pdfs/Informe_Camino_A_4.png                    |   Bin 0 -> 96082 bytes
+ tmp/pdfs/Informe_Camino_A_5.png                    |   Bin 0 -> 107975 bytes
+ tmp/pdfs/Informe_Camino_A_6.png                    |   Bin 0 -> 86742 bytes
+ tmp/pdfs/Informe_Camino_A_sheet_0.png              |   Bin 0 -> 390580 bytes
+ tmp/pdfs/Informe_Camino_A_sheet_1.png              |   Bin 0 -> 308263 bytes
+ tmp/pdfs/Informe_Camino_A_sheet_2.png              |   Bin 0 -> 302560 bytes
+ tmp/pdfs/reporte_herramienta_1.png                 |   Bin 0 -> 106767 bytes
+ tmp/pdfs/reporte_herramienta_2.png                 |   Bin 0 -> 101135 bytes
+ tmp/pdfs/reporte_herramienta_3.png                 |   Bin 0 -> 95003 bytes
+ tmp/pdfs/reporte_herramienta_sheet_0.png           |   Bin 0 -> 370292 bytes
+ tmp/pdfs/reporte_herramienta_sheet_1.png           |   Bin 0 -> 167628 bytes
+ .../rubrica-evaluacion-mocap-retargeting_1.png     |   Bin 0 -> 150921 bytes
+ .../rubrica-evaluacion-mocap-retargeting_2.png     |   Bin 0 -> 131079 bytes
+ ...ubrica-evaluacion-mocap-retargeting_sheet_0.png |   Bin 0 -> 403999 bytes
+ 67 files changed, 11546 insertions(+), 205 deletions(-)
+
+commit 1a407c053f68388c582d79eacfd2e5e22d017e79
+Author: foonky <cruzsharaid@gmail.com>
+Date:   Sun Nov 22 20:11:01 2026 -0400
+
+    feat: Creación blender_consumer_model.py
+
+ blender/mocap/prueba_A_sintetica.blend             |   Bin 0 -> 63134883 bytes
+ blender/mocap/robot_humanoide_mocap.blend          |   Bin 0 -> 63049748 bytes
+ blender/mocap/robot_humanoide_retargeting.blend    |   Bin 0 -> 63458480 bytes
+ blender_consumer_modal.py                          |    99 +
+ docs/mocap/GUIA_DEFENSA.md                         |    90 +
+ docs/mocap/GUIA_USO.md                             |   108 +
+ docs/mocap/asset_qa.json                           | 10386 +++++++++++++++++++
+ docs/mocap/prompt_log.md                           |    11 +
+ docs/mocap/validation_blender.json                 |    36 +
+ docs/mocap/validation_modal_live.json              |    13 +
+ entrega/mocap/joint_telemetry_A_synthetic.csv      |   181 +
+ .../mocap/joint_telemetry_A_synthetic.meta.json    |    10 +
+ entrega/mocap/joint_telemetry_ros.csv              |   181 +
+ entrega/mocap/joint_telemetry_ros.meta.json        |    10 +
+ entrega/mocap/ros2_joint_states_sample.json        |    27 +
+ entrega/mocap/source_SYNTHETIC_NOT_FREEMOCAP.bvh   |   537 +
+ entrega/mocap/synthetic_landmarks.jsonl            |   180 +
+ extract_joint_angles.py                            |    47 +
+ mocap/__init__.py                                  |     1 +
+ mocap/blender_adapter.py                           |    49 +
+ mocap/bone_map_viajero.json                        |    54 +
+ mocap/core.py                                      |   224 +
+ mocap/joint_limits.json                            |    11 +
+ mocap/synthetic.py                                 |    21 +
+ mocap_producer.py                                  |    90 +
+ requirements-mocap.txt                             |     2 +
+ requirements-report.txt                            |     2 +
+ retarget_industrial.py                             |    84 +
+ ros2_bridge.py                                     |    47 +
+ run_mocap.ps1                                      |    11 +
+ scripts/build_mocap_asset.py                       |   116 +
+ scripts/review_mocap_asset.py                      |    47 +
+ scripts/test_modal_live.py                         |    42 +
+ scripts/verify_mocap_blender.py                    |   107 +
+ spec.md                                            |    51 +
+ tests/test_mocap.py                                |    80 +
+ tmp/mocap/anatomia_flexion.png                     |   Bin 0 -> 724365 bytes
+ tmp/mocap/anatomia_reposo.png                      |   Bin 0 -> 731620 bytes
+ tmp/mocap/anatomia_wire.png                        |   Bin 0 -> 723347 bytes
+ tmp/mocap/avatar_flexion.png                       |   Bin 0 -> 801302 bytes
+ tmp/mocap/avatar_material.png                      |   Bin 0 -> 534176 bytes
+ tmp/mocap/avatar_reposo.png                        |   Bin 0 -> 805878 bytes
+ tmp/mocap/build.log                                |   Bin 0 -> 1420 bytes
+ tmp/mocap/extract_B.log                            |   Bin 0 -> 1446 bytes
+ tmp/mocap/retarget_B.log                           |   Bin 0 -> 1282 bytes
+ tmp/mocap/review.log                               |   Bin 0 -> 2540 bytes
+ tmp/mocap/rostro_fotografico.png                   |   Bin 0 -> 549500 bytes
+ tmp/mocap/verify_blender.log                       |   Bin 0 -> 2974 bytes
+ 48 files changed, 12955 insertions(+)
+
+commit 65fc7020968225a59641e03b242996259d8ae2d5
+Author: leonardo <tsosachugar@gmail.com>
+Date:   Sun Nov 22 16:57:43 2026 -0400
+
+    fix: conservar dedos y cerrar entrega escultorica v2
+
+ .gitattributes                                  |   1 +
+ blender/v2/viajero_esculpido.blend              |   4 +-
+ docs/v2/bitacora.md                             |   3 +
+ docs/v2/empaquetado.log                         |   4 +-
+ docs/v2/manifest_entrega.json                   |  81 ++++++++++++++----------
+ docs/v2/validacion.json                         |  22 +++----
+ docs/v2/validacion_proceso.log                  |  24 +++----
+ entrega/v2/Viajero_v2_Informe_y_Evidencias.pdf  | Bin 27299184 -> 27349469 bytes
+ entrega/v2/Viajero_v2_Personaje_Rig_Renders.zip |   4 +-
+ renders/mcp_blender.log                         |  15 +++++
+ renders/v2/anatomia_continua.png                | Bin 1565775 -> 1570806 bytes
+ renders/v2/anatomia_flexion.png                 | Bin 1569011 -> 1572319 bytes
+ renders/v2/espalda.png                          | Bin 1744600 -> 1749088 bytes
+ renders/v2/final_manos_mcp.json                 |   7 ++
+ renders/v2/frente.png                           | Bin 1815028 -> 1819844 bytes
+ renders/v2/hands_mcp.json                       |   7 ++
+ renders/v2/perfil.png                           | Bin 1704092 -> 1705060 bytes
+ renders/v2/presentacion.png                     | Bin 3820212 -> 3825232 bytes
+ renders/v2/prueba_codos_rodilla.png             | Bin 1786156 -> 1789131 bytes
+ renders/v2/revision_07_anatomia.png             | Bin 0 -> 645813 bytes
+ renders/v2/revision_07_vestido.png              | Bin 0 -> 739820 bytes
+ renders/v2/rostro_frente.png                    | Bin 1393838 -> 1393879 bytes
+ renders/v2/rostro_perfil.png                    | Bin 1331612 -> 1331166 bytes
+ renders/v2/tres_cuartos.png                     | Bin 1785493 -> 1788692 bytes
+ scripts/build_viajero_v2.py                     |   4 +-
+ scripts/package_viajero_v2.py                   |   2 +-
+ scripts/relax_viajero_v2_anatomy.py             |   6 +-
+ scripts/restore_viajero_v2_hands.py             |  61 ++++++++++++++++++
+ 28 files changed, 178 insertions(+), 67 deletions(-)
+
+commit 4b4a7e156595caea844609eddf0ba915dcffa15c
+Author: leonardo <tsosachugar@gmail.com>
+Date:   Sun Nov 22 16:50:50 2026 -0400
+
+    feat(Mejoras): cambio en el demo :D _v3
+
+ .gitattributes                                  |   1 +
+ blender/v2/viajero_esculpido.blend              |   4 +-
+ docs/v2/empaquetado.log                         |   7 +
+ docs/v2/manifest_entrega.json                   | 376 ++++++++++++++++++++++++
+ docs/v2/validacion.json                         |  42 +--
+ docs/v2/validacion_proceso.log                  |  61 ++++
+ entrega/v2/Viajero_v2_Informe_y_Evidencias.pdf  | Bin 0 -> 27299184 bytes
+ entrega/v2/Viajero_v2_Personaje_Rig_Renders.zip |   3 +
+ renders/mcp_blender.log                         | 118 ++++++++
+ renders/v2/anatomia_continua.png                | Bin 1574578 -> 1565775 bytes
+ renders/v2/anatomia_flexion.png                 | Bin 1576700 -> 1569011 bytes
+ renders/v2/final_revisado_mcp.json              |   7 +
+ renders/v2/presentacion.png                     | Bin 3694539 -> 3820212 bytes
+ renders/v2/prueba_codos_rodilla.png             | Bin 1788863 -> 1786156 bytes
+ renders/v2/rostro_frente.png                    | Bin 1396427 -> 1393838 bytes
+ renders/v2/rostro_perfil.png                    | Bin 1332449 -> 1331612 bytes
+ renders/v2/tres_cuartos.png                     | Bin 1789425 -> 1785493 bytes
+ 17 files changed, 596 insertions(+), 23 deletions(-)
+
+commit 81bdeccd5a32ce12302fbb71614ec9728bc1146e
+Merge: 11cb262 10c2447
+Author: leonardo <tsosachugar@gmail.com>
+Date:   Sun Nov 22 16:43:22 2026 -0400
+
+    Merge remote-tracking branch 'origin/main'
+
+commit 11cb2620d4dd919ecf276cbfbc964555388ab479
+Author: leonardo <tsosachugar@gmail.com>
+Date:   Sun Nov 22 16:41:59 2026 -0400
+
+    feat(Mejoras): cambio en el demo :D _v2
+
+ blender/v2/viajero_esculpido.blend |   4 +-
+ docs/v2/validacion_proceso.log     |  73 +------------------------------------
+ renders/mcp_blender.log            |   4 ++
+ renders/v2/espalda.png             | Bin 1748766 -> 1744600 bytes
+ renders/v2/frente.png              | Bin 1819095 -> 1815028 bytes
+ renders/v2/perfil.png              | Bin 1705476 -> 1704092 bytes
+ 6 files changed, 7 insertions(+), 74 deletions(-)
+
+commit 72dcafc04e1f5bf580af532ac165b8d09b8c4d33
+Author: leonardo <tsosachugar@gmail.com>
+Date:   Sun Nov 22 16:40:48 2026 -0400
+
+    feat(Mejoras): cambio en el demo :D
+
+ .gitattributes                                     |    2 +
+ ESTADO.md                                          |   14 +
+ GUIA_BLENDER.md                                    |    4 +
+ blender/v2/antes_relajacion.blend                  |    3 +
+ blender/v2/sesion_antes_de_v2.blend                |  Bin 0 -> 40400623 bytes
+ blender/v2/viajero_esculpido.blend                 |    3 +
+ "docs/Documento sin t\303\255tulo.pdf"             |  Bin 0 -> 24224229 bytes
+ ...ecnico_Proyecto_Blender_Robotica_y_Viajero.docx |  Bin 0 -> 29523164 bytes
+ ...Tecnico_Proyecto_Blender_Robotica_y_Viajero.pdf |  Bin 0 -> 2588557 bytes
+ ...anual_Tecnico_Blender_Viajero_Thiago_Sossa.docx |  Bin 0 -> 26094290 bytes
+ ...Manual_Tecnico_Blender_Viajero_Thiago_Sossa.pdf |  Bin 0 -> 3596461 bytes
+ docs/pdf_images_extracted/page_10_img_1_X41.png    |  Bin 0 -> 1310785 bytes
+ docs/pdf_images_extracted/page_10_img_2_X42.png    |  Bin 0 -> 770972 bytes
+ docs/pdf_images_extracted/page_1_img_1_X5.jpg      |  Bin 0 -> 325748 bytes
+ docs/pdf_images_extracted/page_1_img_2_X7.jpg      |  Bin 0 -> 298346 bytes
+ docs/pdf_images_extracted/page_2_img_1_X10.jpg     |  Bin 0 -> 289308 bytes
+ docs/pdf_images_extracted/page_2_img_2_X11.jpg     |  Bin 0 -> 312015 bytes
+ docs/pdf_images_extracted/page_2_img_3_X12.jpg     |  Bin 0 -> 328409 bytes
+ docs/pdf_images_extracted/page_3_img_1_X15.png     |  Bin 0 -> 2477317 bytes
+ docs/pdf_images_extracted/page_3_img_2_X16.png     |  Bin 0 -> 2527042 bytes
+ docs/pdf_images_extracted/page_4_img_1_X19.png     |  Bin 0 -> 2494622 bytes
+ docs/pdf_images_extracted/page_4_img_2_X20.png     |  Bin 0 -> 2479066 bytes
+ docs/pdf_images_extracted/page_5_img_1_X23.png     |  Bin 0 -> 652391 bytes
+ docs/pdf_images_extracted/page_5_img_2_X24.png     |  Bin 0 -> 656392 bytes
+ docs/pdf_images_extracted/page_6_img_1_X27.png     |  Bin 0 -> 629291 bytes
+ docs/pdf_images_extracted/page_6_img_2_X28.png     |  Bin 0 -> 833575 bytes
+ docs/pdf_images_extracted/page_7_img_1_X31.png     |  Bin 0 -> 1065262 bytes
+ docs/pdf_images_extracted/page_8_img_1_X34.png     |  Bin 0 -> 556514 bytes
+ docs/pdf_images_extracted/page_8_img_2_X35.png     |  Bin 0 -> 1136322 bytes
+ docs/pdf_images_extracted/page_9_img_1_X38.png     |  Bin 0 -> 1358092 bytes
+ docs/v2/GUIA_ENTREGA.md                            |   89 ++
+ docs/v2/bitacora.md                                |   47 +
+ docs/v2/escena.json                                |   47 +
+ docs/v2/mejora_continua.md                         |   27 +
+ docs/v2/prompt_log.md                              |   25 +
+ docs/v2/spec.md                                    |   40 +
+ docs/v2/validacion.json                            |   58 +
+ docs/v2/validacion_proceso.log                     |   72 ++
+ ...3 Captura_de_Movimiento_y_Gemelos_Digitales.pdf |  Bin 0 -> 22060905 bytes
+ ...ractica-captura-movimiento-retargeting-ros2.pdf |  Bin 0 -> 261283 bytes
+ .../WhatsApp Image 2026-11-18 at 18.31.52.jpeg     |  Bin 0 -> 395164 bytes
+ .../rubrica-evaluacion-mocap-retargeting.pdf       |  Bin 0 -> 330076 bytes
+ ...ecnico_Proyecto_Blender_Robotica_y_Viajero.docx |  Bin 0 -> 31576892 bytes
+ ...Tecnico_Proyecto_Blender_Robotica_y_Viajero.pdf |  Bin 0 -> 2781311 bytes
+ ...anual_Tecnico_Blender_Viajero_Thiago_Sossa.docx |  Bin 0 -> 26094290 bytes
+ ...Manual_Tecnico_Blender_Viajero_Thiago_Sossa.pdf |  Bin 0 -> 3596461 bytes
+ renders/Screenshot_20-Oct_08-19-55_17769.png       |  Bin 0 -> 834670 bytes
+ renders/Screenshot_20-Oct_08-19-58_7823.png        |  Bin 0 -> 1067233 bytes
+ renders/mcp_blender.log                            |   93 ++
+ renders/v2/anatomia_continua.png                   |  Bin 0 -> 1574578 bytes
+ renders/v2/anatomia_flexion.png                    |  Bin 0 -> 1576700 bytes
+ renders/v2/blend_anatomy_mcp.json                  |    7 +
+ renders/v2/build_mcp.json                          |    7 +
+ renders/v2/build_mcp_02.json                       |    7 +
+ renders/v2/espalda.png                             |  Bin 0 -> 1748766 bytes
+ renders/v2/final_mcp.json                          |    7 +
+ renders/v2/final_revisado_mcp.json                 |    0
+ renders/v2/frente.png                              |  Bin 0 -> 1819095 bytes
+ renders/v2/iteracion_01_cuerpo.png                 |  Bin 0 -> 743166 bytes
+ renders/v2/iteracion_01_rostro.png                 |  Bin 0 -> 516236 bytes
+ renders/v2/iteracion_02_cuerpo.png                 |  Bin 0 -> 733929 bytes
+ renders/v2/iteracion_02_rostro.png                 |  Bin 0 -> 513627 bytes
+ renders/v2/iteracion_03_cuerpo.png                 |  Bin 0 -> 734409 bytes
+ renders/v2/iteracion_03_rostro.png                 |  Bin 0 -> 657162 bytes
+ renders/v2/layers_mcp.json                         |    7 +
+ renders/v2/perfil.png                              |  Bin 0 -> 1705476 bytes
+ renders/v2/presentacion.png                        |  Bin 0 -> 3694539 bytes
+ renders/v2/prueba_codos_rodilla.png                |  Bin 0 -> 1788863 bytes
+ renders/v2/refine_mcp.json                         |    7 +
+ renders/v2/relax_mcp.json                          |    7 +
+ renders/v2/relax_mcp_02.json                       |    7 +
+ renders/v2/revision_04_espalda.png                 |  Bin 0 -> 711155 bytes
+ renders/v2/revision_04_flexion.png                 |  Bin 0 -> 739863 bytes
+ renders/v2/revision_04_perfil.png                  |  Bin 0 -> 690269 bytes
+ renders/v2/revision_05_anatomia.png                |  Bin 0 -> 645640 bytes
+ renders/v2/revision_06_anatomia.png                |  Bin 0 -> 645963 bytes
+ renders/v2/revision_06_vestido.png                 |  Bin 0 -> 739200 bytes
+ renders/v2/revision_espalda.png                    |  Bin 0 -> 710706 bytes
+ renders/v2/revision_flexion.png                    |  Bin 0 -> 742791 bytes
+ renders/v2/revision_frente.png                     |  Bin 0 -> 747238 bytes
+ renders/v2/revision_mcp.json                       |    7 +
+ renders/v2/revision_perfil.png                     |  Bin 0 -> 690009 bytes
+ renders/v2/revision_rostro_perfil.png              |  Bin 0 -> 496247 bytes
+ renders/v2/rostro_frente.png                       |  Bin 0 -> 1396427 bytes
+ renders/v2/rostro_perfil.png                       |  Bin 0 -> 1332449 bytes
+ renders/v2/tres_cuartos.png                        |  Bin 0 -> 1789425 bytes
+ scripts/blend_viajero_v2_anatomy.py                |   61 +
+ scripts/blender_mcp_client.py                      |   34 +
+ scripts/build_thiago_sossa_report.py               |  307 +++++
+ scripts/build_viajero_v2.py                        |   49 +
+ scripts/fix_viajero_v2_layers.py                   |   70 ++
+ scripts/generate_complete_manual_thiago_sossa.py   |  948 ++++++++++++++++
+ scripts/generate_full_document.py                  |  311 +++++
+ scripts/generate_project_word_report.py            | 1196 ++++++++++++++++++++
+ scripts/generate_thiago_sossa_manual.py            |  307 +++++
+ scripts/package_viajero_v2.py                      |  113 ++
+ scripts/refine_viajero_v2.py                       |   53 +
+ scripts/relax_viajero_v2_anatomy.py                |   46 +
+ scripts/render_viajero_v2.py                       |   80 ++
+ scripts/start_blender_mcp.py                       |   15 +
+ scripts/validate_viajero_v2.py                     |   76 ++
+ scripts/viajero_v2/anatomy.py                      |  136 +++
+ scripts/viajero_v2/common.py                       |  121 ++
+ scripts/viajero_v2/hair.py                         |   68 ++
+ scripts/viajero_v2/scene.py                        |   81 ++
+ scripts/viajero_v2/wardrobe.py                     |  117 ++
+ 106 files changed, 4776 insertions(+)
+
+commit 10c2447aee12f3750f9ac3620ebe325141a39229
+Author: leonidas854 <tsosachugar@gmail.com>
+Date:   Fri Nov 20 09:52:38 2026 -0400
+
+    feat(holis):holas_v10
+
+ .agents/skills/atlas-uv-fitting/SKILL.md           |  63 ++
+ .../scripts/atlas_region_detector.py               |  37 +
+ .../scripts/atlas_region_mapper.py                 |  41 +
+ .agents/skills/blender-addon-development/SKILL.md  |  50 ++
+ .../assets/addon_template/__init__.py              |  25 +
+ .../assets/addon_template/blender_manifest.toml    |  29 +
+ .../assets/addon_template/operators.py             |  33 +
+ .../assets/addon_template/ui.py                    |  30 +
+ .agents/skills/blender-animation/SKILL.md          |  62 ++
+ .agents/skills/blender-animation/scripts/_bpyx.py  | 136 ++++
+ .../blender-animation/scripts/bake_action.py       | 158 ++++
+ .../skills/blender-animation/scripts/loop_check.py | 126 +++
+ .../skills/blender-animation/scripts/retarget.py   | 201 +++++
+ .agents/skills/blender-asset-qa/SKILL.md           |  59 ++
+ .agents/skills/blender-asset-qa/scripts/_bpyx.py   | 136 ++++
+ .../skills/blender-asset-qa/scripts/qa_check.py    | 428 +++++++++++
+ .../blender-asset-qa/scripts/review_shots.py       | 144 ++++
+ .agents/skills/blender-cameras/SKILL.md            | 309 ++++++++
+ .agents/skills/blender-cameras/evals/evals.json    |  23 +
+ .../skills/blender-cameras/references/overview.md  | 263 +++++++
+ .agents/skills/blender-character-rigging/SKILL.md  |  55 ++
+ .../blender-character-rigging/scripts/_bpyx.py     | 136 ++++
+ .../blender-character-rigging/scripts/bind_mesh.py | 109 +++
+ .../blender-character-rigging/scripts/rig_check.py | 186 +++++
+ .../scripts/rigify_build.py                        | 190 +++++
+ .../scripts/stress_poses.py                        | 127 +++
+ .agents/skills/blender-clothing/SKILL.md           |  47 ++
+ .agents/skills/blender-clothing/scripts/_bpyx.py   | 136 ++++
+ .agents/skills/blender-clothing/scripts/garment.py | 260 +++++++
+ .agents/skills/blender-core/SKILL.md               |  87 +++
+ .../blender-core/references/api-changes-5x.md      | 110 +++
+ .../skills/blender-core/references/bpy-patterns.md | 187 +++++
+ .agents/skills/blender-core/scripts/_bpyx.py       | 136 ++++
+ .agents/skills/blender-core/scripts/env_report.py  |  60 ++
+ .../skills/blender-core/scripts/run_in_blender.py  |  91 +++
+ .agents/skills/blender-environment-kits/SKILL.md   |  47 ++
+ .../blender-environment-kits/scripts/_bpyx.py      | 136 ++++
+ .../blender-environment-kits/scripts/kit_check.py  | 138 ++++
+ .../blender-environment-kits/scripts/scatter.py    | 255 +++++++
+ .../blender-environment-kits/scripts/terrain.py    | 245 ++++++
+ .agents/skills/blender-export-pipelines/SKILL.md   |  63 ++
+ .../references/godot-web.md                        |  22 +
+ .../blender-export-pipelines/references/roblox.md  |  42 +
+ .../blender-export-pipelines/references/unity.md   |  27 +
+ .../blender-export-pipelines/references/unreal.md  |  32 +
+ .../blender-export-pipelines/scripts/_bpyx.py      | 136 ++++
+ .../scripts/export_asset.py                        | 189 +++++
+ .agents/skills/blender-facial-shapekeys/SKILL.md   |  54 ++
+ .../blender-facial-shapekeys/scripts/_bpyx.py      | 136 ++++
+ .../blender-facial-shapekeys/scripts/shapekeys.py  | 136 ++++
+ .agents/skills/blender-game-optimization/SKILL.md  |  67 ++
+ .../blender-game-optimization/scripts/_bpyx.py     | 136 ++++
+ .../blender-game-optimization/scripts/make_lods.py |  94 +++
+ .../scripts/mesh_stats.py                          |  86 +++
+ .agents/skills/blender-geometry-nodes/SKILL.md     |  61 ++
+ .../blender-geometry-nodes/references/recipes.md   |  66 ++
+ .../skills/blender-geometry-nodes/scripts/_bpyx.py | 136 ++++
+ .../blender-geometry-nodes/scripts/gn_builder.py   | 208 +++++
+ .agents/skills/blender-hair-grooming/SKILL.md      |  58 ++
+ .../skills/blender-hair-grooming/scripts/_bpyx.py  | 136 ++++
+ .../skills/blender-hair-grooming/scripts/groom.py  | 330 ++++++++
+ .../skills/blender-hardsurface-modeling/SKILL.md   |  64 ++
+ .../blender-hardsurface-modeling/scripts/_bpyx.py  | 136 ++++
+ .../scripts/apply_stack.py                         | 104 +++
+ .agents/skills/blender-lighting-lookdev/SKILL.md   |  52 ++
+ .../blender-lighting-lookdev/scripts/_bpyx.py      | 136 ++++
+ .../blender-lighting-lookdev/scripts/turntable.py  | 176 +++++
+ .agents/skills/blender-pbr-materials/SKILL.md      |  57 ++
+ .../blender-pbr-materials/references/pbr-values.md |  47 ++
+ .../skills/blender-pbr-materials/scripts/_bpyx.py  | 136 ++++
+ .../scripts/build_pbr_material.py                  | 238 ++++++
+ .../skills/blender-pipeline-automation/SKILL.md    |  60 ++
+ .../blender-pipeline-automation/scripts/_bpyx.py   | 136 ++++
+ .../scripts/batch_process.py                       | 154 ++++
+ .agents/skills/blender-rendering/SKILL.md          |  71 ++
+ .agents/skills/blender-rendering/scripts/_bpyx.py  | 136 ++++
+ .../blender-rendering/scripts/render_batch.py      | 165 ++++
+ .agents/skills/blender-retopology-uv/SKILL.md      |  61 ++
+ .../skills/blender-retopology-uv/scripts/_bpyx.py  | 136 ++++
+ .../blender-retopology-uv/scripts/auto_retopo.py   | 101 +++
+ .../blender-retopology-uv/scripts/texel_density.py | 123 +++
+ .../blender-retopology-uv/scripts/uv_pack.py       | 116 +++
+ .agents/skills/blender-scene-setup/SKILL.md        |  73 ++
+ .../skills/blender-scene-setup/scripts/_bpyx.py    | 136 ++++
+ .../blender-scene-setup/scripts/scene_audit.py     | 117 +++
+ .agents/skills/blender-sculpting/SKILL.md          |  54 ++
+ .../references/forms-and-bake-sources.md           |  38 +
+ .agents/skills/blender-sculpting/scripts/_bpyx.py  | 136 ++++
+ .../skills/blender-sculpting/scripts/sculpt_ops.py |  91 +++
+ .agents/skills/blender-simulation/SKILL.md         |  67 ++
+ .agents/skills/blender-simulation/scripts/_bpyx.py | 136 ++++
+ .../skills/blender-simulation/scripts/sim_setup.py | 204 +++++
+ .agents/skills/blender-stylized-npr/SKILL.md       |  62 ++
+ .../skills/blender-stylized-npr/scripts/_bpyx.py   | 136 ++++
+ .../blender-stylized-npr/scripts/toon_setup.py     | 365 +++++++++
+ .agents/skills/blender-texture-baking/SKILL.md     |  69 ++
+ .../skills/blender-texture-baking/scripts/_bpyx.py | 136 ++++
+ .../blender-texture-baking/scripts/bake_maps.py    | 267 +++++++
+ .agents/skills/blender-texturing/SKILL.md          |  56 ++
+ .../references/trims-tiling-painting.md            |  41 +
+ .agents/skills/blender-texturing/scripts/_bpyx.py  | 136 ++++
+ .agents/skills/blender-texturing/scripts/decal.py  | 133 ++++
+ .../blender-texturing/scripts/smart_material.py    | 329 ++++++++
+ .agents/skills/blender-time-of-day/SKILL.md        |  62 ++
+ .../references/fog-volumetrics.md                  |  38 +
+ .../blender-time-of-day/references/light-values.md |  53 ++
+ .../references/night-and-moods.md                  |  36 +
+ .../skills/blender-time-of-day/scripts/_bpyx.py    | 136 ++++
+ .../blender-time-of-day/scripts/scene_mood.py      | 469 ++++++++++++
+ .agents/skills/blender-video-editing/SKILL.md      |  50 ++
+ .../skills/blender-video-editing/scripts/_bpyx.py  | 136 ++++
+ .../blender-video-editing/scripts/track_camera.py  | 103 +++
+ .../blender-video-editing/scripts/vse_edit.py      | 164 ++++
+ .agents/skills/blender-weather-fx/SKILL.md         |  64 ++
+ .../references/realtime-engines.md                 |  25 +
+ .../references/weather-values.md                   |  40 +
+ .agents/skills/blender-weather-fx/scripts/_bpyx.py | 136 ++++
+ .../skills/blender-weather-fx/scripts/lightning.py | 182 +++++
+ .../blender-weather-fx/scripts/precipitation.py    | 355 +++++++++
+ .../blender-weather-fx/scripts/surface_weather.py  | 366 +++++++++
+ .agents/skills/blender-workflow-recipes/SKILL.md   |  75 ++
+ .agents/skills/contour-to-mesh/SKILL.md            |  87 +++
+ .../contour-to-mesh/scripts/mask_to_mesh_recipe.py |  86 +++
+ .../scripts/source_locked_skin_recipe.py           | 120 +++
+ .agents/skills/orthographic-registration/SKILL.md  |  45 ++
+ .../scripts/register_views.py                      |  37 +
+ .../skills/quality-refinement-autoloop/SKILL.md    | 122 +++
+ .../scripts/ralph_autoloop_plan.py                 |  48 ++
+ .../scripts/release_readiness_check.py             |  30 +
+ .../scripts/sanitize_skill_contributions.py        |  32 +
+ .../skills/reference-analysis-validator/SKILL.md   |  67 ++
+ .../references/metrics-and-thresholds.md           |  42 +
+ .../scripts/reference_manifest_compiler.py         | 113 +++
+ .../scripts/render_overlay_validator.py            |  77 ++
+ .agents/skills/reference-look-calibration/SKILL.md |  54 ++
+ .../scripts/look_fit_report.py                     |  79 ++
+ .agents/skills/reference-to-3d/SKILL.md            | 197 +++++
+ .agents/skills/reference-to-3d/evals/evals.json    |  47 ++
+ .../skills/reference-to-3d/references/overview.md  |  30 +
+ .../scripts/silhouette_validator.py                |  68 ++
+ .../reference-to-3d/scripts/template_analyzer.py   | 110 +++
+ .agents/skills/text-to-blender/SKILL.md            | 262 +++++++
+ .../assets/v0.4.0-validation/README.md             |  15 +
+ .../test1-modeling-materials-lighting-render.webp  | Bin 0 -> 7422 bytes
+ .../v0.4.0-validation/test2-glass-cycles.webp      | Bin 0 -> 13180 bytes
+ .../v0.4.0-validation/test3-anim-frame001.webp     | Bin 0 -> 3024 bytes
+ .../v0.4.0-validation/test3-anim-frame048.webp     | Bin 0 -> 3024 bytes
+ .../v0.4.0-validation/test3-anim-frame096.webp     | Bin 0 -> 3024 bytes
+ .../M_sword_FINAL_v0.6.0.webp                      | Bin 0 -> 4290 bytes
+ .../M_sword_attempt1_broken_world.webp             | Bin 0 -> 4880 bytes
+ .../M_sword_attempt2_clean_world.webp              | Bin 0 -> 6584 bytes
+ .../M_sword_attempt3_aimed_lights.webp             | Bin 0 -> 8244 bytes
+ ...empt4_correct_dimensions_wrong_orientation.webp | Bin 0 -> 3324 bytes
+ .../M_sword_attempt5_rotated_no_taper.webp         | Bin 0 -> 3368 bytes
+ .../M_sword_attempt6_with_pointed_tip.webp         | Bin 0 -> 3824 bytes
+ .../assets/v0.6.0-round2-validation/README.md      |  30 +
+ .../assets/v0.7.0-bottle-validation/README.md      |  30 +
+ .../bottle_FINAL_v0.7.0.webp                       | Bin 0 -> 8892 bytes
+ .../v0.7.0-bottle-validation/bottle_first_try.webp | Bin 0 -> 8584 bytes
+ .../assets/v0.8.0-chair-validation/README.md       |  45 ++
+ .../chair_FINAL_v0.8.0.webp                        | Bin 0 -> 16986 bytes
+ .../chair_attempt1_simple_rectangles.webp          | Bin 0 -> 18908 bytes
+ .../chair_attempt2_overcooked_wood.webp            | Bin 0 -> 26584 bytes
+ .../chair_attempt3_balanced_wood.webp              | Bin 0 -> 14390 bytes
+ .../01_bottle_glass_class_lighting.webp            | Bin 0 -> 8050 bytes
+ .../02_bottle_proper_wine_density.webp             | Bin 0 -> 8736 bytes
+ .../03_aviator_wireframe_to_3d.webp                | Bin 0 -> 6438 bytes
+ .../04_aviator_chained_upgrade.webp                | Bin 0 -> 13724 bytes
+ .../05_aviator_proper_rayban_dimensions.webp       | Bin 0 -> 11922 bytes
+ .../v1.1.0-validation/desk_lamp_emission.webp      | Bin 0 -> 8054 bytes
+ .../01_broadcaster_too_bright.webp                 | Bin 0 -> 9430 bytes
+ .../02_broadcaster_neutral_dominates.webp          | Bin 0 -> 8830 bytes
+ .../03_broadcaster_synthwave_FINAL.webp            | Bin 0 -> 11176 bytes
+ ..._broadcaster_with_features_still_not_human.webp | Bin 0 -> 12198 bytes
+ .../assets/v1.4.0-validation/README.md             |  13 +
+ .../assets/v1.4.0-validation/aviator.png           | Bin 0 -> 39619 bytes
+ .../assets/v1.4.0-validation/bottle.png            | Bin 0 -> 36980 bytes
+ .../v1.4.0-validation/broadcaster_avatar.png       | Bin 0 -> 48030 bytes
+ .../assets/v1.4.0-validation/chair.png             | Bin 0 -> 48014 bytes
+ .../assets/v1.4.0-validation/desk_lamp.png         | Bin 0 -> 41725 bytes
+ .../assets/v1.4.0-validation/sword.png             | Bin 0 -> 41911 bytes
+ .../text-to-blender/evals/backend-scenarios.json   |  99 +++
+ .agents/skills/text-to-blender/evals/evals.json    |  23 +
+ .../text-to-blender/references/agent-hosts.md      | 100 +++
+ .../text-to-blender/references/assembly-order.md   | 109 +++
+ .../references/blender-version-compat.md           |  72 ++
+ .../references/common-object-dimensions.md         | 253 ++++++
+ .../text-to-blender/references/mcp-backends.md     | 114 +++
+ .agents/skills/wireframe-to-3d/SKILL.md            | 309 ++++++++
+ .agents/skills/wireframe-to-3d/evals/evals.json    |  23 +
+ .../wireframe-to-3d/references/algorithms.md       | 680 +++++++++++++++++
+ .../wireframe-to-3d/references/best-practices.md   | 849 +++++++++++++++++++++
+ .../wireframe-to-3d/references/blender-patterns.md | 712 +++++++++++++++++
+ .../wireframe-to-3d/scripts/wireframe_analyzer.py  | 374 +++++++++
+ skills-lock.json                                   | 271 +++++++
+ 195 files changed, 20857 insertions(+)
+
+commit b1748695d6d74fd6dfeec8bb9996a959e4105959
+Author: leonidas854 <tsosachugar@gmail.com>
+Date:   Tue Oct 20 07:12:46 2026 -0400
+
+    feature:nuevos_avances
+
+ .agents/skills/viajero-materiales/SKILL.md         |   38 +
+ .agents/skills/viajero-modelado/SKILL.md           |   45 +
+ .agents/skills/viajero-rig/SKILL.md                |   35 +
+ ESTADO.md                                          |   34 +
+ GUIA_BLENDER.md                                    |   76 ++
+ PLAN_PROYECTO.md                                   |   26 +
+ README.md                                          |   93 +-
+ assets/materiales/viajero_materiales.blend         |  Bin 0 -> 945299 bytes
+ blender/01_referencias.blend                       |  Bin 0 -> 89204 bytes
+ blender/02_blockout.blend                          |  Bin 0 -> 164536 bytes
+ blender/03_cuerpo_base.blend                       |  Bin 0 -> 381704 bytes
+ blender/04_cabeza_rostro.blend                     |  Bin 0 -> 32488433 bytes
+ blender/05_cabello.blend                           |  Bin 0 -> 32543532 bytes
+ blender/06_ropa_base.blend                         |  Bin 0 -> 32619704 bytes
+ blender/07_ropa_detallada.blend                    |  Bin 0 -> 32866661 bytes
+ blender/08_accesorios.blend                        |  Bin 0 -> 33018667 bytes
+ blender/09_materiales.blend                        |  Bin 0 -> 38400880 bytes
+ blender/10_rigging.blend                           |  Bin 0 -> 40411815 bytes
+ blender/personaje_final.blend                      |  Bin 0 -> 40368288 bytes
+ .../20261020_065532/04_cabeza_rostro.blend         |  Bin 0 -> 32488761 bytes
+ blender/respaldo/20261020_065532/05_cabello.blend  |  Bin 0 -> 32533421 bytes
+ .../respaldo/20261020_065532/06_ropa_base.blend    |  Bin 0 -> 32611659 bytes
+ .../20261020_065532/07_ropa_detallada.blend        |  Bin 0 -> 32846153 bytes
+ .../respaldo/20261020_065532/08_accesorios.blend   |  Bin 0 -> 32984960 bytes
+ .../respaldo/20261020_065532/09_materiales.blend   |  Bin 0 -> 38141369 bytes
+ blender/respaldo/20261020_065532/10_rigging.blend  |  Bin 0 -> 40222303 bytes
+ .../respaldo/20261020_065532/personaje_final.blend |  Bin 0 -> 40239848 bytes
+ .../20261020_065740/04_cabeza_rostro.blend         |  Bin 0 -> 32481251 bytes
+ blender/respaldo/20261020_065740/05_cabello.blend  |  Bin 0 -> 32535600 bytes
+ .../respaldo/20261020_065740/06_ropa_base.blend    |  Bin 0 -> 32616095 bytes
+ .../20261020_065740/07_ropa_detallada.blend        |  Bin 0 -> 32859022 bytes
+ .../respaldo/20261020_065740/08_accesorios.blend   |  Bin 0 -> 33022501 bytes
+ .../respaldo/20261020_065740/09_materiales.blend   |  Bin 0 -> 38402387 bytes
+ blender/respaldo/20261020_065740/10_rigging.blend  |  Bin 0 -> 40405279 bytes
+ .../respaldo/20261020_065740/personaje_final.blend |  Bin 0 -> 40344312 bytes
+ .../20261020_070154/04_cabeza_rostro.blend         |  Bin 0 -> 32488780 bytes
+ blender/respaldo/20261020_070154/05_cabello.blend  |  Bin 0 -> 32543038 bytes
+ .../respaldo/20261020_070154/06_ropa_base.blend    |  Bin 0 -> 32623704 bytes
+ .../20261020_070154/07_ropa_detallada.blend        |  Bin 0 -> 32855781 bytes
+ .../respaldo/20261020_070154/08_accesorios.blend   |  Bin 0 -> 33013384 bytes
+ .../respaldo/20261020_070154/09_materiales.blend   |  Bin 0 -> 38393848 bytes
+ blender/respaldo/20261020_070154/10_rigging.blend  |  Bin 0 -> 40383339 bytes
+ .../respaldo/20261020_070154/personaje_final.blend |  Bin 0 -> 40323425 bytes
+ .../20261020_070647/04_cabeza_rostro.blend         |  Bin 0 -> 32490235 bytes
+ blender/respaldo/20261020_070647/05_cabello.blend  |  Bin 0 -> 32543885 bytes
+ .../respaldo/20261020_070647/06_ropa_base.blend    |  Bin 0 -> 32621027 bytes
+ .../20261020_070647/07_ropa_detallada.blend        |  Bin 0 -> 32865628 bytes
+ .../respaldo/20261020_070647/08_accesorios.blend   |  Bin 0 -> 33032425 bytes
+ .../respaldo/20261020_070647/09_materiales.blend   |  Bin 0 -> 38411511 bytes
+ blender/respaldo/20261020_070647/10_rigging.blend  |  Bin 0 -> 40414468 bytes
+ .../respaldo/20261020_070647/personaje_final.blend |  Bin 0 -> 40374691 bytes
+ docs/README_pipeline_anterior.md                   |   80 ++
+ docs/decisiones_anteriores.md                      |   18 +
+ docs/decisiones_diseno.md                          |   25 +
+ docs/entrega_examen.md                             |   37 +
+ docs/evidencia_escena.json                         | 1221 ++++++++++++++++++++
+ docs/materiales.md                                 |   31 +
+ docs/pendientes.md                                 |   18 +
+ docs/proporciones.md                               |   21 +
+ docs/proporciones_anteriores.md                    |   31 +
+ docs/rigging.md                                    |   39 +
+ docs/topologia.md                                  |   20 +
+ docs/validacion_viajero.json                       |   48 +
+ entrega/Viajero_Entre_Epocas_Dossier.pdf           |  Bin 0 -> 28947904 bytes
+ exports/fbx/viajero.fbx                            |  Bin 0 -> 36112844 bytes
+ exports/glb/viajero.glb                            |  Bin 0 -> 21526156 bytes
+ ...ca.png => 01_concepto_viajero_entre_epocas.png} |  Bin
+ ...iagrama_1.png => 02_cuerpo_base_referencia.png} |  Bin
+ ...a_diagrama_2.png => 03_ropa_e_indumentaria.png} |  Bin
+ .../0a1ee125-0e64-493b-ad99-ef10e8d48664.png       |  Bin 0 -> 2623140 bytes
+ .../1522e202-7478-4519-b36c-373d40ab9942.png       |  Bin 0 -> 2693599 bytes
+ .../2544d06e-daaf-4839-b415-eacb551190ca.png       |  Bin 0 -> 2647928 bytes
+ .../401bf35b-6dce-4e4c-9ba2-211ffec913e2.png       |  Bin 0 -> 2673596 bytes
+ .../59c91308-3ee5-4b1f-9625-d2793f14dc97.png       |  Bin 0 -> 2646355 bytes
+ .../5aa4beba-f7f0-4605-b307-40754694e3fa.png       |  Bin 0 -> 2706547 bytes
+ .../ccd73134-8184-4cfa-ab7a-432f2db8610e.png       |  Bin 0 -> 2711486 bytes
+ .../e8d24b0a-f38f-42ce-9170-2f666212fbb7.png       |  Bin 0 -> 2618977 bytes
+ ...de_anatomico.jpeg => rubrica_fases_examen.jpeg} |  Bin
+ .../cuerpo_base/02_cuerpo_base_referencia.png      |  Bin 0 -> 2299888 bytes
+ .../fichas_detalladas/ficha_01_chaqueta_abrigo.png |  Bin 0 -> 2706547 bytes
+ .../fichas_detalladas/ficha_02_camisa_chaleco.png  |  Bin 0 -> 2647928 bytes
+ .../ficha_03_pantalon_piezas_inferiores.png        |  Bin 0 -> 2623140 bytes
+ .../ficha_04_bufanda_guantes_telas.png             |  Bin 0 -> 2711486 bytes
+ .../ficha_05_botas_del_viajero.png                 |  Bin 0 -> 2618977 bytes
+ .../ficha_06_cinturones_bolso_correas.png          |  Bin 0 -> 2646355 bytes
+ .../ficha_07_talisman_gafas_accesorios.png         |  Bin 0 -> 2673596 bytes
+ .../ficha_08_caracterizacion_ensamblaje_final.png  |  Bin 0 -> 2693599 bytes
+ .../foto_01_cuerpo_tpose.jpeg                      |  Bin 0 -> 737708 bytes
+ .../foto_02_frontal_rostro.jpeg                    |  Bin 0 -> 694808 bytes
+ .../foto_03_lateral_perfil.jpeg                    |  Bin 0 -> 652300 bytes
+ .../foto_04_pose_adicional.jpeg                    |  Bin 0 -> 631173 bytes
+ .../foto_05_cuerpo_completo.jpeg                   |  Bin 0 -> 727677 bytes
+ .../01_concepto_viajero_entre_epocas.png           |  Bin 0 -> 2608712 bytes
+ referencias/rubrica_fases_examen.jpeg              |  Bin 0 -> 222091 bytes
+ .../vestimenta_general/03_ropa_e_indumentaria.png  |  Bin 0 -> 2623366 bytes
+ renders/accesorios/abrigo.png                      |  Bin 0 -> 1835840 bytes
+ renders/accesorios/bolso.png                       |  Bin 0 -> 1832949 bytes
+ renders/accesorios/botas.png                       |  Bin 0 -> 1702115 bytes
+ renders/accesorios/cinturones.png                  |  Bin 0 -> 1893732 bytes
+ renders/accesorios/talisman.png                    |  Bin 0 -> 1956212 bytes
+ renders/cuerpo_base/blockout_34view.png            |  Bin 0 -> 1095209 bytes
+ renders/cuerpo_base/blockout_back.png              |  Bin 0 -> 993863 bytes
+ renders/cuerpo_base/blockout_front.png             |  Bin 0 -> 990672 bytes
+ renders/cuerpo_base/blockout_side.png              |  Bin 0 -> 969113 bytes
+ renders/cuerpo_base/cuerpo_base_34view.png         |  Bin 0 -> 1143196 bytes
+ renders/cuerpo_base/cuerpo_base_back.png           |  Bin 0 -> 1013060 bytes
+ renders/cuerpo_base/cuerpo_base_front.png          |  Bin 0 -> 994386 bytes
+ renders/cuerpo_base/cuerpo_base_side.png           |  Bin 0 -> 978721 bytes
+ renders/final/preview.png                          |  Bin 0 -> 1106670 bytes
+ renders/final/viajero_1920x1080.png                |  Bin 0 -> 2255333 bytes
+ renders/final/viajero_presentacion.png             |  Bin 0 -> 4823790 bytes
+ renders/poses/01_A_pose.png                        |  Bin 0 -> 819082 bytes
+ renders/poses/02_T_pose.png                        |  Bin 0 -> 811822 bytes
+ renders/poses/03_Brazos_elevados.png               |  Bin 0 -> 825060 bytes
+ renders/poses/04_Brazos_delante.png                |  Bin 0 -> 803436 bytes
+ renders/poses/05_Codos_flexionados.png             |  Bin 0 -> 808717 bytes
+ renders/poses/06_Paso_caminata.png                 |  Bin 0 -> 813968 bytes
+ renders/poses/07_Sentado_prueba.png                |  Bin 0 -> 801038 bytes
+ renders/poses/08_Agachado_prueba.png               |  Bin 0 -> 807413 bytes
+ renders/poses/09_Giro_torso.png                    |  Bin 0 -> 814246 bytes
+ renders/poses/10_Giro_cabeza.png                   |  Bin 0 -> 817740 bytes
+ renders/poses/11_Sorpresa.png                      |  Bin 0 -> 818388 bytes
+ renders/poses/12_Reflexion.png                     |  Bin 0 -> 814880 bytes
+ renders/poses/13_Presentacion.png                  |  Bin 0 -> 807694 bytes
+ renders/rostro/cabello.png                         |  Bin 0 -> 1673406 bytes
+ renders/rostro/preview.png                         |  Bin 0 -> 877477 bytes
+ renders/rostro/rostro_frente.png                   |  Bin 0 -> 1715174 bytes
+ renders/rostro/rostro_perfil.png                   |  Bin 0 -> 1640146 bytes
+ renders/turnaround/espalda.png                     |  Bin 0 -> 2078756 bytes
+ renders/turnaround/frente.png                      |  Bin 0 -> 2188372 bytes
+ renders/turnaround/perfil_derecho.png              |  Bin 0 -> 2029623 bytes
+ renders/turnaround/perfil_izquierdo.png            |  Bin 0 -> 2022806 bytes
+ renders/turnaround/tres_cuartos.png                |  Bin 0 -> 2186051 bytes
+ scripts/build_viajero.py                           |  833 +++++++++++++
+ scripts/create_base_mesh.py                        |  417 +++++++
+ scripts/create_body_blockout.py                    |  473 ++++++++
+ scripts/package_viajero.py                         |  205 ++++
+ scripts/render_viajero.py                          |   99 ++
+ scripts/setup_references.py                        |  129 +++
+ scripts/validate_exports_viajero.py                |   40 +
+ scripts/validate_viajero.py                        |   72 ++
+ scripts/viajero_lib.py                             |  215 ++++
+ tests/test_full_stylized_character.py              |  327 ++++++
+ tests/test_fused_character.py                      |  272 +++++
+ tests/test_organic_body.py                         |  246 ++++
+ tests/test_quad_body.py                            |   66 ++
+ tests/test_quadriflow.py                           |   22 +
+ tests/test_skin_mesh.py                            |   44 +
+ tests/test_solid_render.py                         |  129 +++
+ 149 files changed, 5455 insertions(+), 70 deletions(-)
+
+commit 106d735b2555c12c165eb06e5e204a4432779b16
+Author: leonidas854 <tsosachugar@gmail.com>
+Date:   Tue Oct 20 01:18:31 2026 -0400
+
+    docs: organize uploaded reference diagrams with descriptive filenames
+
+ references/referencia_diagrama_1.png | Bin 0 -> 2299888 bytes
+ references/referencia_diagrama_2.png | Bin 0 -> 2623366 bytes
+ 2 files changed, 0 insertions(+), 0 deletions(-)
+
+commit 4caff660f593313785fc8eca55a81c0d133eba00
+Author: leonidas854 <tsosachugar@gmail.com>
+Date:   Tue Oct 20 01:11:03 2026 -0400
+
+    refactor: organize workspace structure, group PNGs, JSONs, blends, and modular scripts
+
+ .agents/skills/blender-robotics/SKILL.md           |  103 +-
+ README.md                                          |   65 +-
+ .../blends/human/leonidas_human_180.blend          |  Bin 0 -> 2846876 bytes
+ .../robot_archive}/robot_character.blend           |  Bin
+ .../blends/robot_archive/robot_final_phase5.blend  |  Bin 0 -> 232646 bytes
+ .../blends/robot_archive/robot_v1_blockout.blend   |  Bin 0 -> 316613 bytes
+ .../blends/robot_archive/robot_v2_refined.blend    |  Bin 0 -> 202188 bytes
+ .../blends/robot_archive/robot_v3_details.blend    |  Bin 0 -> 231838 bytes
+ character_data/face_mesh.obj                       | 1853 --------------------
+ character_data/landmark_preview.jpg                |  Bin 310640 -> 0 bytes
+ character_data/meshes/face_mesh.obj                |  204 +++
+ character_data/metrics/body_metrics_real.json      |   60 +
+ .../{ => metrics}/character_profile.json           |    0
+ .../renders/biometrics/body_analysis_debug.png     |  Bin 0 -> 2457660 bytes
+ .../renders/biometrics/landmark_preview.jpg        |  Bin 0 -> 338074 bytes
+ character_data/{ => renders/biometrics}/photo.jpg  |  Bin
+ .../renders/human/human_model_34view.png           |  Bin 0 -> 2007906 bytes
+ .../renders/human/human_model_comparison.png       |  Bin 0 -> 2001809 bytes
+ character_data/renders/human/human_model_front.png |  Bin 0 -> 2005632 bytes
+ .../robot_archive/phase4_capture1_blockout.png     |  Bin 0 -> 2031968 bytes
+ .../robot_archive/phase4_capture2_refined.png      |  Bin 0 -> 2057648 bytes
+ .../robot_archive/phase4_capture3_details.png      |  Bin 0 -> 461260 bytes
+ .../robot_archive/phase5_lighting_positions.png    |  Bin 0 -> 952244 bytes
+ .../robot_archive/phase5_lighting_scheme.png       |  Bin 0 -> 845727 bytes
+ .../renders/robot_archive/phase5_render_34view.png |  Bin 0 -> 2222172 bytes
+ .../renders/robot_archive/phase5_render_final.png  |  Bin 0 -> 2035548 bytes
+ .../renders/robot_archive/phase5_render_front.png  |  Bin 0 -> 2202221 bytes
+ .../{ => renders/robot_archive}/render_preview.png |  Bin
+ characterize.sh                                    |   12 +-
+ .../0c7162c8-2cff-4c69-91c1-64a81f3f18c9.jpeg      |  Bin 0 -> 737708 bytes
+ .../ab387ed5-2082-413c-8c50-cab78fceac93.jpeg      |  Bin 0 -> 652300 bytes
+ .../ac84a960-be29-435c-8514-d8435e038049.jpeg      |  Bin 0 -> 631173 bytes
+ .../da4a43d5-a529-4633-8312-5c2711cbba88.jpeg      |  Bin 0 -> 694808 bytes
+ .../f192c9f4-4f48-4dc9-bdc5-2c219fd851ef.jpeg      |  Bin 0 -> 727677 bytes
+ models/pose_landmarker_full.task                   |  Bin 0 -> 9398198 bytes
+ pdfs/8 EL ARTE DE CONTAR HISTORIAS.pdf             |  Bin 0 -> 1288710 bytes
+ ....1 EL ARTE DE CONTAR HISTORIAS - PERSONAJES.pdf |  Bin 0 -> 1105483 bytes
+ references/referencia_fases_robotica.png           |  Bin 0 -> 2608712 bytes
+ references/referencia_molde_anatomico.jpeg         |  Bin 0 -> 222091 bytes
+ run_blender.sh                                     |    2 +-
+ .../build_robot_character.py                       |    0
+ scripts/{ => archive_robotics}/capture_photo.py    |    0
+ .../{ => archive_robotics}/face_mesh_extractor.py  |    0
+ scripts/archive_robotics/phase4_block_out.py       |   93 +
+ scripts/archive_robotics/phase4_details_robotic.py |  533 ++++++
+ .../archive_robotics/phase4_refine_head_torso.py   |  582 ++++++
+ scripts/archive_robotics/phase5_final_render.py    |  351 ++++
+ .../archive_robotics/phase5_materials_lighting.py  |  572 ++++++
+ scripts/archive_robotics/render_final_fix.py       |  369 ++++
+ .../archive_robotics/robotics_anatomy/__init__.py  |   36 +
+ scripts/archive_robotics/robotics_anatomy/arms.py  |  202 +++
+ .../archive_robotics/robotics_anatomy/head_neck.py |  155 ++
+ scripts/archive_robotics/robotics_anatomy/legs.py  |  233 +++
+ .../archive_robotics/robotics_anatomy/materials.py |   34 +
+ .../archive_robotics/robotics_anatomy/metrics.py   |   77 +
+ .../archive_robotics/robotics_anatomy/pelvis.py    |  102 ++
+ .../robotics_anatomy/primitives.py                 |  140 ++
+ .../archive_robotics/robotics_anatomy/studio.py    |  145 ++
+ scripts/archive_robotics/robotics_anatomy/torso.py |  147 ++
+ scripts/{ => archive_robotics}/test_blender_mcp.py |    0
+ scripts/build_human_model.py                       |  109 ++
+ scripts/extract_body_metrics.py                    |  499 ++++++
+ scripts/human_modeling/__init__.py                 |   24 +
+ scripts/human_modeling/face_head.py                |  117 ++
+ scripts/human_modeling/hands_feet.py               |  132 ++
+ scripts/human_modeling/mesh_builder.py             |   85 +
+ scripts/human_modeling/metrics.py                  |   83 +
+ scripts/human_modeling/musculature.py              |  219 +++
+ scripts/human_modeling/skeleton_core.py            |  138 ++
+ scripts/human_modeling/studio_render.py            |  141 ++
+ 70 files changed, 5661 insertions(+), 1956 deletions(-)

@@ -8,7 +8,7 @@ Organizada según `docs/consigna/entregables.pdf`.
 |---|---|---|---|---|
 | Generales | `avatar_humanoide.blend` | PRESENTE | `entregables/generales/avatar_humanoide.blend` | Listo |
 | Generales | `foto_personal_referencia.png (frente y perfil)` | PRESENTE | `entregables/generales/foto_personal_referencia.png` | Listo |
-| Generales | `video_demostrativo_mocap.mp4` | PRESENTE | `entregables/generales/video_demostrativo_mocap.mp4` | Pendiente: dura 23.1 s; se exigen 60–120 s (webcam + terminal + Blender en vivo). |
+| Generales | `video_demostrativo_mocap.mp4` | PRESENTE | `entregables/generales/video_demostrativo_mocap.mp4` | Listo (91.4 s) |
 | Generales | `presentacion_defensa.pdf/.pptx` | PRESENTE | `entregables/generales/presentacion_defensa.pdf` | Listo |
 | Generales | `README.md & Git Log` | PRESENTE | `README.md` | Pendiente: mínimo 4–6 commits por integrante (cruzsharaid@gmail.com: 2/4 commits). |
 | Camino 1 | `spec.md` | PRESENTE | `entregables/camino_1/spec.md` | Listo |

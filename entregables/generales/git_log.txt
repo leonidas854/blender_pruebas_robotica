@@ -1,6 +1,6 @@
 === Autores y conteo de commits (git shortlog -sne --all) ===
 95	leonardo <tsosachugar@gmail.com>
-    10	leonidas854 <tsosachugar@gmail.com>
+    11	leonidas854 <tsosachugar@gmail.com>
      2	foonky <cruzsharaid@gmail.com>
      1	Thiago Sossa <144091994+leonidas854@users.noreply.github.com>
 
@@ -12,6 +12,7 @@
   remotes/origin/transporte-entrega-ingeniero
 
 === Historial resumido (git log --graph --oneline -n 60) ===
+* 79e1cfb docs(entregables): actualizar informe comparativo, historial de prompts, README y empaquetado ZIP
 * 836c5c5 Prepara entrega para revision con referencias originales y archivo historico
 * 0176e18 feat(holis):holas_v11
 * eccbfef feat(holis):holas_v10
@@ -36,6 +37,53 @@
 * 7bd5c87 feat: initial commit for blender robotics AI pipeline
 
 === Detalle reciente con archivos (git log --stat -n 20) ===
+commit 79e1cfb2ba6d2e776995dff84ec635aeacc24b15
+Author: leonidas854 <tsosachugar@gmail.com>
+Date:   Tue Dec 1 11:19:05 2026 -0400
+
+    docs(entregables): actualizar informe comparativo, historial de prompts, README y empaquetado ZIP
+
+ .gitignore                                         |    1 +
+ Makefile                                           |    5 +-
+ README.md                                          |   35 +-
+ blender/activos/avatar_mocap_expresivo.blend       |  Bin 38985434 -> 38985848 bytes
+ blender/activos/avatar_retargeting.blend           |  Bin 66741075 -> 66740875 bytes
+ blender/activos/avatar_retargeting_02.blend        |  Bin 66014462 -> 66014261 bytes
+ capturas/datos/camino1_persona_01_jointstate.json  |    4 +
+ docs/especificacion/prompt_log.md                  |   96 +-
+ docs/especificacion/spec.md                        |    4 +-
+ docs/mocap/charts/camino2_flow_diagram.png         |  Bin 0 -> 158280 bytes
+ docs/mocap/pdf/Guia_de_Defensa.pdf                 |  Bin 6578 -> 6616 bytes
+ docs/mocap/pdf/Informe_Camino_A.pdf                |  Bin 1852950 -> 2388274 bytes
+ docs/mocap/pdf/reporte_herramienta.pdf             |  Bin 1812188 -> 1952171 bytes
+ docs/mocap/validation_camino2_rokoko.json          |    2 +-
+ docs/mocap/validation_contact_blender.json         |   10 +-
+ entregables/README_ENTREGABLES.md                  |    8 +-
+ entregables/camino_1/Informe_Camino_A.pdf          |  Bin 1852950 -> 2388274 bytes
+ entregables/camino_1/prompt_history_ai.md          |   96 +-
+ entregables/camino_1/requirements.txt              |    2 +
+ entregables/camino_1/spec.md                       |    4 +-
+ .../camino_1/teleop_joint_state_payload.json       |    4 +
+ .../docs/mocap/validation_contact_blender.json     |   10 +-
+ .../camino_2/informe_comparativo_industrial.pdf    |  Bin 1812188 -> 1952171 bytes
+ entregables/camino_2/retargeting_humanoide.blend   |  Bin 66741075 -> 66740875 bytes
+ .../camino_2/retargeting_humanoide_02.blend        |  Bin 66014462 -> 66014261 bytes
+ entregables/generales/Guia_de_Defensa.pdf          |  Bin 6578 -> 6616 bytes
+ .../generales/{README_PROYECTO.md => README.md}    |   35 +-
+ entregables/generales/avatar_mocap_expresivo.blend |  Bin 38984929 -> 38985544 bytes
+ entregables/generales/foto_personal_frente.jpeg    |  Bin 0 -> 737708 bytes
+ entregables/generales/foto_personal_referencia.png |  Bin 6645798 -> 4937641 bytes
+ entregables/generales/git_log.txt                  | 2156 ++++++++++++++++++++
+ entregables/generales/presentacion_defensa.pdf     |  Bin 1038640 -> 1059779 bytes
+ entregables/generales/presentacion_defensa.pptx    |  Bin 3936515 -> 4486333 bytes
+ entregables/manifest_entregables.json              |   81 +-
+ requirements.txt                                   |    2 +
+ scripts/reportes/build_mocap_reports.py            |  223 +-
+ scripts/reportes/build_presentation.py             |   25 +-
+ scripts/reportes/generate_charts.py                |   62 +-
+ scripts/reportes/package_entregables.py            |  177 +-
+ 39 files changed, 2789 insertions(+), 253 deletions(-)
+
 commit 836c5c5765452613a36003fffe88bca4af5e3c8c
 Author: Thiago Sossa <144091994+leonidas854@users.noreply.github.com>
 Date:   Mon Nov 30 17:32:04 2026 -0400
@@ -2129,28 +2177,3 @@ Date:   Tue Oct 20 01:11:03 2026 -0400
  scripts/human_modeling/skeleton_core.py            |  138 ++
  scripts/human_modeling/studio_render.py            |  141 ++
  70 files changed, 5661 insertions(+), 1956 deletions(-)
-
-commit 7bd5c879362f3c9052a88d1e2b8b26ec71bd7e08
-Author: leonardo <tsosachugar@gmail.com>
-Date:   Mon Oct 19 21:10:28 2026 -0400
-
-    feat: initial commit for blender robotics AI pipeline
-
- .agents/skills/blender-robotics/SKILL.md |  114 ++
- .gitignore                               |   24 +
- README.md                                |   63 +
- character_data/character_profile.json    |   33 +
- character_data/face_mesh.obj             | 1853 ++++++++++++++++++++++++++++++
- character_data/landmark_preview.jpg      |  Bin 0 -> 310640 bytes
- character_data/photo.jpg                 |  Bin 0 -> 290070 bytes
- character_data/render_preview.png        |  Bin 0 -> 1525667 bytes
- character_data/robot_character.blend     |  Bin 0 -> 1036816 bytes
- characterize.sh                          |   70 ++
- install_blender_robotics.sh              |  171 +++
- models/face_landmarker.task              |  Bin 0 -> 3758596 bytes
- run_blender.sh                           |   28 +
- scripts/build_robot_character.py         |  253 ++++
- scripts/capture_photo.py                 |   99 ++
- scripts/face_mesh_extractor.py           |  202 ++++
- scripts/test_blender_mcp.py              |   67 ++
- 17 files changed, 2977 insertions(+)

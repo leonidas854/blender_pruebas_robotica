@@ -1,0 +1,192 @@
+<?xml version="1.0"?>
+<robot name="viajero_brazos_didactico">
+  <material name="torso">
+    <color rgba="0.22 0.27 0.34 1" />
+  </material>
+  <material name="left">
+    <color rgba="0.05 0.8 0.5 1" />
+  </material>
+  <material name="right">
+    <color rgba="0.1 0.5 1 1" />
+  </material>
+  <material name="joint">
+    <color rgba="0.95 0.65 0.15 1" />
+  </material>
+  <link name="base_link">
+    <visual>
+      <origin xyz="0 0 .04" />
+      <geometry>
+        <box size=".45 .6 .08" />
+      </geometry>
+      <material name="torso" />
+    </visual>
+  </link>
+  <link name="torso">
+    <visual>
+      <origin xyz="0 0 1.15" />
+      <geometry>
+        <box size=".22 .36 .5" />
+      </geometry>
+      <material name="torso" />
+    </visual>
+  </link>
+  <joint name="base_to_torso" type="fixed">
+    <parent link="base_link" />
+    <child link="torso" />
+    <origin xyz="0 0 0" rpy="0 0 0" />
+  </joint>
+  <link name="head">
+    <visual>
+      <origin xyz="0 0 0" />
+      <geometry>
+        <sphere radius=".11" />
+      </geometry>
+      <material name="torso" />
+    </visual>
+  </link>
+  <joint name="neck" type="fixed">
+    <parent link="torso" />
+    <child link="head" />
+    <origin xyz="0 0 1.6" rpy="0 0 0" />
+  </joint>
+  <link name="left_shoulder">
+    <visual>
+      <origin xyz="0 0 0" />
+      <geometry>
+        <sphere radius=".065" />
+      </geometry>
+      <material name="joint" />
+    </visual>
+  </link>
+  <joint name="left_shoulder_roll" type="revolute">
+    <parent link="torso" />
+    <child link="left_shoulder" />
+    <origin xyz="0 0.23 1.4" rpy="0 0 0" />
+    <axis xyz="1 0 0" />
+    <limit lower="-2.8" upper="2.8" effort="10" velocity="8" />
+  </joint>
+  <link name="left_upper_arm">
+    <visual>
+      <origin xyz="0 0 -.155" />
+      <geometry>
+        <cylinder radius=".045" length=".31" />
+      </geometry>
+      <material name="left" />
+    </visual>
+  </link>
+  <joint name="left_shoulder_pitch" type="revolute">
+    <parent link="left_shoulder" />
+    <child link="left_arm_axis" />
+    <origin xyz="0 0 0" rpy="0 0 0" />
+    <axis xyz="0 -1 0" />
+    <limit lower="-1.5707963267948966" upper="1.5707963267948966" effort="10" velocity="8" />
+  </joint>
+  <link name="left_forearm">
+    <visual>
+      <origin xyz="0 0 -.135" />
+      <geometry>
+        <cylinder radius=".035" length=".27" />
+      </geometry>
+      <material name="left" />
+    </visual>
+  </link>
+  <joint name="left_elbow_flex" type="revolute">
+    <parent link="left_upper_arm" />
+    <child link="left_forearm" />
+    <origin xyz="0 0 -.31" rpy="0 0 0" />
+    <axis xyz="0 -1 0" />
+    <limit lower="0" upper="2.443460952792061" effort="10" velocity="8" />
+  </joint>
+  <link name="left_hand">
+    <visual>
+      <origin xyz="0 0 0" />
+      <geometry>
+        <sphere radius=".055" />
+      </geometry>
+      <material name="left" />
+    </visual>
+  </link>
+  <joint name="left_wrist" type="fixed">
+    <parent link="left_forearm" />
+    <child link="left_hand" />
+    <origin xyz="0 0 -.27" rpy="0 0 0" />
+  </joint>
+  <link name="right_shoulder">
+    <visual>
+      <origin xyz="0 0 0" />
+      <geometry>
+        <sphere radius=".065" />
+      </geometry>
+      <material name="joint" />
+    </visual>
+  </link>
+  <joint name="right_shoulder_roll" type="revolute">
+    <parent link="torso" />
+    <child link="right_shoulder" />
+    <origin xyz="0 -0.23 1.4" rpy="0 0 0" />
+    <axis xyz="1 0 0" />
+    <limit lower="-2.8" upper="2.8" effort="10" velocity="8" />
+  </joint>
+  <link name="right_upper_arm">
+    <visual>
+      <origin xyz="0 0 -.155" />
+      <geometry>
+        <cylinder radius=".045" length=".31" />
+      </geometry>
+      <material name="right" />
+    </visual>
+  </link>
+  <joint name="right_shoulder_pitch" type="revolute">
+    <parent link="right_shoulder" />
+    <child link="right_arm_axis" />
+    <origin xyz="0 0 0" rpy="0 0 0" />
+    <axis xyz="0 -1 0" />
+    <limit lower="-1.5707963267948966" upper="1.5707963267948966" effort="10" velocity="8" />
+  </joint>
+  <link name="right_forearm">
+    <visual>
+      <origin xyz="0 0 -.135" />
+      <geometry>
+        <cylinder radius=".035" length=".27" />
+      </geometry>
+      <material name="right" />
+    </visual>
+  </link>
+  <joint name="right_elbow_flex" type="revolute">
+    <parent link="right_upper_arm" />
+    <child link="right_forearm" />
+    <origin xyz="0 0 -.31" rpy="0 0 0" />
+    <axis xyz="0 -1 0" />
+    <limit lower="0" upper="2.443460952792061" effort="10" velocity="8" />
+  </joint>
+  <link name="right_hand">
+    <visual>
+      <origin xyz="0 0 0" />
+      <geometry>
+        <sphere radius=".055" />
+      </geometry>
+      <material name="right" />
+    </visual>
+  </link>
+  <joint name="right_wrist" type="fixed">
+    <parent link="right_forearm" />
+    <child link="right_hand" />
+    <origin xyz="0 0 -.27" rpy="0 0 0" />
+  </joint>
+  <link name="left_arm_axis" />
+  <joint name="left_shoulder_twist" type="revolute">
+    <parent link="left_arm_axis" />
+    <child link="left_upper_arm" />
+    <origin xyz="0 0 0" rpy="0 0 0" />
+    <axis xyz="0 0 -1" />
+    <limit lower="-3.141592653589793" upper="3.141592653589793" effort="10" velocity="8" />
+  </joint>
+  <link name="right_arm_axis" />
+  <joint name="right_shoulder_twist" type="revolute">
+    <parent link="right_arm_axis" />
+    <child link="right_upper_arm" />
+    <origin xyz="0 0 0" rpy="0 0 0" />
+    <axis xyz="0 0 -1" />
+    <limit lower="-3.141592653589793" upper="3.141592653589793" effort="10" velocity="8" />
+  </joint>
+</robot>

@@ -117,6 +117,7 @@ def delivery_note(path, extra_path=None):
             seconds = float(json.loads(result.stdout)["format"]["duration"])
             if not 60 <= seconds <= 120:
                 return f"Pendiente: dura {seconds:.1f} s; se exigen 60–120 s (webcam + terminal + Blender en vivo)."
+            return f"Listo ({seconds:.1f} s)"
         except (OSError, ValueError, KeyError, subprocess.CalledProcessError):
             return "Presente; duración pendiente de verificar (se exigen 60–120 s)."
     if path.name == "README.md":
@@ -179,6 +180,24 @@ def build():
     if stale_readme.exists():
         stale_readme.unlink()
     _export_git_log("generales/git_log.txt")
+    repo_url = "https://github.com/leonidas854/blender_pruebas_robotica"
+    if (ROOT / ".git").exists():
+        r_url = subprocess.run(["git", "-C", str(ROOT), "remote", "get-url", "origin"], capture_output=True, text=True)
+        if r_url.returncode == 0 and r_url.stdout.strip():
+            repo_url = r_url.stdout.strip().removesuffix(".git")
+    repo_txt = (
+        "REPOSITORIO PÚBLICO DEL PROYECTO\n"
+        "================================\n\n"
+        f"Enlace web:   {repo_url}\n"
+        f"Clonado HTTPS: {repo_url}.git\n"
+        "Rama principal: main\n\n"
+        "Contenido relacionado en esta carpeta:\n"
+        "- generales/README.md       : Documentación de instalación (pip install -r requirements.txt) y ejecución.\n"
+        "- generales/git_log.txt     : Historial de commits y conteo por integrante.\n"
+        "- generales/requirements.txt: Dependencias Python verificadas (mediapipe, opencv-contrib-python).\n"
+    )
+    (gen / "ENLACE_REPOSITORIO.txt").write_text(repo_txt, encoding="utf-8")
+    (DEST / "ENLACE_REPOSITORIO.txt").write_text(repo_txt, encoding="utf-8")
 
     # 2. Camino 1 (Ingeniería Pura + SDD)
     copy("docs/especificacion/spec.md", "camino_1/spec.md")
@@ -360,7 +379,7 @@ def create_zip(zip_path: Path):
         for entry in data["files"]:
             rel = entry["path"]
             zf.write(DEST / rel, f"entregables/{rel}")
-        for top in ("README_ENTREGABLES.md", "manifest_entregables.json"):
+        for top in ("README_ENTREGABLES.md", "manifest_entregables.json", "ENLACE_REPOSITORIO.txt"):
             zf.write(DEST / top, f"entregables/{top}")
     with zipfile.ZipFile(zip_path) as zf:
         bad = zf.testzip()

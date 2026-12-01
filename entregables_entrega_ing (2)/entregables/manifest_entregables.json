@@ -1,0 +1,686 @@
+{
+  "spec_source": "docs/consigna/entregables.pdf",
+  "files_count": 116,
+  "checklist": [
+    {
+      "categoria": "Generales",
+      "entregable": "avatar_humanoide.blend",
+      "presente": true,
+      "ruta": "entregables/generales/avatar_humanoide.blend",
+      "nota": "Listo"
+    },
+    {
+      "categoria": "Generales",
+      "entregable": "foto_personal_referencia.png (frente y perfil)",
+      "presente": true,
+      "ruta": "entregables/generales/foto_personal_referencia.png",
+      "nota": "Listo"
+    },
+    {
+      "categoria": "Generales",
+      "entregable": "video_demostrativo_mocap.mp4",
+      "presente": true,
+      "ruta": "entregables/generales/video_demostrativo_mocap.mp4",
+      "nota": "Listo (91.4 s)"
+    },
+    {
+      "categoria": "Generales",
+      "entregable": "presentacion_defensa.pdf/.pptx",
+      "presente": true,
+      "ruta": "entregables/generales/presentacion_defensa.pdf",
+      "nota": "Listo"
+    },
+    {
+      "categoria": "Generales",
+      "entregable": "README.md & Git Log",
+      "presente": true,
+      "ruta": "README.md",
+      "nota": "Pendiente: mínimo 4–6 commits por integrante (cruzsharaid@gmail.com: 2/4 commits)."
+    },
+    {
+      "categoria": "Camino 1",
+      "entregable": "spec.md",
+      "presente": true,
+      "ruta": "entregables/camino_1/spec.md",
+      "nota": "Listo"
+    },
+    {
+      "categoria": "Camino 1",
+      "entregable": "prompt_history_ai.md",
+      "presente": true,
+      "ruta": "entregables/camino_1/prompt_history_ai.md",
+      "nota": "Listo"
+    },
+    {
+      "categoria": "Camino 1",
+      "entregable": "mocap_producer.py",
+      "presente": true,
+      "ruta": "entregables/camino_1/mocap_producer.py",
+      "nota": "Listo"
+    },
+    {
+      "categoria": "Camino 1",
+      "entregable": "blender_consumer_modal.py",
+      "presente": true,
+      "ruta": "entregables/camino_1/blender_consumer_modal.py",
+      "nota": "Listo"
+    },
+    {
+      "categoria": "Camino 1",
+      "entregable": "teleop_joint_state_payload.json",
+      "presente": true,
+      "ruta": "entregables/camino_1/teleop_joint_state_payload.json",
+      "nota": "Listo"
+    },
+    {
+      "categoria": "Camino 2",
+      "entregable": "informe_comparativo_industrial.pdf",
+      "presente": true,
+      "ruta": "entregables/camino_2/informe_comparativo_industrial.pdf",
+      "nota": "Listo (3 págs)"
+    },
+    {
+      "categoria": "Camino 2",
+      "entregable": "animacion_capturada.fbx/.bvh",
+      "presente": true,
+      "ruta": "entregables/camino_2/datos/animacion_capturada_rokoko_01.fbx",
+      "nota": "Listo"
+    },
+    {
+      "categoria": "Camino 2",
+      "entregable": "retargeting_humanoide.blend",
+      "presente": true,
+      "ruta": "entregables/camino_2/retargeting_humanoide.blend",
+      "nota": "Listo"
+    },
+    {
+      "categoria": "Camino 2",
+      "entregable": "extract_telemetry_ros.py & joint_telemetry_ros.csv",
+      "presente": true,
+      "ruta": "entregables/camino_2/joint_telemetry_ros.csv",
+      "nota": "Listo"
+    }
+  ],
+  "files": [
+    {
+      "path": "generales/ENLACE_REPOSITORIO.txt",
+      "bytes": 557,
+      "sha256": "47893b86331bf865cd9fa532b5827071900692e3fcb9d6bbe77da45a200c4434"
+    },
+    {
+      "path": "generales/Guia_de_Defensa.pdf",
+      "bytes": 6616,
+      "sha256": "2bfbe5ac0c0e09e0175030bc59038e0300a188fbbf74a5c01e94de2a455c19d8"
+    },
+    {
+      "path": "generales/MEJORAS.md",
+      "bytes": 6237,
+      "sha256": "9e410b253c494a8ae563bbd9eb8848f1e060478a231ff7840f1d67e722096a36"
+    },
+    {
+      "path": "generales/README.md",
+      "bytes": 9165,
+      "sha256": "b00cce4d9c5cbb7a628efa9fd0c8fc09a8631e5b0bbd685f99443f2badffdcde"
+    },
+    {
+      "path": "generales/avatar_humanoide.blend",
+      "bytes": 63049425,
+      "sha256": "bb1a110986d6e217d5163ffe55610717e2676af581aed910bee0e92cca97fb8f"
+    },
+    {
+      "path": "generales/avatar_humanoide_ligero.blend",
+      "bytes": 42728192,
+      "sha256": "832ec03fb80318de2fa2e5780b0f93e0e81efacc2bc723f78608cccb7a8f5c7e"
+    },
+    {
+      "path": "generales/avatar_mocap_expresivo.blend",
+      "bytes": 38985544,
+      "sha256": "a86b7e7d41323e7e3171dbeeefa7b0593668f6ef7178484b6f26beb62c66de23"
+    },
+    {
+      "path": "generales/estructura_defensa_oral.pdf",
+      "bytes": 281303,
+      "sha256": "26dee49ed55fce8149e7b41ececf4f0375a1dccaf7a4cf44f7276f7bd8bb9294"
+    },
+    {
+      "path": "generales/foto_personal_frente.jpeg",
+      "bytes": 737708,
+      "sha256": "6b325b7fa4daace35d04204d934ccfcf52916d403d64214770aba711d494207f"
+    },
+    {
+      "path": "generales/foto_personal_perfil.jpeg",
+      "bytes": 652300,
+      "sha256": "7bbc341f881b1b57c874114ac6791d142d5f360e16aca37721d059aff5b74446"
+    },
+    {
+      "path": "generales/foto_personal_referencia.png",
+      "bytes": 4937641,
+      "sha256": "b44617eea756c977ef9e5622c0a7f4638d5e1161e8fa6640cdff3358743675ac"
+    },
+    {
+      "path": "generales/git_log.txt",
+      "bytes": 141383,
+      "sha256": "89eb84118ef63069682260cd30a9b38faeb324c36bccc4007d903ce6ac99a5d5"
+    },
+    {
+      "path": "generales/presentacion_defensa.pdf",
+      "bytes": 1059779,
+      "sha256": "1b8621630d6df6f799b715b1d7cb40936d502237902fee8bd2e80ba4eab5a587"
+    },
+    {
+      "path": "generales/presentacion_defensa.pptx",
+      "bytes": 4486333,
+      "sha256": "4e14c188130da89f89e5ae6ef1ed5ae1acb22e20b5d9f4aef850c00953c7acf1"
+    },
+    {
+      "path": "generales/referencia_entregables.pdf",
+      "bytes": 261817,
+      "sha256": "e79e6f61abb91509866206f47516434289566ec55fedaa648465f4343d3abb25"
+    },
+    {
+      "path": "generales/requirements.txt",
+      "bytes": 52,
+      "sha256": "ebd669cf60550dfd1cb843b6f7d6d022c3fe2bd65ac05ea5ed7fb6f0b64159c7"
+    },
+    {
+      "path": "generales/rubrica_evaluacion_mocap_retargeting.pdf",
+      "bytes": 330076,
+      "sha256": "8ce8d9beb0ba2b2f0257bec4283ec5956eb3adc28c4727c8782cc072678a7ef5"
+    },
+    {
+      "path": "generales/viajero_refinado_detalle.blend",
+      "bytes": 38975966,
+      "sha256": "c4a98cdde3a9ac3630e9ad47df0b67b85f1a3d1c11739dc9666e256d4c1616c5"
+    },
+    {
+      "path": "generales/video_demostrativo_mocap.mp4",
+      "bytes": 70406014,
+      "sha256": "4b0e7cdec8c2a2663b80dafb21cc1cdbd0305667a4b5dce9fb4e5d17058551a1"
+    },
+    {
+      "path": "camino_1/Informe_Camino_A.pdf",
+      "bytes": 2388274,
+      "sha256": "18fe08e0f55c3bbaed135698b43f384f340a20804fc85a0c863b4f9b8fdee570"
+    },
+    {
+      "path": "camino_1/avatar_mocap_persona_01.blend",
+      "bytes": 43000850,
+      "sha256": "d463cb50198a141dad77ba227410c13c779d961abdd64ca0604364bf8d51430c"
+    },
+    {
+      "path": "camino_1/avatar_mocap_persona_02.blend",
+      "bytes": 42971006,
+      "sha256": "2d29e83eaea04849317961e171e75a0545e39103173708ea2348f926ced5b71b"
+    },
+    {
+      "path": "camino_1/bake_mocap_recording.py",
+      "bytes": 3267,
+      "sha256": "ba78832eef92e16498f4e8cb5c898f66a5beb992dcda9aa71b02097e19f2d8ef"
+    },
+    {
+      "path": "camino_1/blender_consumer_modal.py",
+      "bytes": 14524,
+      "sha256": "1aa2a741c2f524774cd7ecc9d9850d2d282c6ee9a5f292bafe3290d29b5bd874"
+    },
+    {
+      "path": "camino_1/datos/camino1_persona_01.jsonl",
+      "bytes": 1342525,
+      "sha256": "aab1aa0407d03e16726b23a39c2723cfa6624688d98314d9c642f579000d40ff"
+    },
+    {
+      "path": "camino_1/datos/camino1_persona_02.jsonl",
+      "bytes": 1209141,
+      "sha256": "207bf4232eb84f9e4954af9e78049c3847f21288966297cd56d98c663e9106bb"
+    },
+    {
+      "path": "camino_1/datos/camino1_ros2_joint_states_01.jsonl",
+      "bytes": 101018,
+      "sha256": "3bb3bfd760340f486b3a5d8f377162048e28bab160516d581c3d8df97b3e34d7"
+    },
+    {
+      "path": "camino_1/datos/camino1_ros2_joint_states_02.jsonl",
+      "bytes": 91091,
+      "sha256": "0a65eab0e98ac85d6f6d2244ec55cba3705928101a7baadc14352fc99b38580c"
+    },
+    {
+      "path": "camino_1/datos/joint_telemetry_camino1.csv",
+      "bytes": 53847,
+      "sha256": "ee769eac124f93f20cb5801db7d112a9ef2fff905ecf21eed1bdd73f87bb1f73"
+    },
+    {
+      "path": "camino_1/datos/joint_telemetry_camino1_02.csv",
+      "bytes": 48634,
+      "sha256": "cf6a7c2b1b175ec68be26e53d9484ac28e13238a513821f4037837cd410759c7"
+    },
+    {
+      "path": "camino_1/mocap/__init__.py",
+      "bytes": 75,
+      "sha256": "fdc82c571e9eca8483d2fe9f2e71e1bf8a69f2e5077441a89222f36622583489"
+    },
+    {
+      "path": "camino_1/mocap/blender_adapter.py",
+      "bytes": 12205,
+      "sha256": "85a907613245fb3ac5ec786d12298a2b9fc6c9a22e9ca87075c62236b6cbdfa5"
+    },
+    {
+      "path": "camino_1/mocap/capture.py",
+      "bytes": 1988,
+      "sha256": "5a9e7003c1ae90fa7a5397a8b3e14641e188e164e8555c263f65ae10b6c1c2c0"
+    },
+    {
+      "path": "camino_1/mocap/core.py",
+      "bytes": 12964,
+      "sha256": "6f5a91a7e4d55f7573947cfce7d9106745ab153b791077fd27ccdb2df900016b"
+    },
+    {
+      "path": "camino_1/mocap/diagnostics.py",
+      "bytes": 3578,
+      "sha256": "ee6fdd19adba09a4e42f6f7d72c30528a19856a30eff8cb5e95ffbfbdaa4621d"
+    },
+    {
+      "path": "camino_1/mocap/face.py",
+      "bytes": 2184,
+      "sha256": "3aaa32a53936fe5ed23ab8ad656b41d76d29e7748e63a8635a00b15d487684a0"
+    },
+    {
+      "path": "camino_1/mocap/face_retarget.py",
+      "bytes": 1716,
+      "sha256": "1b15aa9b10b5d251a8b1a3a26345af09f06021e1ea1ca2152584517b01d063e1"
+    },
+    {
+      "path": "camino_1/mocap/hand_retarget.py",
+      "bytes": 3408,
+      "sha256": "de174b54ffb24b73c72669f2f96aa95e86bc549e376a2862d437a1d9d09905d9"
+    },
+    {
+      "path": "camino_1/mocap/hands.py",
+      "bytes": 3896,
+      "sha256": "366ae4217470a79b60f2cd14d9d0b8d1d4e31f62345e2a03445ef9d4878a507f"
+    },
+    {
+      "path": "camino_1/mocap/inference.py",
+      "bytes": 2245,
+      "sha256": "e94a781b033c7b8f45213fc52b8254d40396f4f355518732d9752931182598cc"
+    },
+    {
+      "path": "camino_1/mocap/joint_limits.json",
+      "bytes": 742,
+      "sha256": "0fb11c8b574bb8f34c5a6f46fd3ac2f1018e5f9ac8f0390387370b42c4b8980c"
+    },
+    {
+      "path": "camino_1/mocap/live_physics.py",
+      "bytes": 5995,
+      "sha256": "a6159bc95c72e4009067883226d321d6cd8ef00fdb7648cb0074865835036aef"
+    },
+    {
+      "path": "camino_1/mocap/physics.py",
+      "bytes": 3197,
+      "sha256": "33afc977cf85e2d010ecb2c7a7d5740c51b8361f2ebaa9d2fa191765a480a167"
+    },
+    {
+      "path": "camino_1/mocap/recording.py",
+      "bytes": 1666,
+      "sha256": "9cd0e39e004ed9faa4c3476fe4d5823a56560852e20b0e4fc434a0002453b50e"
+    },
+    {
+      "path": "camino_1/mocap/stability.py",
+      "bytes": 1548,
+      "sha256": "8d7767e2a30e5960a7610734921e77be831a15e5c4425a78d36d89d05e94e2ac"
+    },
+    {
+      "path": "camino_1/mocap/synthetic.py",
+      "bytes": 1763,
+      "sha256": "e73bc377b83dd183c06467e1567633fb25934bfa4a93eaf81dda11141ab3a384"
+    },
+    {
+      "path": "camino_1/mocap_producer.py",
+      "bytes": 18777,
+      "sha256": "bb116642ab8629df2a70a97cdcf41ba79f6f0bc9b3c73b8d4e142296297527a4"
+    },
+    {
+      "path": "camino_1/models/face_landmarker.task",
+      "bytes": 3758596,
+      "sha256": "64184e229b263107bc2b804c6625db1341ff2bb731874b0bcc2fe6544e0bc9ff"
+    },
+    {
+      "path": "camino_1/models/hand_landmarker.task",
+      "bytes": 7819105,
+      "sha256": "fbc2a30080c3c557093b5ddfc334698132eb341044ccee322ccf8bcf3607cde1"
+    },
+    {
+      "path": "camino_1/models/pose_landmarker_full.task",
+      "bytes": 9398198,
+      "sha256": "5134a3aad27a58b93da0088d431f366da362b44e3ccfbe3462b3827a839011b1"
+    },
+    {
+      "path": "camino_1/prompt_history_ai.md",
+      "bytes": 10173,
+      "sha256": "3c6f78659af87b055d3014a77d10bbad298b16084b8eb9d3086e752bfabb5fd1"
+    },
+    {
+      "path": "camino_1/requirements.txt",
+      "bytes": 52,
+      "sha256": "ebd669cf60550dfd1cb843b6f7d6d022c3fe2bd65ac05ea5ed7fb6f0b64159c7"
+    },
+    {
+      "path": "camino_1/ros2_bridge.py",
+      "bytes": 6812,
+      "sha256": "50a158b05e3d03b525615d6f9df108c81a756b6a55cabbaa7d79cdb46319ae8c"
+    },
+    {
+      "path": "camino_1/spec.md",
+      "bytes": 10956,
+      "sha256": "f238e6a9d6a507a89dbc9ba41406af1f13cde231ed66c8c0da086075767575fb"
+    },
+    {
+      "path": "camino_1/teleop_joint_state_payload.json",
+      "bytes": 600,
+      "sha256": "032f60c4d1baeb204654c88fad122fbb25a0bbbd914bd9c9f86c391a572dae63"
+    },
+    {
+      "path": "camino_1/visualizacion/README.md",
+      "bytes": 657,
+      "sha256": "93da5066da299ed92bc83f99688d9b3fefd5fe852657495e550ccc99e2d8b4e1"
+    },
+    {
+      "path": "camino_1/visualizacion/config/ros2/viajero.rviz",
+      "bytes": 1120,
+      "sha256": "46bfd4618c6aa3afb5cc3919c4a279f98541ca250b4fe22d7d694a09bf878acb"
+    },
+    {
+      "path": "camino_1/visualizacion/config/ros2/viajero_brazos.urdf",
+      "bytes": 5519,
+      "sha256": "4a13e9c49ede20a4944c6886731a4c09a38e874b8694053cce6bba4d9726183e"
+    },
+    {
+      "path": "camino_1/visualizacion/docs/mocap/CONTACTO_Y_ESTABILIDAD.md",
+      "bytes": 4924,
+      "sha256": "f9dc3929fb2aeb9fb7c2874773beee1aa2202ab59c141b2d018ee25c5aecb627"
+    },
+    {
+      "path": "camino_1/visualizacion/docs/mocap/GUIA_USO.md",
+      "bytes": 11008,
+      "sha256": "f129ef4974744fb45b0b9b3bef0fe7999b13230f6eb63750e201a0776167e206"
+    },
+    {
+      "path": "camino_1/visualizacion/docs/mocap/charts/contact_after.png",
+      "bytes": 654329,
+      "sha256": "672f72e8897592caa0fea8d27f9c5a5dbc74d7e7af1fb3357f46336ef5f14b54"
+    },
+    {
+      "path": "camino_1/visualizacion/docs/mocap/charts/contact_before.png",
+      "bytes": 656349,
+      "sha256": "fa14fbab18457b036585812454a3bebdc3bb515c50b633dc5cd4d95974b64cf9"
+    },
+    {
+      "path": "camino_1/visualizacion/docs/mocap/charts/live_material.png",
+      "bytes": 294464,
+      "sha256": "78329a96e180d90d5593d4bf1375b03177114c73dc4d75d2207ac84e639d07f6"
+    },
+    {
+      "path": "camino_1/visualizacion/docs/mocap/charts/live_rendered.png",
+      "bytes": 296000,
+      "sha256": "17e149e012c18e5e8f41505b258a4c1d0bcc3fa06fee9de8eb9e9123f4611bbe"
+    },
+    {
+      "path": "camino_1/visualizacion/docs/mocap/charts/live_skeleton.png",
+      "bytes": 231928,
+      "sha256": "f73b414d940e13d379f01caf35b281c2f365e967c3d1f3d0466dcbc91d2ec7e8"
+    },
+    {
+      "path": "camino_1/visualizacion/docs/mocap/charts/rviz_preview.png",
+      "bytes": 48006,
+      "sha256": "df58e0c239ff477130f20a10749cec63fd231294f0332518247cc00c24015cdd"
+    },
+    {
+      "path": "camino_1/visualizacion/docs/mocap/validation_contact_blender.json",
+      "bytes": 481,
+      "sha256": "c15a2295f178e94bfc651dd6832c2d4c64852b9a8a13f09ebf38a3e5eee80e01"
+    },
+    {
+      "path": "camino_1/visualizacion/docs/mocap/validation_contact_replay.json",
+      "bytes": 560,
+      "sha256": "8c3b515403a8735833bbac5eee7b2b0983e5a9ca8ad4d6fc258d75669ab4e215"
+    },
+    {
+      "path": "camino_1/visualizacion/docs/mocap/validation_contact_ros_mapping.json",
+      "bytes": 443,
+      "sha256": "2c0ea0d846ae163dc14df13571b9dddd6c075fff0b31889f56d726f83c9393d1"
+    },
+    {
+      "path": "camino_1/visualizacion/docs/mocap/validation_live_review.json",
+      "bytes": 2656,
+      "sha256": "4fe4c6db09aa7346596efb72d1e1f5026825de01d26f657c6334a3d6d22a96ba"
+    },
+    {
+      "path": "camino_1/visualizacion/docs/mocap/validation_ros2_live.json",
+      "bytes": 862,
+      "sha256": "f8f1a9b144b01ce2df89d0b53dd408d42fd288eaa415755c1b1aa67bb9290503"
+    },
+    {
+      "path": "camino_1/visualizacion/scripts/mocap/start_live.py",
+      "bytes": 762,
+      "sha256": "9d9422029b9b6978aff78a2c7135bf76d469ffc9339b2aaa2814cb5c6007af61"
+    },
+    {
+      "path": "camino_1/visualizacion/scripts/ros2/check_topics.py",
+      "bytes": 3084,
+      "sha256": "c53167dd73562d29de0c60a223af90683449dbbea2d258892f67a3fd305f2aca"
+    },
+    {
+      "path": "camino_1/visualizacion/scripts/ros2/view.launch.py",
+      "bytes": 1734,
+      "sha256": "b09f8582e592f20a1bb2f2984999591f7c3d93e0c4c390ce1cad7de10e3ea42b"
+    },
+    {
+      "path": "camino_1/visualizacion/scripts/sistema/run_ros2.sh",
+      "bytes": 620,
+      "sha256": "078b981710e86706485d1bf63be5a6a2c4a34a381ff8875221c33d15cd7a7895"
+    },
+    {
+      "path": "camino_1/visualizacion/src/camino_1/blender_consumer_modal.py",
+      "bytes": 14524,
+      "sha256": "1aa2a741c2f524774cd7ecc9d9850d2d282c6ee9a5f292bafe3290d29b5bd874"
+    },
+    {
+      "path": "camino_1/visualizacion/src/camino_1/ros2_bridge.py",
+      "bytes": 6812,
+      "sha256": "50a158b05e3d03b525615d6f9df108c81a756b6a55cabbaa7d79cdb46319ae8c"
+    },
+    {
+      "path": "camino_1/visualizacion/src/mocap/__init__.py",
+      "bytes": 75,
+      "sha256": "fdc82c571e9eca8483d2fe9f2e71e1bf8a69f2e5077441a89222f36622583489"
+    },
+    {
+      "path": "camino_1/visualizacion/src/mocap/blender_adapter.py",
+      "bytes": 12205,
+      "sha256": "85a907613245fb3ac5ec786d12298a2b9fc6c9a22e9ca87075c62236b6cbdfa5"
+    },
+    {
+      "path": "camino_1/visualizacion/src/mocap/capture.py",
+      "bytes": 1988,
+      "sha256": "5a9e7003c1ae90fa7a5397a8b3e14641e188e164e8555c263f65ae10b6c1c2c0"
+    },
+    {
+      "path": "camino_1/visualizacion/src/mocap/core.py",
+      "bytes": 12964,
+      "sha256": "6f5a91a7e4d55f7573947cfce7d9106745ab153b791077fd27ccdb2df900016b"
+    },
+    {
+      "path": "camino_1/visualizacion/src/mocap/diagnostics.py",
+      "bytes": 3578,
+      "sha256": "ee6fdd19adba09a4e42f6f7d72c30528a19856a30eff8cb5e95ffbfbdaa4621d"
+    },
+    {
+      "path": "camino_1/visualizacion/src/mocap/face.py",
+      "bytes": 2184,
+      "sha256": "3aaa32a53936fe5ed23ab8ad656b41d76d29e7748e63a8635a00b15d487684a0"
+    },
+    {
+      "path": "camino_1/visualizacion/src/mocap/face_retarget.py",
+      "bytes": 1716,
+      "sha256": "1b15aa9b10b5d251a8b1a3a26345af09f06021e1ea1ca2152584517b01d063e1"
+    },
+    {
+      "path": "camino_1/visualizacion/src/mocap/hand_retarget.py",
+      "bytes": 3408,
+      "sha256": "de174b54ffb24b73c72669f2f96aa95e86bc549e376a2862d437a1d9d09905d9"
+    },
+    {
+      "path": "camino_1/visualizacion/src/mocap/hands.py",
+      "bytes": 3896,
+      "sha256": "366ae4217470a79b60f2cd14d9d0b8d1d4e31f62345e2a03445ef9d4878a507f"
+    },
+    {
+      "path": "camino_1/visualizacion/src/mocap/inference.py",
+      "bytes": 2245,
+      "sha256": "e94a781b033c7b8f45213fc52b8254d40396f4f355518732d9752931182598cc"
+    },
+    {
+      "path": "camino_1/visualizacion/src/mocap/joint_limits.json",
+      "bytes": 742,
+      "sha256": "0fb11c8b574bb8f34c5a6f46fd3ac2f1018e5f9ac8f0390387370b42c4b8980c"
+    },
+    {
+      "path": "camino_1/visualizacion/src/mocap/live_physics.py",
+      "bytes": 5995,
+      "sha256": "a6159bc95c72e4009067883226d321d6cd8ef00fdb7648cb0074865835036aef"
+    },
+    {
+      "path": "camino_1/visualizacion/src/mocap/physics.py",
+      "bytes": 3197,
+      "sha256": "33afc977cf85e2d010ecb2c7a7d5740c51b8361f2ebaa9d2fa191765a480a167"
+    },
+    {
+      "path": "camino_1/visualizacion/src/mocap/stability.py",
+      "bytes": 1548,
+      "sha256": "8d7767e2a30e5960a7610734921e77be831a15e5c4425a78d36d89d05e94e2ac"
+    },
+    {
+      "path": "camino_2/bone_map_rokoko.json",
+      "bytes": 1682,
+      "sha256": "9b4d32d692508ba98c38992bede30320545afba2bbb39538bea4908175e23a18"
+    },
+    {
+      "path": "camino_2/bone_map_viajero.json",
+      "bytes": 1418,
+      "sha256": "deda4159a94468976b51c8e728ba0941912a48c0a31120f9d991c3167e94512b"
+    },
+    {
+      "path": "camino_2/datos/animacion_capturada_rokoko_01.fbx",
+      "bytes": 4044528,
+      "sha256": "1f8112a2baa594280aa34aba9649c444c9be23f9f8f5f0ff42691ded2a629b17"
+    },
+    {
+      "path": "camino_2/datos/animacion_capturada_rokoko_02.fbx",
+      "bytes": 3498432,
+      "sha256": "435266fb49665605dd369d9e42bff65c010699993cb3c86ce1f8ca8fdda4aa2f"
+    },
+    {
+      "path": "camino_2/datos/animacion_capturada_sintetica.bvh",
+      "bytes": 309072,
+      "sha256": "4a6305202da2b4aecf17a5870dc4c83facfc7bb20d8684f4f833085787cf5379"
+    },
+    {
+      "path": "camino_2/extract_telemetry_ros.py",
+      "bytes": 2821,
+      "sha256": "149c9f593667f031d871ee26cc4d192b68ead469563437d2ae4955c8612f9aeb"
+    },
+    {
+      "path": "camino_2/informe_comparativo_industrial.pdf",
+      "bytes": 1952171,
+      "sha256": "af8e8e39c9c751e6664a2581f25f9e764c62f2bbdeb7917f209bdc3230cd5de7"
+    },
+    {
+      "path": "camino_2/joint_telemetry_ros.csv",
+      "bytes": 55418,
+      "sha256": "386a6af19c2ecdde06ab5f8efa91c7f84ab15122bd356252f5b35dac7eb7c307"
+    },
+    {
+      "path": "camino_2/joint_telemetry_ros.meta.json",
+      "bytes": 498,
+      "sha256": "cc07d36033a490efec5af33542fbf2d4f4b0f18fb3f79a6ae51997320de78730"
+    },
+    {
+      "path": "camino_2/joint_telemetry_ros_02.csv",
+      "bytes": 30110,
+      "sha256": "aa078e8b496ee59f2e79e7e5da81cd17df82bf79f59e1c2408333ee041b4c016"
+    },
+    {
+      "path": "camino_2/joint_telemetry_ros_02.meta.json",
+      "bytes": 501,
+      "sha256": "98b9399b39f6b61893299fedc04130b6f01f1626c32f7f77c16bb52f00958ebe"
+    },
+    {
+      "path": "camino_2/mocap/__init__.py",
+      "bytes": 75,
+      "sha256": "fdc82c571e9eca8483d2fe9f2e71e1bf8a69f2e5077441a89222f36622583489"
+    },
+    {
+      "path": "camino_2/mocap/core.py",
+      "bytes": 12964,
+      "sha256": "6f5a91a7e4d55f7573947cfce7d9106745ab153b791077fd27ccdb2df900016b"
+    },
+    {
+      "path": "camino_2/mocap/face.py",
+      "bytes": 2184,
+      "sha256": "3aaa32a53936fe5ed23ab8ad656b41d76d29e7748e63a8635a00b15d487684a0"
+    },
+    {
+      "path": "camino_2/mocap/hands.py",
+      "bytes": 3896,
+      "sha256": "366ae4217470a79b60f2cd14d9d0b8d1d4e31f62345e2a03445ef9d4878a507f"
+    },
+    {
+      "path": "camino_2/mocap/stability.py",
+      "bytes": 1548,
+      "sha256": "8d7767e2a30e5960a7610734921e77be831a15e5c4425a78d36d89d05e94e2ac"
+    },
+    {
+      "path": "camino_2/retarget_industrial.py",
+      "bytes": 9145,
+      "sha256": "151470fdd3400dba22dc9e5194039d6cf6c80b6a10430dab946fe8c3d20c3b2d"
+    },
+    {
+      "path": "camino_2/retargeting_humanoide.blend",
+      "bytes": 66740875,
+      "sha256": "4e7cd6205739d05e16e1cd629e078c18956d8ad23bba9c97b5e41dc8abaa464e"
+    },
+    {
+      "path": "camino_2/retargeting_humanoide_02.blend",
+      "bytes": 66014261,
+      "sha256": "56513e76ba1e82aa4a47e2ac156205d891c33db027816878fd01a61c58130fd9"
+    },
+    {
+      "path": "historico_viajero/v1/Informe_Tecnico_Proyecto_Blender_Robotica_y_Viajero.docx",
+      "bytes": 31576892,
+      "sha256": "06933d39118e38160a064e429902770d04ea89090862bcb75d774534b4021a52"
+    },
+    {
+      "path": "historico_viajero/v1/Informe_Tecnico_Proyecto_Blender_Robotica_y_Viajero.pdf",
+      "bytes": 2781311,
+      "sha256": "0c29071fd36df928e2f48cb45538eb4a308d44641b2d24b6528208998a968823"
+    },
+    {
+      "path": "historico_viajero/v1/Manual_Tecnico_Blender_Viajero_Thiago_Sossa.docx",
+      "bytes": 26094290,
+      "sha256": "3369b36d3554f3cc36c0c84bff36e15d899205f26e14d4c5699779069cda303b"
+    },
+    {
+      "path": "historico_viajero/v1/Manual_Tecnico_Blender_Viajero_Thiago_Sossa.pdf",
+      "bytes": 3596461,
+      "sha256": "93cfe1ea6995803fa4ae156dfac9f669ff8bc4924cbf6836de8acc78c2e96877"
+    },
+    {
+      "path": "historico_viajero/v1/Viajero_Entre_Epocas_Dossier.pdf",
+      "bytes": 28947904,
+      "sha256": "a8b719e158739887b7400086dd4ff42bb98298d2a84cfd9191df7499374db511"
+    },
+    {
+      "path": "historico_viajero/v2/Viajero_v2_Informe_y_Evidencias.pdf",
+      "bytes": 27349469,
+      "sha256": "b0da43cd431775459e7329b360ff93886793529e8462d484988311b0e33ea47c"
+    }
+  ]
+}

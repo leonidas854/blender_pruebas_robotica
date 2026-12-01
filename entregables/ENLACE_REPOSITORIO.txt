@@ -1,0 +1,11 @@
+REPOSITORIO PÚBLICO DEL PROYECTO
+================================
+
+Enlace web:   https://github.com/leonidas854/blender_pruebas_robotica
+Clonado HTTPS: https://github.com/leonidas854/blender_pruebas_robotica.git
+Rama principal: main
+
+Contenido relacionado en esta carpeta:
+- generales/README.md       : Documentación de instalación (pip install -r requirements.txt) y ejecución.
+- generales/git_log.txt     : Historial de commits y conteo por integrante.
+- generales/requirements.txt: Dependencias Python verificadas (mediapipe, opencv-contrib-python).
